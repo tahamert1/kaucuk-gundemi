@@ -13,11 +13,12 @@ Maliyeti yok: GitHub (ücretsiz hesap) + Google Gemini API (ücretsiz katman) ku
 |---|---|
 | Doğal/sentetik kauçuk, karbon siyahı, EUDR, otomotiv (OSD/OİB), lastik üreticileri haberleri (TR + EN) | Otomatik (Google Haberler aramaları; Google erişilemezse aynı arama Bing Haberler'de yapılır) |
 | Sektör yayınları: European Rubber Journal, Rubber World, Tyrepress, Tire Technology International | Otomatik (kendi RSS'leri). ERJ yalnızca başlık + bağlantı (abonelik). Tyrepress haberleri yapay zekâya gönderilmez (sitenin isteği) |
-| Resmi kaynaklar: ANRPC (aylık doğal kauçuk istatistikleri, piyasa haberleri), IRSG (aylık kauçuk bülteni), İKMİB (kauçuk sektör raporları, duyurular), Kauçuk Derneği (duyuru ve eğitimler) | Otomatik (sayfa izleme): sayfada yeni bir duyuru ya da rapor çıkınca sitede haber olarak görünür |
+| Rubber News, Argus Media (bütadien, stiren, kraker), Turkchem | Otomatik, başlıklar Google Haberler'den (siteleri bot engelli ya da içerik ücretli); yalnızca başlık + bağlantı |
+| Resmi kaynaklar: ANRPC (aylık doğal kauçuk istatistikleri, piyasa haberleri), IRSG (aylık kauçuk bülteni), İKMİB (kauçuk sektör raporları, duyurular), Kauçuk Derneği (duyurular, eğitimler, Kauçuk Dergisi sayıları), AB Komisyonu (EUDR haberleri) | Otomatik (sayfa izleme): sayfada yeni bir duyuru ya da rapor çıkınca sitede haber olarak görünür |
 | TCMB kurları ve EUR/USD paritesi | Otomatik (TCMB), aylık ortalamalarla (eksik günler TCMB arşivinden tamamlanır) |
 | Dünya, Ekonomim, SunSirs | Otomatik, yalnızca başlık + bağlantı (telif) |
 | LinkedIn, giriş gerektiren forumlar | Elle (`manuel.csv` ya da Google Form); kullanım koşulları otomatik çekmeye izin vermiyor |
-| Bilerek eklenmeyenler | Rubber Journal Asia (robots.txt tüm otomatik erişimi yasaklıyor), Rubber News, Tire Business, Tire Review (bot engeli), Malezya Kauçuk Kurulu (sayfa JavaScript ile yükleniyor) |
+| Bilerek eklenmeyenler | Rubber Journal Asia (robots.txt tüm otomatik erişimi yasaklıyor), Tire Business, Tire Review, ECHA (bot engeli), ICIS (Google'daki başlıkları çoğunlukla ücretli rapor sayfaları), TÜİK ve Eurostat (haber değil, sorguyla çalışan veri portalları; aylık elle bakılır), Malezya Kauçuk Kurulu (sayfa JavaScript ile yükleniyor) |
 | Hammadde göstergeleri | **Kısmen.** Doğal kauçuk TSR20 ve RSS3 (Dünya Bankası, aylık, $/kg ve TL/kg), Brent (günlük), doğal kauçuk (IMF, aylık) ve ABD sentetik kauçuk üretici fiyat endeksi (aylık) FRED'den anahtarsız alınır; gecikmeli yayımlanır. Butadien ve günlük doğal kauçuk vadeli fiyatı için ücretsiz kaynak yok; bunlar haberlerden izlenir |
 
 ## Başlamadan önce

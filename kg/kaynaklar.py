@@ -24,8 +24,8 @@ def pencere_gun(dil: str) -> int:
     return 7 if dil == "tr" else 2
 
 
-def google_news_url(sorgu: str, dil: str) -> str:
-    q = quote(f"{sorgu} when:{pencere_gun(dil)}d")
+def google_news_url(sorgu: str, dil: str, gun: int | None = None) -> str:
+    q = quote(f"{sorgu} when:{gun or pencere_gun(dil)}d")
     if dil == "tr":
         return f"https://news.google.com/rss/search?q={q}&hl=tr&gl=TR&ceid=TR:tr"
     return f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
@@ -74,7 +74,7 @@ def oku_besleme(kaynak: dict) -> tuple[list[dict], str]:
     if tur != "google_news":
         return besleme_ayristir(ortak.getir(kaynak["url"], slug(kaynak["ad"]) + ".xml"), kaynak, "rss"), ""
     try:
-        icerik = google_getir(google_news_url(kaynak["sorgu"], kaynak.get("dil", "tr")), slug(kaynak["ad"]) + ".xml")
+        icerik = google_getir(google_news_url(kaynak["sorgu"], kaynak.get("dil", "tr"), kaynak.get("gun")), slug(kaynak["ad"]) + ".xml")
         return besleme_ayristir(icerik, kaynak, "google"), ""
     except Exception as e:
         log(f"Google Haberler erişilemedi ({kaynak['ad']}: {e}); Bing deneniyor")
@@ -130,7 +130,8 @@ def _anlamli(metin: str) -> str:
 
 
 def baglanti_basligi(el, url: str) -> str:
-    """Bağlantının başlığı: kendi metni > title/aria-label/data-*title öznitelikleri > yakındaki başlık > adresten türetilen."""
+    """Bağlantının başlığı: kendi metni > title/aria-label/data-*title öznitelikleri > yakındaki başlık > adresten türetilen.
+    Adresten türetilen başlık ADRESTEN_ONEK ile başlar (zayıf başlık; aynı adresin başka bağlantısında daha iyisi aranır)."""
     adaylar = [el.get_text(" ", strip=True), el.get("aria-label", ""), el.get("title", "")]
     adaylar += [v for k, v in el.attrs.items() if "title" in k.lower() and isinstance(v, str)]
     for a in adaylar:
@@ -151,7 +152,10 @@ def baglanti_basligi(el, url: str) -> str:
             break
         return _anlamli(min(hs, key=lambda h: h.name).get_text(" ", strip=True))
     son = unquote(urlparse(url).path.rstrip("/").rsplit("/", 1)[-1])
-    return re.sub(r"\.(html?|aspx?|php|pdf)$", "", re.sub(r"[-_]+", " ", son), flags=re.I).strip() or url
+    return ADRESTEN_ONEK + (re.sub(r"\.(html?|aspx?|php|pdf)$", "", re.sub(r"[-_]+", " ", son), flags=re.I).strip() or url)
+
+
+ADRESTEN_ONEK = "\x00"
 
 
 def _sayfa_getir(kaynak: dict) -> tuple[bytes, str]:
@@ -175,7 +179,10 @@ def oku_sayfa(kaynak: dict, gorulen: set) -> tuple[list[dict], list[str]]:
     Normal bağlantıların yanında, adresi bir öznitelikte duran kartlar da okunur (ör. IRSG: data-sharelink)."""
     icerik, adres = _sayfa_getir(kaynak)
     soup = BeautifulSoup(icerik, "html.parser")
-    desen = kaynak.get("desen", "").lower()
+    # desen tek metin ya da liste olabilir (listede hepsi bağlantıda geçmeli: ["/news/", "eudr"])
+    d = kaynak.get("desen") or []
+    desenler = [str(x).lower() for x in (d if isinstance(d, list) else [d]) if str(x)]
+    desen = desenler[0] if desenler else ""
     basliklar: dict[str, str] = {}
     for el in soup.find_all(True):
         for ad, deger in el.attrs.items():
@@ -183,11 +190,11 @@ def oku_sayfa(kaynak: dict, gorulen: set) -> tuple[list[dict], list[str]]:
                 continue
             if ad == "href" and el.name != "a":
                 continue
-            tam = urljoin(adres, deger)
-            if desen and desen not in tam.lower():
+            tam = urljoin(adres, deger).split("#", 1)[0]  # sayfa içi çapa (#main-content) ayrı bağlantı sayılmaz
+            if any(x not in tam.lower() for x in desenler) or tam == adres.split("#", 1)[0]:
                 continue
-            baslik = baglanti_basligi(el, tam)  # aynı adres birden çok bağlantıda olabilir: ilk anlamlı başlık kalır
-            if tam not in basliklar or (_anlamli(baslik) and not _anlamli(basliklar[tam])):
+            baslik = baglanti_basligi(el, tam)  # aynı adres birden çok bağlantıda olabilir: ilk güçlü başlık kalır
+            if tam not in basliklar or (basliklar[tam].startswith(ADRESTEN_ONEK) and not baslik.startswith(ADRESTEN_ONEK)):
                 basliklar[tam] = baslik
     bulunan, yeni = [], []
     for tam, baslik in basliklar.items():
@@ -195,7 +202,7 @@ def oku_sayfa(kaynak: dict, gorulen: set) -> tuple[list[dict], list[str]]:
         bulunan.append(k)
         if k in gorulen:
             continue
-        yeni.append({"baslik_ozgun": baslik[:200], "url": tam, "aciklama": "",
+        yeni.append({"baslik_ozgun": baslik.lstrip(ADRESTEN_ONEK)[:200], "url": tam, "aciklama": "",
                      "kaynakAdi": kaynak["ad"], "tarih": ortak.SIMDI})
     return yeni, bulunan
 

@@ -75,7 +75,7 @@ kaynaklar:
 
   - ad: "Google News: carbon black & silica"
     tur: google_news
-    sorgu: '"carbon black" OR "precipitated silica" tire OR tyre OR rubber'
+    sorgu: '"carbon black" OR "precipitated silica" OR "rubber chemicals" OR 6PPD OR "zinc oxide" tire OR tyre OR rubber'
     dil: en
     kaynak_turu: haber
 
@@ -96,6 +96,29 @@ kaynaklar:
     sorgu: '"tyre makers" OR "tire makers" OR "tyre manufacturers" price OR costs OR demand'   # lastik zamları, maliyet
     dil: en
     kaynak_turu: haber
+
+  # Sitesi bot engelli ya da içeriği ücretli yayınlar: başlıklar Google Haberler'den, yalnızca başlık + bağlantı.
+  # Bu sitelerde haber seyrek dizine girdiği için arama penceresi 7 gün (gun: 7).
+  - ad: "Rubber News"
+    tur: google_news
+    sorgu: 'site:rubbernews.com'
+    dil: en
+    kaynak_turu: haber
+    gun: 7
+    ozet_goster: false
+  - ad: "Argus Media (petrokimya başlıkları)"
+    tur: google_news
+    sorgu: 'site:argusmedia.com butadiene OR styrene OR "synthetic rubber" OR cracker'
+    dil: en
+    kaynak_turu: haber
+    gun: 7
+    ozet_goster: false   # içerik ücretli; kraker kapanışları bütadien arzını etkiler
+  - ad: "Turkchem"
+    tur: google_news
+    sorgu: 'site:turkchem.net kauçuk OR elastomer OR lastik OR "sentetik kauçuk" OR petrokimya'
+    dil: tr
+    kaynak_turu: haber
+    ozet_goster: false
 
   - ad: "SunSirs (rubber)"
     tur: google_news
@@ -139,7 +162,9 @@ kaynaklar:
     url: "https://www.tirereview.com/feed/"
     dil: en
     kaynak_turu: haber
-    aktif: false   # 403 (Cloudflare engeli). Rubber News ve Tire Business de bot engelli, eklenmedi.
+    aktif: false   # 403 (Cloudflare engeli). Tire Business da bot engelli. Rubber News başlıkları Google'dan geliyor (yukarıda).
+  # Eklenemeyenler (30.11.2026): ICIS (Google'da çoğu ücretli rapor sayfası), ECHA (403, bot engeli),
+  # TÜİK ve Eurostat (haber değil, sorgu ile çalışan veri portalları), Malezya Kauçuk Kurulu (JavaScript ile yükleniyor).
 
   # ---------- Kurumların duyuru ve rapor sayfaları (sayfa izleme) ----------
   # RSS'i olmayan sayfalarda yeni bağlantıları yakalar. İlk çalışmada mevcut bağlantılar yalnızca kaydedilir,
@@ -178,6 +203,18 @@ kaynaklar:
     dil: tr
     kaynak_turu: web
     ilgi_filtresi: true   # İKMİB tüm kimya sektörünü kapsar
+  - ad: "Kauçuk Derneği yayınları (Kauçuk Dergisi)"
+    tur: sayfa_izle
+    url: "https://www.kaucukdernegi.org.tr/yayinlar.asp"
+    desen: "yayindetay.asp?id="
+    dil: tr
+    kaynak_turu: web
+  - ad: "AB Komisyonu: EUDR haberleri"
+    tur: sayfa_izle
+    url: "https://environment.ec.europa.eu/topics/forests/eu-deforestation-regulation-eudr_en"
+    desen: ["/news/", "eudr"]   # listede hepsi bağlantıda geçmeli
+    dil: en
+    kaynak_turu: web
   - ad: "Kauçuk Derneği"
     tur: sayfa_izle
     url: "https://kaucukdernegi.org.tr/"
@@ -198,13 +235,23 @@ izleme_listesi:
   - SBR
   - NBR
   - EUDR
+  - TSR20
+  - SMR 20
+  - STR 20
+  - stiren
+  - styrene
+  - akrilonitril
+  - acrylonitrile
+  - kloropren
+  - chloroprene
+  - 6PPD
 
 # Yapay zekâ çalışmazsa konu bu kelimelere göre atanır (küçük/büyük harf fark etmez).
 # Hiçbir kelime geçmeyen haber ilgisiz sayılır ve listelenmez.
 anahtar_kelimeler:
-  dogal: [doğal kauçuk, natural rubber, lateks, latex, tsr, tsr20, rss3, anrpc, thailand rubber, tayland, rubber futures, rubber prices, kauçuk vadeli, sicom]
-  sentetik: [sentetik kauçuk, synthetic rubber, butadien, butadiene, sbr, nbr, epdm, styrene, stiren, petrokimya, petrochemical, crude, brent, petrol]
-  dolgu: [karbon siyahı, carbon black, silika, silica, hızlandırıcı, accelerator, plastifiyan, process oil]
+  dogal: [doğal kauçuk, natural rubber, lateks, latex, tsr, tsr20, rss3, rss4, smr 20, str 20, smr20, str20, anrpc, irsg, thailand rubber, tayland, rubber futures, rubber prices, kauçuk vadeli, sicom]
+  sentetik: [sentetik kauçuk, synthetic rubber, butadien, butadiene, sbr, nbr, epdm, styrene, stiren, nitrile rubber, nitril, acrylonitrile, akrilonitril, polybutadiene, polibütadien, butadiene rubber, chloroprene, kloropren, neoprene, butyl rubber, bütil kauçuk, halobutyl, isoprene, izopren, propylene, propilen, ethylene, etilen, cracker, kraker, petrokimya, petrochemical, crude, brent, petrol]
+  dolgu: [karbon siyahı, carbon black, silika, silica, silane, silan, tespt, hızlandırıcı, accelerator, plastifiyan, process oil, proses yağı, tdae, naphthenic, naftenik, zinc oxide, çinko oksit, stearic acid, stearik asit, kükürt, 6ppd, tmq, antioxidant, antioksidan, rubber chemicals, kauçuk kimyasalları]
   musteri: [otomotiv, automotive, lastik, tire, tires, tyre, tyres, araç üretimi, vehicle production, car production, car sales, osd, oib, otomotiv yan sanayi, havacılık, aerospace, madencilik, mining, oem]
   mevzuat: [eudr, reach, ormansızlaşma, deforestation, anti-damping, antidamping, gümrük, tariff, regulation, yönetmelik]
   makro: [kur, döviz, dolar, euro, faiz, enerji, doğal gaz, natural gas, navlun, freight, konteyner, container, enflasyon, inflation]

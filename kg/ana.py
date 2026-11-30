@@ -56,8 +56,8 @@ def adaylari_topla(kaynaklar: list[dict], arsiv: list[dict], durum_eski: dict, g
             else:
                 ham, yedek_notu = oku_besleme(k)
             yeni = 0
-            # Google'da arama penceresi kadar geriye bak (TR 7 gün); diğer kaynaklarda 3 gün.
-            en_eski_gun = pencere_gun(k.get("dil", "tr")) + 1 if k["tur"] == "google_news" else 3
+            # Google'da arama penceresi kadar geriye bak (TR 7 gün, EN 2 gün, kaynakta "gun" yazıyorsa o); diğerlerinde 3 gün.
+            en_eski_gun = (k.get("gun") or pencere_gun(k.get("dil", "tr"))) + 1 if k["tur"] == "google_news" else 3
             en_eski_gun = max(en_eski_gun, 3)
             for h in ham:
                 hid = kimlik(h["url"], h["baslik_ozgun"])

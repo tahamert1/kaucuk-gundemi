@@ -122,3 +122,21 @@ def test_sayfa_izle_yil_yer_tutucusu_onceki_yila_duser():
         h, _ = kaynaklar.oku_sayfa(k, set())
     assert istenen == [f"https://ikmib.org.tr/alt-sektor-raporlari/{y}/kaucuk" for y in (ortak.SIMDI.year, ortak.SIMDI.year - 1)]
     assert h[0]["baslik_ozgun"] == "Ocak - Haziran Kauçuk Raporu"
+
+
+def test_kaynak_basina_arama_penceresi():
+    assert "when%3A7d" in kaynaklar.google_news_url("site:rubbernews.com", "en", 7)
+    assert "when%3A2d" in kaynaklar.google_news_url("site:rubbernews.com", "en")
+
+
+def test_sayfa_izle_coklu_desen_ve_zayif_baslik():
+    """AB EUDR sayfası: desen listesindeki her parça geçmeli; dil bağlantıları ve sayfa içi çapalar alınmaz.
+    Kauçuk Derneği yayınları: aynı adresin ilk bağlantısı resim (metinsiz), sonraki bağlantıda gerçek başlık var."""
+    eudr = """<a href="#main-content">Skip to main content</a><a href="/topics/forests/eudr_bg">bg български</a>
+      <a href="/news/commission-updates-eudr-tools_en">Commission updates EUDR tools</a><a href="/news/cop17-targets_en">COP17</a>"""
+    h, _ = _sayfa(eudr, {"ad": "AB", "url": "https://environment.ec.europa.eu/topics/forests/eudr_en", "desen": ["/news/", "eudr"]})
+    assert [x["baslik_ozgun"] for x in h] == ["Commission updates EUDR tools"]
+    dergi = """<div><a href="yayindetay.asp?id=108"><img src="k88.jpg"></a></div>
+      <div><a href="yayindetay.asp?id=108">Kauçuk Dergisi Sayı 88</a></div>"""
+    h, _ = _sayfa(dergi, {"ad": "KD", "url": "https://www.kaucukdernegi.org.tr/yayinlar.asp", "desen": "yayindetay.asp?id="})
+    assert [x["baslik_ozgun"] for x in h] == ["Kauçuk Dergisi Sayı 88"]
