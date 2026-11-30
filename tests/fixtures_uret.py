@@ -95,18 +95,19 @@ def pink_sheet(yol: Path, now: datetime) -> None:
     """Dünya Bankası CMO-Historical-Data-Monthly.xlsx yapısının küçük kopyası (30.11.2026 canlı dosyadan):
     'Monthly Prices' 2. sayfa, 5. satır başlık ("Rubber, TSR20 **"), 6. satır birim, A sütunu "2026M10", boş değer "…"."""
     metinler = ["World Bank Commodity Price Data (The Pink Sheet)", "Crude oil, average", "Rubber, TSR20 **", "Rubber, RSS3",
-                "($/bbl)", "($/kg)", "…"]
+                "($/bbl)", "($/kg)", "…", "Natural gas, Europe", "Zinc", "($/mmbtu)", "($/mt)"]
     def h(ref, i):
         return f'<c r="{ref}" t="s"><v>{i}</v></c>'
     satirlar = [f'<row r="1">{h("A1", 0)}</row>',
-                f'<row r="5">{h("B5", 1)}{h("BD5", 2)}{h("BE5", 3)}</row>',
-                f'<row r="6">{h("B6", 4)}{h("BD6", 5)}{h("BE6", 5)}</row>']
+                f'<row r="5">{h("B5", 1)}{h("L5", 7)}{h("BD5", 2)}{h("BE5", 3)}{h("BV5", 8)}</row>',
+                f'<row r="6">{h("B6", 4)}{h("L6", 9)}{h("BD6", 5)}{h("BE6", 5)}{h("BV6", 10)}</row>']
     for i in range(14, 0, -1):
         ay = (now.replace(day=15) - timedelta(days=30 * (i + 1)))
         r = 21 - i
         tsr = h(f"BD{r}", 6) if i == 9 else f'<c r="BD{r}"><v>{2.0 + (14 - i) * 0.05:.2f}</v></c>'
-        satirlar.append(f'<row r="{r}"><c r="A{r}" t="s"><v>{len(metinler)}</v></c><c r="B{r}"><v>70</v></c>{tsr}'
-                        f'<c r="BE{r}"><v>{2.6 + (14 - i) * 0.02:.2f}</v></c></row>')
+        satirlar.append(f'<row r="{r}"><c r="A{r}" t="s"><v>{len(metinler)}</v></c><c r="B{r}"><v>70</v></c>'
+                        f'<c r="L{r}"><v>{25 + i * 0.3:.2f}</v></c>{tsr}'
+                        f'<c r="BE{r}"><v>{2.6 + (14 - i) * 0.02:.2f}</v></c><c r="BV{r}"><v>{3800 + i * 10}</v></c></row>')
         metinler.append(f"{ay:%Y}M{ay:%m}")
     m = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
     r_ns = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
