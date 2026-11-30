@@ -1,4 +1,23 @@
 {
- "guncelleme": "2026-11-30T10:17:27Z",
- "maddeler": []
+ "guncelleme": "2026-11-30T10:20:34Z",
+ "maddeler": [
+  {
+   "metin": "Geçtiğimiz hafta stiren piyasasında zayıf bir düşüş yaşanmıştır.",
+   "haber_idleri": [
+    "7ac0da65945c"
+   ]
+  },
+  {
+   "metin": "AB, uygulama öncesinde EUDR bilgi sistemini güncellemiştir.",
+   "haber_idleri": [
+    "66f516539b44"
+   ]
+  },
+  {
+   "metin": "Zayıf talep ve Çin rekabeti Alman kauçuk tedarikçilerini baskı altına almaktadır.",
+   "haber_idleri": [
+    "13ce36ba6a95"
+   ]
+  }
+ ]
 }

@@ -1,11 +1,11 @@
 {
- "guncelleme": "2026-11-30T10:17:27Z",
+ "guncelleme": "2026-11-30T10:20:34Z",
  "kaynaklar": [
   {
    "ad": "Google Haberler: doğal kauçuk",
    "tur": "google_news",
-   "son_deneme": "2026-11-30T10:17:27Z",
-   "son_basarili": "2026-11-30T10:17:27Z",
+   "son_deneme": "2026-11-30T10:20:34Z",
+   "son_basarili": "2026-11-30T10:20:34Z",
    "son_hata": "",
    "son_yeni": 0,
    "not": "",
@@ -15,8 +15,8 @@
   {
    "ad": "Google Haberler: sentetik kauçuk",
    "tur": "google_news",
-   "son_deneme": "2026-11-30T10:17:27Z",
-   "son_basarili": "2026-11-30T10:17:27Z",
+   "son_deneme": "2026-11-30T10:20:34Z",
+   "son_basarili": "2026-11-30T10:20:34Z",
    "son_hata": "",
    "son_yeni": 0,
    "not": "",
@@ -26,10 +26,10 @@
   {
    "ad": "Google Haberler: kauçuk ve lastik sektörü",
    "tur": "google_news",
-   "son_deneme": "2026-11-30T10:17:27Z",
-   "son_basarili": "2026-11-30T10:17:27Z",
+   "son_deneme": "2026-11-30T10:20:34Z",
+   "son_basarili": "2026-11-30T10:20:34Z",
    "son_hata": "",
-   "son_yeni": 2,
+   "son_yeni": 0,
    "not": "",
    "haber_7g": 3,
    "uyari": ""
@@ -37,8 +37,8 @@
   {
    "ad": "Google Haberler: otomotiv sektörü (OSD, OİB)",
    "tur": "google_news",
-   "son_deneme": "2026-11-30T10:17:27Z",
-   "son_basarili": "2026-11-30T10:17:27Z",
+   "son_deneme": "2026-11-30T10:20:34Z",
+   "son_basarili": "2026-11-30T10:20:34Z",
    "son_hata": "",
    "son_yeni": 0,
    "not": "",
@@ -48,8 +48,8 @@
   {
    "ad": "Dünya Gazetesi",
    "tur": "google_news",
-   "son_deneme": "2026-11-30T10:17:27Z",
-   "son_basarili": "2026-11-30T10:17:27Z",
+   "son_deneme": "2026-11-30T10:20:34Z",
+   "son_basarili": "2026-11-30T10:20:34Z",
    "son_hata": "",
    "son_yeni": 2,
    "not": "",
@@ -59,8 +59,8 @@
   {
    "ad": "Ekonomim",
    "tur": "google_news",
-   "son_deneme": "2026-11-30T10:17:27Z",
-   "son_basarili": "2026-11-30T10:17:27Z",
+   "son_deneme": "2026-11-30T10:20:34Z",
+   "son_basarili": "2026-11-30T10:20:34Z",
    "son_hata": "",
    "son_yeni": 0,
    "not": "",
@@ -70,19 +70,19 @@
   {
    "ad": "Google News: natural rubber",
    "tur": "google_news",
-   "son_deneme": "2026-11-30T10:17:27Z",
-   "son_basarili": "2026-11-30T10:17:27Z",
+   "son_deneme": "2026-11-30T10:20:34Z",
+   "son_basarili": "2026-11-30T10:20:34Z",
    "son_hata": "",
    "son_yeni": 0,
    "not": "",
-   "haber_7g": 5,
+   "haber_7g": 4,
    "uyari": ""
   },
   {
    "ad": "Google News: synthetic rubber & butadiene",
    "tur": "google_news",
-   "son_deneme": "2026-11-30T10:17:27Z",
-   "son_basarili": "2026-11-30T10:17:27Z",
+   "son_deneme": "2026-11-30T10:20:34Z",
+   "son_basarili": "2026-11-30T10:20:34Z",
    "son_hata": "",
    "son_yeni": 0,
    "not": "",
@@ -92,8 +92,8 @@
   {
    "ad": "Google News: carbon black & silica",
    "tur": "google_news",
-   "son_deneme": "2026-11-30T10:17:27Z",
-   "son_basarili": "2026-11-30T10:17:27Z",
+   "son_deneme": "2026-11-30T10:20:34Z",
+   "son_basarili": "2026-11-30T10:20:34Z",
    "son_hata": "",
    "son_yeni": 0,
    "not": "",
@@ -103,19 +103,19 @@
   {
    "ad": "Google News: EUDR & regulation",
    "tur": "google_news",
-   "son_deneme": "2026-11-30T10:17:27Z",
-   "son_basarili": "2026-11-30T10:17:27Z",
+   "son_deneme": "2026-11-30T10:20:34Z",
+   "son_basarili": "2026-11-30T10:20:34Z",
    "son_hata": "",
    "son_yeni": 0,
    "not": "",
-   "haber_7g": 4,
+   "haber_7g": 3,
    "uyari": ""
   },
   {
    "ad": "Google News: automotive production Europe",
    "tur": "google_news",
-   "son_deneme": "2026-11-30T10:17:27Z",
-   "son_basarili": "2026-11-30T10:17:27Z",
+   "son_deneme": "2026-11-30T10:20:34Z",
+   "son_basarili": "2026-11-30T10:20:34Z",
    "son_hata": "",
    "son_yeni": 0,
    "not": "",
@@ -125,8 +125,8 @@
   {
    "ad": "Google News: tyre makers",
    "tur": "google_news",
-   "son_deneme": "2026-11-30T10:17:27Z",
-   "son_basarili": "2026-11-30T10:17:27Z",
+   "son_deneme": "2026-11-30T10:20:34Z",
+   "son_basarili": "2026-11-30T10:20:34Z",
    "son_hata": "",
    "son_yeni": 0,
    "not": "",
@@ -136,8 +136,8 @@
   {
    "ad": "European Rubber Journal",
    "tur": "google_news",
-   "son_deneme": "2026-11-30T10:17:27Z",
-   "son_basarili": "2026-11-30T10:17:27Z",
+   "son_deneme": "2026-11-30T10:20:34Z",
+   "son_basarili": "2026-11-30T10:20:34Z",
    "son_hata": "",
    "son_yeni": 0,
    "not": "",
@@ -147,8 +147,8 @@
   {
    "ad": "SunSirs (rubber)",
    "tur": "google_news",
-   "son_deneme": "2026-11-30T10:17:27Z",
-   "son_basarili": "2026-11-30T10:17:27Z",
+   "son_deneme": "2026-11-30T10:20:34Z",
+   "son_basarili": "2026-11-30T10:20:34Z",
    "son_hata": "",
    "son_yeni": 0,
    "not": "",
@@ -158,8 +158,8 @@
   {
    "ad": "Tyrepress",
    "tur": "rss",
-   "son_deneme": "2026-11-30T10:17:27Z",
-   "son_basarili": "2026-11-30T10:17:27Z",
+   "son_deneme": "2026-11-30T10:20:34Z",
+   "son_basarili": "2026-11-30T10:20:34Z",
    "son_hata": "",
    "son_yeni": 0,
    "not": "",
@@ -169,8 +169,8 @@
   {
    "ad": "Tire Technology International",
    "tur": "rss",
-   "son_deneme": "2026-11-30T10:17:27Z",
-   "son_basarili": "2026-11-30T10:17:27Z",
+   "son_deneme": "2026-11-30T10:20:34Z",
+   "son_basarili": "2026-11-30T10:20:34Z",
    "son_hata": "",
    "son_yeni": 0,
    "not": "",
@@ -180,8 +180,8 @@
   {
    "ad": "Rubber Journal Asia",
    "tur": "rss",
-   "son_deneme": "2026-11-30T10:17:27Z",
-   "son_basarili": "2026-11-30T10:17:27Z",
+   "son_deneme": "2026-11-30T10:20:34Z",
+   "son_basarili": "2026-11-30T10:20:34Z",
    "son_hata": "",
    "son_yeni": 0,
    "not": "",
@@ -190,9 +190,9 @@
   }
  ],
  "yz": {
-  "durum": "anahtar yok",
-  "basarili_cagri": 0,
-  "ardisik_sorun": 2,
-  "etiketsiz_7g": 65
+  "durum": "çalışıyor (gemini-flash-lite-latest)",
+  "basarili_cagri": 3,
+  "ardisik_sorun": 0,
+  "etiketsiz_7g": 50
  }
 }
