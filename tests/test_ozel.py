@@ -59,3 +59,13 @@ def test_guncelle_eski_gecmisle_birlestirir_ve_excel_depoya_girmez():
     sicom = next(s for s in veri["seriler"] if s["kod"] == "SICOM")["seri"]
     assert sicom == [["2026-11-27", 168.5], ["2026-11-28", 169.4], ["2026-11-30", 170.0]]  # aynı tarihte yeni değer geçerli
     assert ozet["PLATTS"]["kayit"] == 1 and [p.name for p in (kok / "ozel").iterdir()] == ["fiyatlar.json"]
+
+
+def test_parola_degistir_ve_yanlis_parolada_anlasilir_hata():
+    kok = Path(tempfile.mkdtemp())
+    with mock.patch.object(ortak, "KOK", kok):
+        ozel.guncelle(_excel({"S": [["Tarih", "SICOM"], [46353, 168.5]]}), TANIM, "eski-parola-123")
+        with pytest.raises(ValueError, match="parola-degistir"):
+            ozel.guncelle(_excel({"S": [["Tarih", "SICOM"], [46354, 169.0]]}), TANIM, "baska-parola-123")
+        assert ozel.parola_degistir("eski-parola-123", "yeni-parola-456") == 1
+        assert ozel.oku_sifreli("yeni-parola-456")["seriler"][0]["seri"] == [["2026-11-27", 168.5]]

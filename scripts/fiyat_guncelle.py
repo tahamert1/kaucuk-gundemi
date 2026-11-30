@@ -6,6 +6,7 @@ Kullanım:
   python scripts/fiyat_guncelle.py fiyatlar.xlsx            # Excel'i oku, eski veriyle birleştir, ozel/fiyatlar.json'u yaz
   python scripts/fiyat_guncelle.py --parola-kaydet          # parolayı bu Mac'in Anahtar Zinciri'ne bir kez kaydet
   python scripts/fiyat_guncelle.py --kontrol                # şifreli dosyadaki serileri ve son tarihleri göster (değer yazmaz)
+  python scripts/fiyat_guncelle.py --parola-degistir        # geçmişi koruyarak parolayı değiştir
 
 Sonra: git add ozel/fiyatlar.json && git commit -m "Fiyat verisi" && git push
 Excel'in kendisi depoya GİRMEZ (lisanslı veri). Hangi sütunların okunacağı kaynaklar.yaml > ozel_fiyatlar içindedir.
@@ -27,6 +28,7 @@ def main():
     p.add_argument("excel", nargs="?", help="fiyat Excel dosyası (.xlsx)")
     p.add_argument("--parola-kaydet", action="store_true", help="parolayı macOS Anahtar Zinciri'ne kaydet")
     p.add_argument("--kontrol", action="store_true", help="şifreli dosyanın içeriğini özetle (değerleri yazmaz)")
+    p.add_argument("--parola-degistir", action="store_true", help="geçmişi koruyarak parolayı değiştir")
     a = p.parse_args()
 
     if a.parola_kaydet:
@@ -37,6 +39,16 @@ def main():
                         "-w", p1], check=True)
         print("Parola Anahtar Zinciri'ne kaydedildi. Aynı parolayı GitHub > Settings > Secrets > Actions içine "
               "KG_FIYAT_PAROLA adıyla da ekleyin (uyarı kontrolü için).")
+        return
+
+    if a.parola_degistir:
+        eski = getpass.getpass("Eski parola: ")
+        yeni = getpass.getpass("Yeni parola (en az 10 karakter): ")
+        if yeni != getpass.getpass("Yeni parola tekrar: "):
+            sys.exit("Yeni parolalar uyuşmuyor.")
+        n = ozel.parola_degistir(eski, yeni)
+        print(f"{n} seri yeni parolayla şifrelendi. Anahtar Zinciri'ni (--parola-kaydet) ve GitHub'daki KG_FIYAT_PAROLA'yı "
+              "da güncelleyin, sonra ozel/fiyatlar.json'u gönderin. Yöneticilere yeni parolayı iletin.")
         return
 
     parola = ozel.parola_bul(sor=True)

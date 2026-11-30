@@ -2,7 +2,8 @@
 
 ## Proje
 Kauçuk karışımı (compound) üreten bir fabrikanın maliyet analisti için, kauçuk sektörünü etkileyen haberleri,
-TCMB kurlarını ve hammadde göstergelerini günde iki kez toplayıp 2-3 yöneticiye gösteren statik site.
+TCMB kurlarını ve hammadde göstergelerini hafta içi günde üç kez (07:00, 12:00, 17:00 TR) toplayıp 2-3 yöneticiye
+gösteren, fiyat eşikleri aşılınca e-posta ile uyaran statik site.
 Sahibi tek kişi, Python bilgisi orta/az. **Maliyet sıfır olmalı, bakım en az olmalı.**
 
 ## Mimari
@@ -13,7 +14,12 @@ Sahibi tek kişi, Python bilgisi orta/az. **Maliyet sıfır olmalı, bakım en a
   - `kg/ayar.py` (kaynaklar.yaml okuma/doğrulama), `kg/kaynaklar.py` (Google/Bing/RSS/sayfa izleme/manuel),
     `kg/olay.py` (aynı olayı birleştirme), `kg/yz.py` (Gemini, DeepL, anahtar kelime, günün özeti),
     `kg/kurlar.py` (TCMB), `kg/emtia.py` (FRED), `kg/cikti.py` (kaynak sağlığı, YZ durumu, JSON yazımı),
-    `kg/ana.py` (akış ve komut satırı).
+    `kg/ana.py` (akış ve komut satırı), `kg/ozel.py` (lisanslı fiyatlar: Excel okuma, PBKDF2+AES-GCM şifreleme),
+    `kg/kontrol.py` (kontrol modülü: fiyat eşikleri, lisanslı veri eskimesi).
+- `scripts/fiyat_guncelle.py`: lisanslı fiyat Excel'ini şifreleyip `ozel/fiyatlar.json`'a yazar (yerelde, kullanıcı/Claude çalıştırır;
+  parola macOS Anahtar Zinciri'nden ya da `KG_FIYAT_PAROLA`'dan; parolayı asla sohbete/loga/koda yazma). Excel depoya girmez.
+- `scripts/kontrol.py`: iş akışında topla.py'den sonra çalışır; uyarı varsa iş akışı GitHub issue açar (sahibe e-posta).
+  Issue ve loglar herkese açık: lisanslı değerleri ASLA yazdırma (yalnızca yön/eşik).
 - `kaynaklar.yaml`: kaynaklar, emtia serileri, izleme listesi, anahtar kelimeler. Kod bilmeyen kullanıcı düzenler.
   Kaynak seçenekleri: `tur` (google_news | rss | sayfa_izle), `dil` (tr | en | de), `gun` (Google arama penceresi; varsayılan TR 7, diğer 2),
   `ozet_goster: false` (telif/abonelik: yalnızca başlık), `yapay_zeka: false` (Gemini'ye gönderme; ör. robots ai-train=no),

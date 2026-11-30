@@ -1,14 +1,16 @@
 # Kauçuk Gündemi
 
-Kauçuk sektörünü etkileyen haberleri, TCMB kurlarını ve hammadde göstergelerini her gün iki kez kendiliğinden toplayan,
-yabancı haberleri Türkçeye çeviren, maliyet etkisine göre etiketleyen ve tek sayfada gösteren site.
+Kauçuk sektörünü etkileyen haberleri, TCMB kurlarını ve hammadde göstergelerini **hafta içi her gün 07:00, 12:00 ve 17:00'de**
+kendiliğinden toplayan, yabancı haberleri Türkçeye çeviren, maliyet etkisine göre etiketleyen, fiyatları izleyip eşik aşılınca
+e-posta gönderen site.
 
-- **Site:** https://tahamert1.github.io/kaucuk-gundemi/ (haftalık özet: `haftalik.html`)
+- **Site:** https://tahamert1.github.io/kaucuk-gundemi/ · **Fiyatlar:** `fiyatlar.html` · **Haftalık özet:** `haftalik.html`
 - **Depo:** https://github.com/tahamert1/kaucuk-gundemi
 - **Maliyet:** Yok. GitHub (ücretsiz hesap) + Google Gemini API (ücretsiz katman). Sunucu, kredi kartı ya da abonelik gerekmez.
 
 **İçindekiler:** [Yapılacaklar tablosu](#yapılacaklar-tablosu) · [Kaynaklar](#kaynaklar-neyi-karşılıyor) ·
-[Günlük kullanım](#günlük-kullanım) · [Sorun giderme](#sorun-giderme) · [Açık riskler](#açık-riskler-ve-sonraki-adımlar) ·
+[Günlük kullanım](#günlük-kullanım) · [Lisanslı fiyatlar](#lisanslı-fiyatlar-icis-platts-sicom) ·
+[Kontrol modülü](#kontrol-modülü-fiyat-uyarıları) · [Sorun giderme](#sorun-giderme) · [Açık riskler](#açık-riskler-ve-sonraki-adımlar) ·
 [Bilinmesi gerekenler](#bilinmesi-gerekenler) · [Sıfırdan kurulum](#sıfırdan-kurulum-başka-bir-hesaba-taşırken) · [Dosyalar](#dosyalar)
 
 ---
@@ -20,6 +22,8 @@ Site kendi kendine çalışır. Senin yapacakların bunlarla sınırlı:
 | Ne zaman | Ne yapılır | Nereden | Süre |
 |---|---|---|---|
 | **Günlük** | Hiçbir şey zorunlu değil. Siteye bak; önemli bir LinkedIn/forum gönderisi gördüysen ekle | Site; Google Form ya da `manuel.csv` | 0–2 dk |
+| **Günlük** (gelirse) | "Fiyat uyarısı" e-postası gelirse oku; gerekirse sitede ilgili göstergeye bak. Depodaki kaydı (issue) kapatabilirsin | E-posta, GitHub > Issues | 1 dk |
+| **Excel geldikçe** | Lisanslı fiyat Excel'ini (ICIS, Platts, SICOM) şifreleyip gönder ([adımlar](#lisanslı-fiyatlar-icis-platts-sicom)) ya da Claude Code'a "şu Excel'i ekle" de | Terminal | 2 dk |
 | **Günlük** (gelirse) | GitHub'dan "Run failed" e-postası gelirse e-postadaki bağlantıyla kırmızı çalıştırmayı aç, en alttaki "Sorun kontrolü" çıktısını oku, [Sorun giderme](#sorun-giderme) tablosuna bak | E-posta, GitHub > Actions | 5 dk |
 | **Haftalık** | Yönetim toplantısından önce **Haftalık özet > Yazdır / PDF** | Site > Haftalık özet | 2 dk |
 | **Haftalık** | Sitenin en altındaki **Kaynak durumu**na göz at: "7 gündür haber gelmedi" yazan kaynak varsa sorgusunu düzelt ya da kapat | Site > Kaynak durumu; `kaynaklar.yaml` | 5 dk |
@@ -45,7 +49,7 @@ Site kendi kendine çalışır. Senin yapacakların bunlarla sınırlı:
 | SICOM | Aylık: sitedeki TSR20 ve RSS3, SGX/SICOM en yakın vade kontratının aylık ortalamasıdır. Günlük fiyat ücretsiz ve izinli bir kaynaktan alınamıyor; günlük yön ANRPC piyasa haberlerinden izlenir |
 | ICIS (bütadien, stiren), Platts | **Yok.** Ücretli lisanslı fiyat verisi; siteleri otomatik erişimi engelliyor ve herkese açık bir sitede yayımlanmaları lisansa aykırı olur. Bütadien arzını etkileyen gelişmeler Argus başlıklarından ve haberlerden izlenir |
 | Bilerek eklenmeyenler | Rubber Journal Asia (robots.txt tüm otomatik erişimi yasaklıyor), Tire Business, Tire Review, ECHA (bot engeli), ICIS (Google'daki başlıkları çoğunlukla ücretli rapor sayfaları), TÜİK ve Eurostat (haber değil, sorguyla çalışan veri portalları; aylık elle bakılır), Malezya Kauçuk Kurulu (sayfa JavaScript ile yükleniyor) |
-| Hammadde göstergeleri | **Kısmen.** Doğal kauçuk TSR20 ve RSS3 (Dünya Bankası Pink Sheet, aylık, $/kg ve bugünkü kurla TL/kg); Brent (günlük), doğal kauçuk (IMF, aylık) ve ABD sentetik kauçuk üretici fiyat endeksi (aylık) FRED'den. Hepsi anahtarsız ve gecikmeli yayımlanır. Bütadien, stiren ve günlük kauçuk vadeli fiyatı için ücretsiz ve izinli kaynak yok; bunlar haberlerden izlenir |
+| Hammadde göstergeleri | **Kısmen.** Doğal kauçuk TSR20 ve RSS3 (Dünya Bankası Pink Sheet, aylık, $/kg ve bugünkü kurla TL/kg), Avrupa doğal gazı ve çinko (Pink Sheet, aylık); Brent (günlük), doğal kauçuk (IMF, aylık) ve ABD sentetik kauçuk üretici fiyat endeksi (aylık) FRED'den. Hepsi anahtarsız ve gecikmeli yayımlanır. Bütadien, stiren ve günlük kauçuk vadeli fiyatı için ücretsiz ve izinli kaynak yok; bunlar haberlerden izlenir |
 
 ## Sahiplik ve devir
 
@@ -69,7 +73,7 @@ Site kendi kendine çalışır. Senin yapacakların bunlarla sınırlı:
 
 ### 2. Dosyaları yükle
 1. Depo sayfasında **uploading an existing file** bağlantısına tıkla.
-2. Bu klasördeki tüm dosya ve klasörleri sürükleyip bırak: `index.html`, `haftalik.html`, `assets/`, `kaynaklar.yaml`, `manuel.csv`,
+2. Bu klasördeki tüm dosya ve klasörleri sürükleyip bırak: `index.html`, `fiyatlar.html`, `haftalik.html`, `assets/`, `ozel/`, `kaynaklar.yaml`, `manuel.csv`,
    `requirements.txt`, `requirements-dev.txt`, `pyproject.toml`, `README.md`, `scripts/`, `kg/`, `tests/`, `.github/`.
 3. **Commit changes**.
 
@@ -96,7 +100,8 @@ aynı yere `DEEPL_API_KEY` adıyla ekle. Gemini çalışmadığında başlıklar
 3. Site adresi: `https://KULLANICI-ADIN.github.io/kaucuk-gundemi/`
    (Settings > Pages sayfasında da yazar.) Bu bağlantıyı yöneticilerle paylaş.
 
-Bundan sonra site her gün **07:00** ve **17:15** civarında kendiliğinden güncellenir. `manuel.csv` ya da
+Bundan sonra site hafta içi her gün **07:00**, **12:00** ve **17:00** civarında kendiliğinden güncellenir (hafta sonu güncellenmez;
+pazartesi sabahı hafta sonunun haberleri de toplanır). `manuel.csv` ya da
 `kaynaklar.yaml` dosyasını değiştirdiğinde de birkaç dakika içinde güncellenir (bu çalışmalar yapay zekâ kotası harcamaz;
 o haberler sonraki zamanlanmış çalışmada Türkçeye çevrilir).
 GitHub zamanlanmış işleri bazen 5–30 dakika gecikmeli çalıştırır; bu normaldir.
@@ -117,6 +122,9 @@ Hiçbir şey yapman gerekmez. İstersen:
 | Hemen güncelle | Actions > Haberleri güncelle > Run workflow |
 | LinkedIn'de ya da bir forumda gördüğün haberi ekle | Telefondan Google Form (en kolayı, aşağıda) ya da depoda `manuel.csv` > kalem simgesi > yeni satır > Commit |
 | Haftalık toplantı için özet | Sitede **Haftalık özet** > **Yazdır / PDF** (son 7 günün öne çıkanları, kur ve hammadde haftalık değişimi) |
+| Fiyatlara bak | Ana sayfanın üstünde 8 ana gösterge (lisanslılar 🔒 parolayla); tümü için **Fiyatlar** sekmesi (kurlar, hammaddeler, lisanslı fiyatlar, 30/90 gün grafik) |
+| Ana sayfadaki göstergeleri değiştir | `kaynaklar.yaml` > `ana_gostergeler` |
+| Uyarı eşiklerini değiştir | `kaynaklar.yaml` > `uyarilar` |
 | Kaynak ekle / çıkar / kapat | `kaynaklar.yaml` dosyasını düzenle (dosyanın içinde açıklama var) |
 | İzlenen kelimeleri değiştir | `kaynaklar.yaml` > `izleme_listesi` |
 | Bir kaynak bozuldu mu? | Sitenin en altındaki **Kaynak durumu** bölümü; sorun varsa sitenin en üstünde de uyarı çıkar |
@@ -151,6 +159,45 @@ Elle eklenen bir haberi kaldırmak için satırı sil. 90 günden eski satırlar
 
 ---
 
+## Lisanslı fiyatlar (ICIS, Platts, SICOM)
+
+Bu fiyatlar şirket aboneliğinden gelen **lisanslı verilerdir**; site herkese açık olduğu için açık yayımlanmazlar.
+Depoda yalnızca **şifreli** bir dosya (`ozel/fiyatlar.json`) durur; sitede **parola** girilince tarayıcıda çözülür.
+Excel'in kendisi depoya hiçbir zaman girmez (`.gitignore` engeller). Parolayı yalnızca yöneticilerle paylaş.
+
+**İlk kurulum (bir kez):**
+1. Bir parola belirle (en az 10 karakter) ve bu Mac'e kaydet: `python scripts/fiyat_guncelle.py --parola-kaydet`
+2. Aynı parolayı GitHub'a ekle: depo > **Settings > Secrets and variables > Actions > New repository secret**,
+   Name: `KG_FIYAT_PAROLA`. (Kontrol modülü lisanslı fiyatların eşik ve eskime kontrolü için kullanır; değerler hiçbir yere yazılmaz.)
+3. Parolayı 2-3 yöneticiye güvenli bir yoldan ilet (şirket içi mesaj; e-posta zincirinde bırakma).
+
+**Excel geldikçe:**
+1. Excel'in bir sayfasında **Tarih** başlıklı bir sütun ve seri başlıkları olsun (ör. `SICOM`, `ICIS BDE`, `ICIS STY`, `Platts`).
+   Başlık adları `kaynaklar.yaml` > `ozel_fiyatlar` > `sutun` listesindekilerden biri olmalı; farklıysa oraya ekle.
+   Tarih `27.11.2026`, `2026-11-27` ya da Excel tarih hücresi olabilir. Yalnızca yeni satırları içeren bir Excel de yeter:
+   eski değerler korunur, aynı tarih varsa yenisi geçerli olur.
+2. Proje klasöründe: `python scripts/fiyat_guncelle.py dosya.xlsx` (parola Anahtar Zinciri'nden alınır)
+3. Gönder: `git add ozel/fiyatlar.json && git commit -m "Fiyat verisi" && git push`. Birkaç dakika içinde sitede görünür.
+
+Kontrol: `python scripts/fiyat_guncelle.py --kontrol` (seri adları ve son tarihleri gösterir, değer yazmaz).
+Parola değiştirmek: `python scripts/fiyat_guncelle.py --parola-degistir`, sonra 1. ve 2. adımı yeni parolayla tekrarla.
+**Parola unutulursa** şifreli geçmiş açılamaz: `ozel/fiyatlar.json`'u silip Excel'lerden yeniden oluştur.
+
+## Kontrol modülü (fiyat uyarıları)
+
+Her çalışmada (hafta içi 3 kez) göstergelerin son değeri bir öncekiyle karşılaştırılır. `kaynaklar.yaml` > `uyarilar` >
+`esikler` içindeki yüzdeyi aşan değişim olursa GitHub depoda **"Fiyat uyarısı: tarih saat"** başlıklı bir kayıt (issue) açar
+ve sana **e-posta** gelir. Örnek: USD/TRY bir bültende %1,5'ten fazla değişti, Brent %4 düştü, ICIS BDE %5'ten fazla arttı.
+
+- Aynı uyarı (aynı gösterge, aynı tarih) bir kez gelir. Kaydı okuduktan sonra **Close issue** ile kapatabilirsin.
+- Lisanslı fiyatlarda yalnızca yön ve eşik yazılır, **değer yazılmaz** (depodaki kayıtlar herkese açıktır).
+- `eskime_gun`: lisanslı bir seri bu kadar gün güncellenmezse "yeni Excel gönder" hatırlatması gelir.
+- Sistem sorunları (kaynak 48 saattir gelmiyor, TCMB kurları eski, hammadde güncellenemiyor, yapay zekâ reddedildi)
+  bundan ayrı olarak kırmızı çalışma e-postasıyla bildirilir (bkz. [Sorun giderme](#sorun-giderme)).
+- E-posta gelmiyorsa: GitHub > sağ üst profil > **Settings > Notifications** > "Email" açık mı; depo sayfasında **Watch** > "All activity".
+
+---
+
 ## Sorun giderme
 
 | Belirti | Çözüm |
@@ -163,6 +210,10 @@ Elle eklenen bir haberi kaldırmak için satırı sil. 90 günden eski satırlar
 | Bir kaynaktan haber gelmiyor | `kaynaklar.yaml`'da sorguyu sadeleştir ya da `aktif: false` yap. Türkçe aramada tırnaklı ifadeleri `OR` ile bağlamak güvenilmez; her ifadeyi ayrı kaynak yap. |
 | "Sorun kontrolü": Hammadde 'Doğal kauçuk TSR20' güncellenemiyor | Dünya Bankası sayfası değişmiş olabilir: [Yılda bir bakım](#yılda-bir-bakım-10-dakika) içindeki `pink_sheet_url` adımı. |
 | Sayfa izleme kaynağında başlıklar anlamsız ("Devamı" gibi) | Sitenin tasarımı değişmiş olabilir; kaynağı `aktif: false` yapıp Claude Code'a "sayfa izleme başlıklarını düzelt" de. |
+| Sitede lisanslı fiyatlar "Veri bekleniyor" | `ozel/fiyatlar.json` henüz yok: [Lisanslı fiyatlar](#lisanslı-fiyatlar-icis-platts-sicom) adımları. |
+| Parola doğru ama "Parola yanlış" diyor | Dosya yeni bir parolayla şifrelenmiş olabilir; güncel parolayı kontrol et. Tarayıcı çok eskiyse güncelle. |
+| `fiyat_guncelle.py`: "Excel'de 'Tarih' sütunu ... bulunamadı" | Excel'deki başlık adlarını `kaynaklar.yaml` > `ozel_fiyatlar` > `sutun` listesine ekle. |
+| "Fiyat uyarısı" e-postası gelmiyor | [Kontrol modülü](#kontrol-modülü-fiyat-uyarıları) son maddesi; Settings > General > Features > **Issues** açık olmalı. |
 | GitHub'da "Sorun kontrolü" kırmızı ama site güncel | Site her durumda son verilerle yayınlanır; kırmızı yalnızca bakım gerektiğini söyler. Çıktıdaki tek satırlık açıklamayı oku. |
 
 ### Kendi bilgisayarında denemek
@@ -189,11 +240,12 @@ python -m http.server                                                    # sitey
 | 5 | **Google Haberler engeli/429** | GitHub sunucularından çok istek gidince geçici 429 görülüyor | İstekler arası 6 sn bekleme ve yeniden deneme var; olmazsa Bing yedeği devreye girer. Sürekli olursa bekleme artırılabilir |
 | 6 | **Türkçe sektör haberi az ve gürültülü** | Türkçe aramalardan gelenlerin bir kısmı dolaylı ilgili | Yapay zekâ ilgisizleri eler; anahtar kelime yedeği daha geniş tutar. Sorgular `kaynaklar.yaml`'da birlikte iyileştirilebilir |
 | 7 | **Hammadde verileri gecikmeli ve aylık** (TSR20/RSS3 ~1 ay, IMF 1–2 ay) | Günlük fiyat kararı için kullanılamaz | Yön göstergesi olarak kullan. Günlük SICOM, ICIS bütadien/stiren ve Platts için ücretsiz ve izinli kaynak yok |
-| 8 | **Elle verilecek fiyat verileri (bekliyor)** | ICIS BDE/STY, Platts gibi abonelikle gelen fiyatları siteye ekleme isteği | Teknik olarak kolay (elle doldurulan bir tablo + piyasa kartı), ancak bu veriler lisanslı: **herkese açık sitede yayımlamak sözleşmeye aykırı olabilir.** Önce aboneliğin yeniden yayına izin verip vermediği kontrol edilmeli ya da site gizli yapılmalı. Karar verildiğinde eklenecek |
+| 8 | **Lisanslı fiyatlar parolayla korunuyor, gizli değil** | Parolayı bilen biri değerleri başkasına iletebilir; parola sızarsa şifreli dosya herkes tarafından açılabilir | Parolayı yalnızca yöneticilerle paylaş; sızdığından şüphelenirsen `--parola-degistir`. Aboneliğin şirket içi paylaşıma izin verdiğini teyit et |
 | 9 | **Kaynak sağlayıcıların ücretsiz koşulları değişebilir** (GitHub Actions/Pages, Gemini, Dünya Bankası, FRED) | Bir bileşen çalışmayı durdurabilir | Sistem durmaz, ilgili bölüm önceki veriyi gösterir ve "Sorun kontrolü" uyarır |
+| 10 | **FRED veri servisi zaman zaman yanıt vermiyor** (30.11.2026'da gözlendi) | Brent, IMF doğal kauçuk ve ABD sentetik kauçuk endeksi güncellenmeyebilir | Önceki değer gösterilir; 14 gün (günlük) / 100 gün (aylık) sürerse "Sorun kontrolü" uyarır |
 
 **Sonraki adım önerileri (öncelik sırasıyla):** (1) Bir hafta boyunca etiketsiz haber sayısını ve Kaynak durumunu izle;
-(2) elle fiyat verisi için lisans kararını ver (madde 8); (3) Organization'a taşı ve ikinci sahip ekle; (4) LinkedIn için Google Form'u kur.
+(2) lisanslı fiyat Excel'lerini ilk kez ekle ve parolayı GitHub'a gir; (3) Organization'a taşı ve ikinci sahip ekle; (4) LinkedIn için Google Form'u kur.
 
 ---
 
@@ -250,7 +302,12 @@ seçmeden önce şirket kartıyla açılacak bir hesabın kimde duracağına kar
 |---|---|
 | `index.html` | Sitenin iskeleti |
 | `assets/site.css`, `assets/site.js` | Sitenin görünümü ve çalışması |
+| `fiyatlar.html`, `assets/fiyatlar.js` | Fiyatlar sekmesi (kurlar, hammaddeler, lisanslı fiyatlar) |
+| `assets/ortak.js` | Ana sayfa ve Fiyatlar sayfasının ortak kodu (grafik, kartlar, parolayla şifre çözme) |
 | `haftalik.html`, `assets/haftalik.js`, `assets/haftalik.css` | Yazdırılabilir haftalık yönetim özeti |
+| `ozel/fiyatlar.json` | Lisanslı fiyatlar, **şifreli** (`scripts/fiyat_guncelle.py` üretir) |
+| `scripts/fiyat_guncelle.py` | Lisanslı fiyat Excel'ini şifreleyip `ozel/`e yazar |
+| `scripts/kontrol.py` | Kontrol modülü (iş akışı her çalışmada çalıştırır) |
 | `kaynaklar.yaml` | Kaynak listesi, hammadde göstergeleri, izleme listesi, anahtar kelimeler |
 | `manuel.csv` | Elle eklenen haberler |
 | `scripts/topla.py` | Toplayıcıyı başlatan kısa betik |

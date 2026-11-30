@@ -159,6 +159,18 @@ def birlestir(eski: dict | None, yeni: dict[str, list[list]], tanimlar: list[dic
     return {"guncelleme": iso(ortak.SIMDI), "seriler": seriler}
 
 
+def parola_degistir(eski_parola: str, yeni_parola: str) -> int:
+    """Geçmişi koruyarak şifreli dosyayı yeni parolayla yeniden şifreler. Dönüş: seri sayısı."""
+    if len(yeni_parola) < 10:
+        raise ValueError("Yeni parola en az 10 karakter olmalı")
+    veri = oku_sifreli(eski_parola)          # yanlış eski parolada InvalidTag
+    if veri is None:
+        raise ValueError("Şifreli dosya yok")
+    p = ortak.KOK / DOSYA
+    p.write_text(json.dumps(sifrele(veri, yeni_parola), ensure_ascii=False, indent=1), encoding="utf-8")
+    return len(veri.get("seriler", []))
+
+
 def guncelle(excel_yolu: Path, tanimlar: list[dict], parola: str) -> dict:
     """Excel'i okur, eski şifreli veriyle birleştirir, yeniden şifreleyip ozel/fiyatlar.json'a yazar. Özet döner."""
     if len(parola) < 10:
@@ -167,7 +179,11 @@ def guncelle(excel_yolu: Path, tanimlar: list[dict], parola: str) -> dict:
     if not yeni:
         adlar = ", ".join(str(a) for t in tanimlar for a in (t.get("sutun") or [t["kod"]]))
         raise ValueError(f"Excel'de 'Tarih' sütunu ve şu başlıklardan hiçbiri bulunamadı: {adlar}")
-    eski = oku_sifreli(parola)
+    try:
+        eski = oku_sifreli(parola)
+    except Exception as e:
+        raise ValueError("Mevcut ozel/fiyatlar.json bu parolayla açılmıyor. Parola yanlış olabilir; parolayı değiştirmek "
+                         "için: python scripts/fiyat_guncelle.py --parola-degistir") from e
     veri = birlestir(eski, yeni, tanimlar)
     p = ortak.KOK / DOSYA
     p.parent.mkdir(exist_ok=True)
