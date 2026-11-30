@@ -20,6 +20,7 @@ def test_veri_sozlesmesi_site_alanlari():
     sa = oku(veri, "site_ayar.json")
     assert sa["ana_gostergeler"][:3] == ["USD/TRY", "EUR/TRY", "EUR/USD"] and {"kod", "ad", "birim"} <= sa["ozel_fiyatlar"][0].keys()
     assert all("seri" not in t for t in sa["ozel_fiyatlar"])   # lisanslı değerler açık dosyaya girmez
+    assert sa["ozel_var"] is False                             # depoda şifreli dosya henüz yok
     # aynı sayfa farklı id'li iki haber ayrı kalmalı
     assert sum("portal.example" in x["url"] for x in h["haberler"]) == 2
 

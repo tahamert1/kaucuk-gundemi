@@ -175,7 +175,8 @@ function anaGostergeleriCiz(kapId, siteAyar, kur, emtia, ozelVeri, zarfVar) {
 const KILIT = { zarf: null, veri: null, yuklendi: false };
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 
-async function ozelZarfYukle() {
+async function ozelZarfYukle(siteAyar) {
+  if (siteAyar && siteAyar.ozel_var === false) { KILIT.zarf = null; KILIT.yuklendi = true; return null; }
   try {
     const r = await fetch(`ozel/fiyatlar.json?v=${Date.now()}`, { cache: "no-store" });
     KILIT.zarf = r.ok ? await r.json() : null;

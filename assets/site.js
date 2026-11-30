@@ -348,7 +348,7 @@ if ("IntersectionObserver" in window) {
 
   SAYFA_VERI = { siteAyar: deger(siteAyar), kur: deger(kur), emtia: deger(emtia) };
   gostergeleriCiz();
-  ozelZarfYukle().then(async z => { if (z) { await kayitliAnahtarlaAc(); gostergeleriCiz(); } });
+  ozelZarfYukle(SAYFA_VERI.siteAyar).then(async z => { if (z) await kayitliAnahtarlaAc(); gostergeleriCiz(); });
   ozetCiz(deger(ozet));
   kaynakCiz(deger(kaynak));
 

@@ -69,7 +69,7 @@ document.addEventListener("click", e => {
   const [kur, emtia, siteAyar] = await Promise.allSettled(["kurlar.json", "emtia.json", "site_ayar.json"].map(jsonGetir));
   const deger = s => s.status === "fulfilled" ? s.value : null;
   Object.assign(V, { kur: deger(kur), emtia: deger(emtia), siteAyar: deger(siteAyar) });
-  await ozelZarfYukle();
+  await ozelZarfYukle(V.siteAyar);
   if (KILIT.zarf) await kayitliAnahtarlaAc();
   ciz();
   $("guncellemeBilgisi").textContent = V.kur && V.kur.guncelleme

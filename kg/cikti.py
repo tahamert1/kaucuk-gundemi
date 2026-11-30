@@ -43,6 +43,7 @@ def yz_durumu(yz, eski_yz: dict, haberler: list[dict]) -> dict:
 def site_ayari(ayar: dict) -> dict:
     """Sitenin kod bilmeden ayarlanan kısmı: ana sayfa göstergeleri ve lisanslı serilerin adları (DEĞERLERİ değil)."""
     return {"ana_gostergeler": [str(x) for x in ayar.get("ana_gostergeler") or []],
+            "ozel_var": (ortak.KOK / "ozel" / "fiyatlar.json").exists(),   # site dosya yokken boşuna istemesin
             "ozel_fiyatlar": [{k: t.get(k, "") for k in ("kod", "ad", "birim", "siklik", "aciklama")}
                               for t in ayar.get("ozel_fiyatlar") or [] if isinstance(t, dict) and t.get("kod")]}
 
