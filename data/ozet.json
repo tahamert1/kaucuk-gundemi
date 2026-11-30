@@ -1,22 +1,27 @@
 {
- "guncelleme": "2026-11-30T10:20:34Z",
+ "guncelleme": "2026-11-30T11:12:00Z",
  "maddeler": [
   {
-   "metin": "Geçtiğimiz hafta stiren piyasasında zayıf bir düşüş yaşanmıştır.",
+   "metin": "Stiren piyasası ve 1,3-butadien fiyatları Kasım ayında düşüş yaşarken, Rusya'nın petrokimya tesislerine düzenlenen saldırılar ve ham petrol üretim öngörüleri maliyet artış risklerini gündeme getirmektedir.",
    "haber_idleri": [
-    "7ac0da65945c"
+    "7ac0da65945c",
+    "70a4161e3dae",
+    "fd216ec81455",
+    "6a9ae3f4b717"
    ]
   },
   {
-   "metin": "AB, uygulama öncesinde EUDR bilgi sistemini güncellemiştir.",
+   "metin": "Zayıf talep ve Çin rekabeti Alman kauçuk tedarikçilerini baskılarken, lastik üreticileri artan maliyetler sebebiyle fiyat artışlarına gitmektedir.",
+   "haber_idleri": [
+    "13ce36ba6a95",
+    "35b38c79fbe7",
+    "4e303d09bea7"
+   ]
+  },
+  {
+   "metin": "AB'nin EUDR bilgi sistemini güncellemesi maliyet artış yönlü bir etki oluşturmaktadır.",
    "haber_idleri": [
     "66f516539b44"
-   ]
-  },
-  {
-   "metin": "Zayıf talep ve Çin rekabeti Alman kauçuk tedarikçilerini baskı altına almaktadır.",
-   "haber_idleri": [
-    "13ce36ba6a95"
    ]
   }
  ]
