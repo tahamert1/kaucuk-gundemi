@@ -30,6 +30,26 @@ Sadece JSON dizi döndür: [{"id":..., "ilgili":..., ...}, ...]
 """
 
 
+# 30.11.2026 ilk canlı çalışmada gemini-flash-latest sürekli 503 (aşırı yük) verdi; hafif model yedek.
+VARSAYILAN_MODELLER = "gemini-flash-latest,gemini-flash-lite-latest"
+
+
+CAGRI_ARALIK = 13  # sn: dakikada en fazla ~4-5 istek (ücretsiz katmanın dakika sınırına takılmamak için)
+
+
+def hata_ayrintisi(r) -> str:
+    """Google hata yanıtından aşılan kota adını ve mesajı çıkarır (ör. GenerateRequestsPerDay...). Anahtar içermez."""
+    try:
+        j = r.json()
+        e = j.get("error", {}) if isinstance(j, dict) else {}
+        kotalar = [v.get("quotaId", "") for d in e.get("details") or [] if isinstance(d, dict)
+                   for v in d.get("violations") or [] if isinstance(v, dict)]
+        parcalar = [", ".join(k for k in kotalar if k), str(e.get("message") or "")[:200]]
+        return " | ".join(p for p in parcalar if p)
+    except Exception:
+        return ""
+
+
 class KotaDoldu(Exception):
     pass
 
@@ -47,7 +67,8 @@ class YZ:
 
     def __init__(self):
         self.anahtar = os.getenv("GEMINI_API_KEY", "").strip()
-        modeller = os.getenv("GEMINI_MODEL", "").strip() or "gemini-flash-latest"
+        # Sırayla denenir: biri kota (429), aşırı yük (503) ya da "bulunamadı" (404) verirse sıradakine geçilir.
+        modeller = os.getenv("GEMINI_MODEL", "").strip() or VARSAYILAN_MODELLER
         self.modeller = [m.strip() for m in modeller.split(",") if m.strip()]
         self.bitis = time.monotonic() + 8 * 60  # bu çalışmada YZ için en fazla 8 dakika
         self.kapali = not self.anahtar or ortak.DEMO
@@ -56,6 +77,7 @@ class YZ:
         self.bicim_hatasi = 0
         self.gonderilen = 0     # etiketleme için gönderilen haber
         self.etiketlenen = 0    # geçerli yanıt alınan haber
+        self.degerlendirilen: set[str] = set()  # YZ'nin gerçekten yanıt verdiği haber id'leri
         self.son_hata = ""
         self.kota_goruldu = False
         self.son_cagri = 0.0
@@ -66,7 +88,7 @@ class YZ:
         if time.monotonic() > self.bitis:
             self.kapali, self.durum = True, "süre bütçesi doldu"
             raise RuntimeError(self.durum)
-        bekle = 7 - (time.monotonic() - self.son_cagri)  # dakikada en fazla ~8 istek
+        bekle = CAGRI_ARALIK - (time.monotonic() - self.son_cagri)
         if bekle > 0:
             time.sleep(bekle)
         govde = {"contents": [{"role": "user", "parts": [{"text": istem}]}],
@@ -87,6 +109,11 @@ class YZ:
                         continue
                     break
                 break
+            if r.status_code in (429, 500, 503):
+                ayrinti = hata_ayrintisi(r)
+                if ayrinti:
+                    log(f"Gemini {model} {r.status_code} ayrıntısı: {ayrinti}")
+                    self.son_hata = f"{r.status_code}: {ayrinti}"[:200]
             if r.status_code == 429:
                 self.kota_goruldu = True
                 if model != self.modeller[-1]:
@@ -94,6 +121,9 @@ class YZ:
                     continue
                 self.kapali, self.durum = True, "ücretsiz kota doldu (429)"
                 raise KotaDoldu(self.durum)
+            if r.status_code in (500, 503) and model != self.modeller[-1]:
+                log(f"Gemini {model} şu an yanıt vermiyor ({r.status_code}), sıradaki model deneniyor")
+                continue
             if r.status_code == 404:
                 log(f"UYARI: Gemini modeli bulunamadı: {model}")
                 self.modeller.remove(model)
@@ -152,6 +182,7 @@ def yz_etiketle(haberler: list[dict], yz: YZ) -> dict[str, dict]:
             for y in kayitlar:
                 if isinstance(y, dict) and metin_al(y.get("id")) in gecerli:
                     islenen[metin_al(y["id"])] = y
+                    yz.degerlendirilen.add(metin_al(y["id"]))
                     gecerli_sayi += 1
             yz.etiketlenen += gecerli_sayi
             if gecerli_sayi == 0:

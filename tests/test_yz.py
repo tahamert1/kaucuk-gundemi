@@ -11,10 +11,11 @@ def test_kota_dolunca_hizla_birakir():
     def post(url, **k):
         cagri.append(url); return Yanit(429)
     bas = time.monotonic()
-    veri = calistir_yz(post, {"GEMINI_API_KEY": "x", "DEEPL_API_KEY": ""})
+    veri = calistir_yz(post, {"GEMINI_API_KEY": "x", "DEEPL_API_KEY": "", "GEMINI_MODEL": ""})
     d = oku(veri, "kaynak_durumu.json")
     assert "kota" in d["yz"]["durum"], d["yz"]
-    assert len(cagri) == 2, f"429 sonrası en fazla 2 deneme olmalı, {len(cagri)} oldu"
+    # varsayılan 2 model: her biri için 429 sonrası en fazla 2 deneme, sonra YZ o çalışmada kapanır
+    assert len(cagri) == 4, f"429 sonrası model başına en fazla 2 deneme olmalı, {len(cagri)} oldu"
     assert time.monotonic() - bas < 10
     h = oku(veri, "haberler.json")["haberler"]
     assert h and all(not x["ai"] for x in h), "yedek yöntemle yine de haber listelenmeli"
@@ -78,3 +79,38 @@ def test_yeni_sektor_kelimeleri_konu_atar():
     assert kat("Japanese rubber futures post weekly gain") == "dogal"
     assert kat("Car sales in Europe rose in October") == "musteri"
     assert kat("Futbolda transfer dönemi") is None
+
+
+def test_gemini_cokunce_ilgisiz_sayilan_haber_gorulmedi_kalir():
+    """Gemini 503 verirse anahtar kelimeye takılan haber "görüldü" sayılmaz; sonraki çalışmada YZ'ye gider.
+    YZ gerçekten "ilgisiz" derse görüldü sayılır (her çalışmada tekrar gönderilip kota harcanmasın)."""
+    from kg.ortak import kimlik
+    spor = kimlik("https://spor.example/x", "")
+    veri = calistir_yz(lambda url, **k: Yanit(503), {"GEMINI_API_KEY": "x", "GEMINI_MODEL": "a"})
+    assert spor not in oku(veri, "gorulen.json")["idler"]
+    def post(url, **k):
+        return Yanit(200, gemini_govde([{"id": g["id"], "ilgili": False} for g in gemini_girdisi(k)]))
+    veri = calistir_yz(post, {"GEMINI_API_KEY": "x"})
+    assert spor in oku(veri, "gorulen.json")["idler"]
+
+
+def test_503_veren_modelden_siradakine_gecer():
+    cagrilan = []
+    def post(url, **k):
+        cagrilan.append(url.split("/models/")[1].split(":")[0])
+        if "/models/a:" in url:
+            return Yanit(503)
+        return Yanit(200, gemini_govde([{"id": g["id"], "ilgili": True, "baslik_tr": "Türkçe"} for g in gemini_girdisi(k)]))
+    veri = calistir_yz(post, {"GEMINI_API_KEY": "x", "GEMINI_MODEL": "a,b"})
+    h = oku(veri, "haberler.json")["haberler"]
+    assert "b" in cagrilan and h and all(x["ai"] for x in h), cagrilan
+
+
+def test_hata_ayrintisi_kota_adini_okur():
+    from kg.yz import hata_ayrintisi
+    govde = {"error": {"code": 429, "message": "You exceeded your current quota.", "details": [
+        {"@type": "type.googleapis.com/google.rpc.QuotaFailure",
+         "violations": [{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}]}]}}
+    a = hata_ayrintisi(Yanit(429, govde))
+    assert "PerDay" in a and "exceeded" in a
+    assert hata_ayrintisi(Yanit(503, None)) == "" and hata_ayrintisi(Yanit(503, {"error": "metin"})) == ""

@@ -132,9 +132,9 @@ def calistir():
             log(f"Önceden etiketlenemeyen {len(sonuclar)} haber YZ ile yeniden işlendi")
     tutulan = {h["id"] for h in islenen}
     for h in adaylar:
-        # Anahtar yokken (ör. push çalışması) anahtar kelimeye takılıp atılan haber "görüldü" sayılmaz;
-        # sonraki zamanlanmış çalışmada yapay zekâ ile yeniden değerlendirilir.
-        if h["id"] not in tutulan and not yz.anahtar:
+        # YZ'nin değerlendirmediği (anahtar yok, kota, 503) ve anahtar kelimeye takılıp atılan haber "görüldü" sayılmaz;
+        # sonraki çalışmada yapay zekâ ile yeniden değerlendirilir. YZ "ilgisiz" dediyse görüldü sayılır.
+        if h["id"] not in tutulan and h["id"] not in yz.degerlendirilen:
             continue
         if h["id"] not in gorulen:
             gorulen.add(h["id"])
