@@ -164,3 +164,20 @@ def test_yapay_zeka_false_kaynak_gemini_ye_gitmez_ilgi_filtresi_eler():
         sonuc = {x["id"] for x in zenginlestir(haberler, ayar, yz)}
     assert "t" not in gonderilen and {"i1", "i2", "k"} <= set(gonderilen)
     assert sonuc == {"t", "i2", "k"}  # İKMİB'in ilgisiz duyurusu elendi; filtresiz sayfa izleme (Kauçuk Derneği) kaldı
+
+
+def test_gunluk_kota_dolan_model_beklemeden_ve_kalici_atlanir():
+    from kg.yz import YZ
+    govde_kota = {"error": {"message": "quota", "details": [{"violations": [{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}]}]}}
+    cagrilan, uykular = [], []
+    def post(url, **k):
+        model = url.split("/models/")[1].split(":")[0]
+        cagrilan.append(model)
+        return Yanit(429, govde_kota) if model == "a" else Yanit(200, gemini_govde([{"id": "x"}]))
+    with mock.patch("requests.post", post), mock.patch("time.sleep", uykular.append), \
+         mock.patch.dict("os.environ", {"GEMINI_API_KEY": "k", "GEMINI_MODEL": "a,b"}):
+        yz = YZ()
+        yz.cagir("1")
+        yz.cagir("2")
+    assert cagrilan == ["a", "b", "b"], cagrilan   # ikinci çağrıda kotası dolan model hiç denenmez
+    assert 30 not in uykular                        # günlük kotada 30 sn beklenmez

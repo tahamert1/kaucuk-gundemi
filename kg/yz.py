@@ -103,7 +103,7 @@ class YZ:
                     time.sleep(10)
                     continue
                 if r.status_code == 429:
-                    if deneme == 0:
+                    if deneme == 0 and "PerDay" not in hata_ayrintisi(r):  # günlük kota dolduysa beklemenin anlamı yok
                         log("Gemini 429 (dakika sınırı olabilir), 30 sn bekleniyor")
                         time.sleep(30)
                         continue
@@ -117,7 +117,8 @@ class YZ:
             if r.status_code == 429:
                 self.kota_goruldu = True
                 if model != self.modeller[-1]:
-                    log(f"Gemini {model} kotası dolu, sıradaki model deneniyor")
+                    log(f"Gemini {model} kotası dolu, bu çalışmada sıradaki model kullanılacak")
+                    self.modeller.remove(model)  # sonraki çağrılar doğrudan yedek modele gitsin
                     continue
                 self.kapali, self.durum = True, "ücretsiz kota doldu (429)"
                 raise KotaDoldu(self.durum)
