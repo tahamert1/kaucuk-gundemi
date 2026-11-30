@@ -26,10 +26,13 @@ Sahibi tek kişi, Python bilgisi orta/az. **Maliyet sıfır olmalı, bakım en a
   `ilgi_filtresi: true` (sayfa izlemede anahtar kelime filtresi), `desen` (metin ya da liste; listede hepsi geçmeli), url'de `{yil}`.
   Emtia: varsayılan FRED; `kaynak: dunya_bankasi` + `sutun` (Pink Sheet), `donusum: cent_lb | usd_kg`; `pink_sheet_url` yedek adres.
 - `manuel.csv` (+ isteğe bağlı Google E-Tablo CSV): elle eklenen haberler (LinkedIn).
-- `index.html` + `assets/site.css` + `assets/site.js`: derleme adımı olmayan statik site.
+- `index.html` + `assets/site.css` + `assets/ortak.js` + `assets/site.js`: derleme adımı olmayan statik site.
+  Ana sayfanın üstünde `ana_gostergeler` (8 kart; lisanslılar parolayla açılır). `fiyatlar.html` + `assets/fiyatlar.js`: Fiyatlar sekmesi.
+  `ortak.js` iki sayfanın ortak kodudur (yardımcılar, grafik, kartlar, WebCrypto şifre çözme); `site.js` yalnızca haberler.
   `haftalik.html` + `assets/haftalik.js` + `assets/haftalik.css`: yazdırılabilir haftalık yönetim özeti (aynı JSON'ları okur). Veriyi `data/*.json`'dan okur.
-- `.github/workflows/guncelle.yml`: 07:00 ve 17:15 TR (04:00 ve 14:15 UTC) + elle + push tetikleyicisi;
-  test → demo → topla → data commit → Pages yayını → sorun kontrolü.
+- `.github/workflows/guncelle.yml`: hafta içi 07:00, 12:00, 17:00 TR (04:00, 09:00, 14:00 UTC) + elle + push tetikleyicisi;
+  test → demo → topla → kontrol modülü → data commit → Pages yayını → uyarıları bildir (issue) → sorun kontrolü.
+  Hafta sonu çalışma yok: pazartesi Google arama penceresi +2 gün, RSS yaş sınırı 5 gün.
 - `tests/test_<modül>.py` + `tests/conftest.py` + `tests/yardimci.py` + `tests/fixtures_uret.py`: internetsiz pytest testleri. Örnek dosyalar her test çalışmasında şimdiki
   zamana göre üretilir (sabit tarihli fixture yazma; testler birkaç gün sonra kırılır).
 - `pyproject.toml`: ruff ve pytest ayarları. `requirements-dev.txt`: pytest, ruff (iş akışı da kurar).
