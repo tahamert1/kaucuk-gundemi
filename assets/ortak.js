@@ -1,0 +1,251 @@
+/* =============================================================
+   Kauçuk Gündemi — ortak betik (index.html ve fiyatlar.html)
+   Yardımcılar, grafik, piyasa kartları, ana göstergeler ve lisanslı fiyatların parolayla çözülmesi.
+   Şifre biçimi kg/ozel.py ile aynıdır: PBKDF2-SHA256 -> AES-GCM-256.
+   ============================================================= */
+"use strict";
+
+const GUN = 864e5;
+const $ = id => document.getElementById(id);
+const kacis = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const guvenliUrl = u => /^https?:\/\//i.test(u || "") ? u : "#";
+const sayi = (v, h = 2) => v == null ? "—" : Number(v).toLocaleString("tr-TR", { minimumFractionDigits: h, maximumFractionDigits: h });
+const yuzde = d => d == null ? "" : `<span class="${d > 0 ? "artis" : d < 0 ? "dusus" : ""}">${d > 0 ? "+" : ""}${sayi(d, 2)}%</span>`;
+const gunAdi = ymd => ymd ? new Date(ymd.slice(0, 10) + "T12:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) : "";
+const ayAdi = ym => ym ? new Date(ym.slice(0, 7) + "-15T12:00:00").toLocaleDateString("tr-TR", { month: "long", year: "numeric" }) : "";
+function tarihSaat(isoStr) {
+  if (!isoStr) return "—";
+  const t = new Date(isoStr);
+  return t.toLocaleDateString("tr-TR", { day: "numeric", month: "long" }) + " " +
+         t.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+}
+
+async function jsonGetir(yol) {
+  const r = await fetch(`${yol.includes("/") ? yol : "data/" + yol}?v=${Date.now()}`, { cache: "no-store" });
+  if (!r.ok) throw new Error(`${yol}: ${r.status}`);
+  return r.json();
+}
+
+/* ================= GRAFİK ================= */
+// Kütüphanesiz çizgi grafik. Üzerine gelince (ya da dokununca / klavyeyle ok tuşları) o noktanın tarihi ve değeri görünür.
+const GRAFIKLER = [];
+let GRAFIK_GUN = 30;          // 30 ya da 90 gün
+try { GRAFIK_GUN = localStorage.getItem("kg_grafik_gun") === "90" ? 90 : 30; } catch (_) { /* depolama kapalı olabilir */ }
+
+function grafik(seri, ondalik = 2, aylik = false, w = 300, h = 56) {
+  if (!seri || seri.length < 2) return "";
+  const v = seri.map(s => s[1]), en = Math.min(...v), ust = Math.max(...v);
+  const y = d => ust === en ? h / 2 : h - 3 - (d - en) / (ust - en) * (h - 6);
+  const p = v.map((d, i) => `${(i / (v.length - 1) * w).toFixed(1)},${y(d).toFixed(1)}`).join(" ");
+  const no = GRAFIKLER.push({ seri, ondalik, aylik, w, h, y }) - 1;
+  const etiket = t => aylik ? ayAdi(t) : gunAdi(t);
+  const ozet = `${etiket(seri[0][0])} – ${etiket(seri.at(-1)[0])}: en düşük ${sayi(en, ondalik)}, en yüksek ${sayi(ust, ondalik)}, son ${sayi(v.at(-1), ondalik)}. Ok tuşlarıyla noktalar arasında gezinin.`;
+  return `<div class="grafik" data-grafik="${no}" tabindex="0" role="img" aria-label="${kacis(ozet)}">
+    <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+      <polyline points="${p}" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+      <line class="imlec" x1="0" x2="0" y1="0" y2="${h}" vector-effect="non-scaling-stroke" visibility="hidden"/></svg>
+    <span class="nokta" hidden></span><span class="ipucu" aria-live="polite" hidden></span></div>`;
+}
+
+function grafikGoster(kap, i) {
+  const g = GRAFIKLER[Number(kap.dataset.grafik)];
+  if (!g) return;
+  i = Math.max(0, Math.min(g.seri.length - 1, i));
+  kap.dataset.i = i;
+  const [t, d] = g.seri[i], oran = i / (g.seri.length - 1);
+  const cizgi = kap.querySelector(".imlec"), nokta = kap.querySelector(".nokta"), ipucu = kap.querySelector(".ipucu");
+  cizgi.setAttribute("x1", oran * g.w); cizgi.setAttribute("x2", oran * g.w); cizgi.setAttribute("visibility", "visible");
+  nokta.hidden = false; nokta.style.left = `${oran * 100}%`; nokta.style.top = `${g.y(d) / g.h * 100}%`;
+  ipucu.hidden = false; ipucu.textContent = `${g.aylik ? ayAdi(t) : gunAdi(t)}: ${sayi(d, g.ondalik)}`;
+  ipucu.style.left = `${Math.min(Math.max(oran * 100, 18), 82)}%`;
+}
+function grafikGizle(kap) {
+  kap.querySelector(".imlec")?.setAttribute("visibility", "hidden");
+  kap.querySelectorAll(".nokta,.ipucu").forEach(x => { x.hidden = true; });
+}
+// Bir kapsayıcıdaki tüm grafiklere fare/dokunma/klavye olaylarını bağlar (bir kez çağrılır).
+function grafikOlaylari(kap) {
+  if (!kap) return;
+  kap.addEventListener("pointermove", e => {
+    const g0 = e.target.closest(".grafik");
+    if (!g0) return;
+    const g = GRAFIKLER[Number(g0.dataset.grafik)], r = g0.getBoundingClientRect();
+    if (g && r.width) grafikGoster(g0, Math.round((e.clientX - r.left) / r.width * (g.seri.length - 1)));
+  });
+  kap.addEventListener("pointerleave", () => kap.querySelectorAll(".grafik").forEach(grafikGizle), true);
+  kap.addEventListener("focusout", e => { if (e.target.closest(".grafik")) grafikGizle(e.target.closest(".grafik")); });
+  kap.addEventListener("keydown", e => {
+    const g0 = e.target.closest(".grafik");
+    if (!g0 || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    e.preventDefault();
+    const son = GRAFIKLER[Number(g0.dataset.grafik)].seri.length - 1;
+    const i = g0.dataset.i === undefined ? son : Number(g0.dataset.i);
+    grafikGoster(g0, { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: son }[e.key]);
+  });
+}
+
+// Seçilen döneme göre seri: günlük seriler son N gözlem, aylık seriler 30 günde 12 ay, 90 günde 24 ay
+const donemSeri = (seri, aylik) => (seri || []).slice(-(aylik ? (GRAFIK_GUN === 30 ? 12 : 24) : GRAFIK_GUN));
+const degisimHesapla = seri => (seri && seri.length > 1 && seri.at(-2)[1]) ? (seri.at(-1)[1] / seri.at(-2)[1] - 1) * 100 : null;
+
+/* ================= KARTLAR ================= */
+const bultenNotu = n => n ? ` <span title="Ortalamaya giren TCMB bülteni sayısı">(${n} bülten)</span>` : "";
+
+function donusumSatiri(e, usdTry) {
+  // ¢/lb ya da $/kg -> $/ton ve TL/kg (1 lb = 0,45359237 kg)
+  if (e.deger == null || !["cent_lb", "usd_kg"].includes(e.donusum)) return "";
+  const usdKg = e.donusum === "usd_kg" ? e.deger : e.deger / 100 / 0.45359237;
+  return `<div class="donusum">≈ ${sayi(usdKg * 1000, 0)} $/ton${usdTry ? `, ≈ ${sayi(usdKg * usdTry, 2)} TL/kg (bugünkü kurla)` : ""}</div>`;
+}
+
+function kurKarti(x) {
+  return `<div class="piyasa">
+    <div class="ad"><span>${kacis(x.kod)}</span><span>${kacis(x.ad)}</span></div>
+    <div class="deger">${sayi(x.deger, 4)}</div>
+    <div class="degisim">${yuzde(x.degisim_yuzde)}</div>
+    ${grafik(donemSeri(x.seri), 4)}
+    <div class="alt">${x.ay_ort != null ? `${ayAdi(x.ay)} (ay başından): ${sayi(x.ay_ort, 4)}${bultenNotu(x.ay_bulten)}` : ""}${x.onceki_ay_ort != null ? `<br>${ayAdi(x.onceki_ay)} ortalaması: ${sayi(x.onceki_ay_ort, 4)}${bultenNotu(x.onceki_ay_bulten)}` : ""}<br>Grafik: son ${Math.min(GRAFIK_GUN, (x.seri || []).length)} TCMB bülteni</div>
+  </div>`;
+}
+
+function emtiaKarti(e, usdTry) {
+  const aylik = e.siklik === "aylık";
+  return `<div class="piyasa">
+    <div class="ad"><span>${kacis(e.ad)}</span><span>${aylik ? "aylık" : "günlük"}</span></div>
+    <div class="deger">${sayi(e.deger, 2)}<small>${kacis(e.birim || "")}</small></div>
+    <div class="degisim">${yuzde(e.degisim_yuzde)} <span class="soluk-not">${aylik ? "önceki aya göre" : "önceki güne göre"}</span></div>
+    ${donusumSatiri(e, usdTry)}
+    ${grafik(donemSeri(e.seri_verisi, aylik), 2, aylik)}
+    <div class="alt">Son veri: ${aylik ? ayAdi(e.tarih) : gunAdi(e.tarih)}${e.aciklama ? `<br>${kacis(e.aciklama)}` : ""}
+      ${e.hata ? `<br><span class="hata">Son güncelleme başarısız; önceki değer gösteriliyor.</span>` : ""}</div>
+  </div>`;
+}
+
+function ozelKarti(s) {
+  const son = (s.seri || []).at(-1) || [], aylik = s.siklik === "aylık";
+  return `<div class="piyasa ozel-kart">
+    <div class="ad"><span>${kacis(s.ad)}</span><span>${kacis(s.siklik || "")} <span class="kilit-rozet" title="Lisanslı veri">🔒</span></span></div>
+    <div class="deger">${sayi(son[1], 2)}<small>${kacis(s.birim || "")}</small></div>
+    <div class="degisim">${yuzde(degisimHesapla(s.seri))} <span class="soluk-not">önceki değere göre</span></div>
+    ${grafik(donemSeri(s.seri, aylik), 2, aylik)}
+    <div class="alt">Son veri: ${gunAdi(son[0])}${s.aciklama ? `<br>${kacis(s.aciklama)}` : ""}</div>
+  </div>`;
+}
+
+/* ================= ANA GÖSTERGELER ================= */
+// Kod: kur (USD/TRY), emtia seri kodu (DCOILBRENTEU) ya da lisanslı seri kodu (ICIS_BDE). Sıra kaynaklar.yaml > ana_gostergeler.
+function gostergeBul(kod, kur, emtia, ozelVeri, ozelTanim) {
+  const k = ((kur && kur.kurlar) || []).find(x => x.kod === kod);
+  if (k) return { ad: k.kod, alt: k.ad, deger: k.deger, ondalik: 4, birim: "", degisim: k.degisim_yuzde, tarih: k.seri?.at(-1)?.[0], seri: k.seri };
+  const e = ((emtia && emtia.kalemler) || []).find(x => x.seri === kod);
+  if (e) return { ad: e.ad, alt: e.siklik, deger: e.deger, ondalik: 2, birim: e.birim, degisim: e.degisim_yuzde, tarih: e.tarih, seri: e.seri_verisi, aylik: e.siklik === "aylık" };
+  const tanim = (ozelTanim || []).find(x => x.kod === kod);
+  const s = ((ozelVeri && ozelVeri.seriler) || []).find(x => x.kod === kod);
+  if (s) return { ad: s.ad, alt: s.siklik, deger: s.seri?.at(-1)?.[1], ondalik: 2, birim: s.birim, degisim: degisimHesapla(s.seri), tarih: s.seri?.at(-1)?.[0], seri: s.seri, ozel: true };
+  if (tanim) return { ad: tanim.ad, alt: tanim.siklik, ozel: true, kilitli: true };
+  return null;
+}
+
+function anaGostergeleriCiz(kapId, siteAyar, kur, emtia, ozelVeri, zarfVar) {
+  const kap = $(kapId);
+  if (!kap) return;
+  const kodlar = (siteAyar && siteAyar.ana_gostergeler && siteAyar.ana_gostergeler.length)
+    ? siteAyar.ana_gostergeler : ["USD/TRY", "EUR/TRY", "EUR/USD", "DCOILBRENTEU"];
+  kap.innerHTML = kodlar.map(kod => {
+    const g = gostergeBul(kod, kur, emtia, ozelVeri, siteAyar && siteAyar.ozel_fiyatlar);
+    if (!g) return "";
+    if (g.kilitli) {
+      return `<div class="gosterge kilitli">
+        <div class="g-ad">${kacis(g.ad)}</div>
+        <div class="g-deger">🔒</div>
+        <div class="g-alt">${!KILIT.yuklendi ? "Yükleniyor…" : zarfVar
+          ? `<button type="button" class="metin-dugme" data-kilit-ac>Parola ile görüntüle</button>` : "Veri bekleniyor"}</div>
+      </div>`;
+    }
+    return `<div class="gosterge${g.ozel ? " ozel" : ""}">
+      <div class="g-ad">${kacis(g.ad)}${g.ozel ? ' <span class="kilit-rozet" title="Lisanslı veri">🔒</span>' : ""}</div>
+      <div class="g-deger">${sayi(g.deger, g.ondalik)}<small>${kacis(g.birim || "")}</small></div>
+      <div class="g-alt">${yuzde(g.degisim)} <span class="soluk-not">${g.tarih ? (g.aylik ? ayAdi(g.tarih) : gunAdi(g.tarih)) : ""}</span></div>
+      ${grafik((g.seri || []).slice(g.aylik ? -12 : -30), g.ondalik, !!g.aylik, 200, 36)}
+    </div>`;
+  }).join("");
+}
+
+/* ================= LİSANSLI FİYATLAR (ŞİFRELİ) ================= */
+const KILIT = { zarf: null, veri: null, yuklendi: false };
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+async function ozelZarfYukle() {
+  try {
+    const r = await fetch(`ozel/fiyatlar.json?v=${Date.now()}`, { cache: "no-store" });
+    KILIT.zarf = r.ok ? await r.json() : null;
+  } catch (_) { KILIT.zarf = null; }
+  KILIT.yuklendi = true;
+  return KILIT.zarf;
+}
+
+async function zarfiCoz(anahtar) {
+  const z = KILIT.zarf;
+  const duz = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(z.iv) }, anahtar, b64(z.veri));
+  return JSON.parse(new TextDecoder().decode(duz));
+}
+
+// Parolayla aç. Başarılıysa anahtar bu sekme kapanana kadar hatırlanır (parolanın kendisi saklanmaz).
+async function kilidiAc(parola) {
+  const z = KILIT.zarf;
+  if (!z || !crypto.subtle) throw new Error("Şifreli veri yok ya da tarayıcı desteklemiyor");
+  const temel = await crypto.subtle.importKey("raw", new TextEncoder().encode(parola), "PBKDF2", false, ["deriveKey"]);
+  const anahtar = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: b64(z.tuz), iterations: Number(z.tur) },
+    temel, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
+  KILIT.veri = await zarfiCoz(anahtar);            // yanlış parolada hata fırlatır
+  try {
+    const ham = new Uint8Array(await crypto.subtle.exportKey("raw", anahtar));
+    sessionStorage.setItem("kg_ozel_anahtar", JSON.stringify({ tuz: z.tuz, k: btoa(String.fromCharCode(...ham)) }));
+  } catch (_) { /* depolama kapalı olabilir */ }
+  return KILIT.veri;
+}
+
+async function kayitliAnahtarlaAc() {
+  try {
+    const kayit = JSON.parse(sessionStorage.getItem("kg_ozel_anahtar") || "null");
+    if (!kayit || !KILIT.zarf || kayit.tuz !== KILIT.zarf.tuz) return null;   // dosya yeniden şifrelendiyse parola tekrar sorulur
+    const anahtar = await crypto.subtle.importKey("raw", b64(kayit.k), "AES-GCM", false, ["decrypt"]);
+    KILIT.veri = await zarfiCoz(anahtar);
+    return KILIT.veri;
+  } catch (_) { return null; }
+}
+
+function kilidiKapat() {
+  KILIT.veri = null;
+  try { sessionStorage.removeItem("kg_ozel_anahtar"); } catch (_) { /* yok say */ }
+}
+
+// Parola formu: başarılıysa sonra() çağrılır.
+function kilitFormuCiz(kapId, sonra) {
+  const kap = $(kapId);
+  if (!kap) return;
+  kap.hidden = false;
+  kap.innerHTML = `<form class="kilit-formu" autocomplete="off">
+      <label for="${kapId}-p">Lisanslı fiyatlar için parola</label>
+      <div><input id="${kapId}-p" type="password" required minlength="10" autocomplete="current-password">
+      <button type="submit" class="dugme">Aç</button> <button type="button" class="metin-dugme" data-kilit-iptal>Vazgeç</button></div>
+      <p class="kilit-hata" role="alert" hidden></p>
+      <p class="bilgi">ICIS, Platts ve SICOM fiyatları abonelikle gelen lisanslı verilerdir; yalnızca parolayı bilenler görebilir.
+      Parola bu cihaza kaydedilmez; sekme kapanınca yeniden sorulur.</p></form>`;
+  const form = kap.querySelector("form"), hata = kap.querySelector(".kilit-hata");
+  kap.querySelector("input").focus();
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    hata.hidden = true;
+    form.querySelector("button[type=submit]").disabled = true;
+    try {
+      await kilidiAc(form.querySelector("input").value);
+      kap.hidden = true; kap.innerHTML = "";
+      sonra();
+    } catch (_) {
+      hata.hidden = false; hata.textContent = "Parola yanlış.";
+      form.querySelector("button[type=submit]").disabled = false;
+    }
+  });
+  kap.querySelector("[data-kilit-iptal]").addEventListener("click", () => { kap.hidden = true; kap.innerHTML = ""; });
+}

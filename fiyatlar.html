@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fiyatlar · Kauçuk Gündemi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231D2421'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='18' fill='%23fff' text-anchor='middle'%3EKG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe atla</a>
+
+<div class="durum-cubugu" role="status">
+  <div class="sarmal">
+    <span id="guncellemeBilgisi">Veriler yükleniyor…</span>
+  </div>
+</div>
+
+<div class="sarmal">
+  <header class="kunye-ust">
+    <div>
+      <h1>Fiyatlar</h1>
+      <p>Kurlar, hammadde göstergeleri ve lisanslı fiyatlar. Grafiklerin üzerine gelince o günün değeri görünür.</p>
+    </div>
+    <div class="tarih" id="tarih"></div>
+  </header>
+</div>
+
+<nav class="gezinme" aria-label="Bölümler">
+  <div class="sarmal">
+    <a href="./">Gündem</a>
+    <a href="fiyatlar.html" class="etkin" aria-current="page">Fiyatlar</a>
+    <a href="#kurlar">Kurlar</a>
+    <a href="#hammaddeler">Hammaddeler</a>
+    <a href="#lisansli">Lisanslı fiyatlar</a>
+    <a href="haftalik.html">Haftalık özet</a>
+    <span class="bosluk"></span>
+    <div class="donem-sec" role="group" aria-label="Grafik dönemi">
+      <button type="button" data-grafik-gun="30" aria-pressed="true">30 gün</button>
+      <button type="button" data-grafik-gun="90" aria-pressed="false">90 gün</button>
+    </div>
+    <button type="button" class="dugme" id="yazdir">Yazdır / PDF</button>
+  </div>
+</nav>
+
+<main class="sarmal" id="icerik" tabindex="-1">
+
+  <section class="bolum gostergeler-bolum" aria-labelledby="gosterge-baslik">
+    <div class="bolum-baslik">
+      <h2 id="gosterge-baslik">Ana göstergeler</h2>
+      <p id="gostergeTarih"></p>
+    </div>
+    <div class="gosterge-izgara" id="anaGostergeler"></div>
+  </section>
+
+  <section class="bolum" id="kurlar" aria-labelledby="kur-baslik">
+    <div class="bolum-baslik">
+      <h2 id="kur-baslik">Kurlar</h2>
+      <p id="kurTarih"></p>
+    </div>
+    <div class="piyasa-izgara" id="kurIzgara"></div>
+  </section>
+
+  <section class="bolum" id="hammaddeler" aria-labelledby="hm-baslik">
+    <div class="bolum-baslik">
+      <h2 id="hm-baslik">Hammaddeler</h2>
+      <p>Dünya Bankası ve FRED; kaynağına göre gecikmeli</p>
+    </div>
+    <div class="piyasa-izgara" id="hammaddeIzgara"></div>
+  </section>
+
+  <section class="bolum" id="lisansli" aria-labelledby="ls-baslik">
+    <div class="bolum-baslik">
+      <h2 id="ls-baslik">Lisanslı fiyatlar</h2>
+      <p><span id="ozelTarih"></span> <button type="button" class="metin-dugme" id="ozelKilitle" hidden>Kilitle</button></p>
+    </div>
+    <div class="kilit-kap" id="ozelKilit" hidden></div>
+    <div id="ozelDurum"></div>
+    <div class="piyasa-izgara" id="ozelIzgara"></div>
+  </section>
+
+  <p class="piyasa-not" id="piyasaNot"></p>
+</main>
+
+<script src="assets/ortak.js"></script>
+<script src="assets/fiyatlar.js"></script>
+</body>
+</html>

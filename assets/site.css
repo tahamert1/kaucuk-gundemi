@@ -126,12 +126,12 @@ summary, .donem-sec button { min-height: 28px; }
 .piyasa .deger { font-size: 30px; font-weight: 800; font-stretch: 72%; font-variant-numeric: tabular-nums; line-height: 1.1; }
 .piyasa .deger small { font-size: 14px; font-weight: 600; color: var(--soluk); font-stretch: 100%; margin-left: 4px; }
 .piyasa .degisim { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.piyasa .grafik { position: relative; margin: 8px 0 4px; touch-action: pan-y; border-radius: 2px; }
-.piyasa .grafik:focus-visible { outline: 2px solid var(--murekkep); outline-offset: 2px; }
-.piyasa svg { display: block; width: 100%; height: 56px; color: var(--murekkep); }
-.piyasa .imlec { stroke: var(--soluk); stroke-width: 1; stroke-dasharray: 2 2; }
-.piyasa .nokta { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--murekkep); pointer-events: none; }
-.piyasa .ipucu { position: absolute; bottom: calc(100% + 2px); transform: translateX(-50%); background: var(--murekkep); color: var(--yuzey); font-size: 12px; font-weight: 600; padding: 2px 6px; border-radius: 3px; white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
+:is(.piyasa, .gosterge) .grafik { position: relative; margin: 8px 0 4px; touch-action: pan-y; border-radius: 2px; }
+:is(.piyasa, .gosterge) .grafik:focus-visible { outline: 2px solid var(--murekkep); outline-offset: 2px; }
+:is(.piyasa, .gosterge) svg { display: block; width: 100%; height: 56px; color: var(--murekkep); }
+:is(.piyasa, .gosterge) .imlec { stroke: var(--soluk); stroke-width: 1; stroke-dasharray: 2 2; }
+:is(.piyasa, .gosterge) .nokta { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--murekkep); pointer-events: none; }
+:is(.piyasa, .gosterge) .ipucu { position: absolute; bottom: calc(100% + 2px); transform: translateX(-50%); background: var(--murekkep); color: var(--yuzey); font-size: 12px; font-weight: 600; padding: 2px 6px; border-radius: 3px; white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
 .piyasa-ust { display: flex; align-items: center; gap: 14px; }
 .donem-sec { display: inline-flex; border: 1px solid var(--cizgi); border-radius: 3px; overflow: hidden; }
 .donem-sec button { background: none; border: 0; padding: 4px 10px; font-size: 13px; cursor: pointer; color: var(--soluk); }
@@ -263,3 +263,30 @@ footer { padding: 24px 0 40px; margin-top: 30px; border-top: 1px solid var(--ciz
 .benzerler li { padding: 2px 0; }
 .benzerler small { margin-left: 6px; color: var(--soluk, #666); }
 @media print { .atla, .benzerler, .donem-sec, .piyasa .ipucu, .piyasa .nokta { display: none !important; } }
+
+/* ===================== Ana göstergeler (index ve fiyatlar) ===================== */
+.gosterge-izgara { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--cizgi); border-left: 1px solid var(--cizgi); background: var(--yuzey); }
+.gosterge { padding: 12px 14px 8px; border-right: 1px solid var(--cizgi); border-bottom: 1px solid var(--cizgi); min-width: 0; }
+.gosterge .g-ad { font-size: 13px; font-weight: 700; color: var(--soluk); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gosterge .g-deger { font-size: 26px; font-weight: 800; font-stretch: 72%; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.gosterge .g-deger small { font-size: 13px; font-weight: 600; color: var(--soluk); font-stretch: 100%; margin-left: 4px; }
+.gosterge .g-alt { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; min-height: 20px; }
+.gosterge .grafik { margin: 4px 0 0; }
+.gosterge svg { height: 36px !important; }
+.gosterge.kilitli { background: var(--yuzey-2); }
+.gosterge.kilitli .g-deger { font-size: 22px; color: var(--soluk); }
+.gostergeler-bolum .bolum-baslik p a { color: var(--odak); font-weight: 600; }
+.soluk-not { color: var(--soluk); font-weight: 400; }
+.kilit-rozet { font-size: 11px; }
+.kilit-kap { background: var(--vurgu-zemin); border: 1px solid var(--cizgi); padding: 12px 14px; margin-bottom: 12px; }
+.kilit-formu label { font-weight: 700; display: block; margin-bottom: 6px; }
+.kilit-formu input { font: inherit; padding: 6px 8px; border: 1px solid var(--soluk); border-radius: 3px; min-width: 220px; min-height: 36px; }
+.kilit-formu .kilit-hata { color: var(--maliyet-artis); font-weight: 700; margin: 6px 0 0; }
+.kilit-formu .bilgi { margin: 8px 0 0; font-size: 13px; color: var(--soluk); max-width: 80ch; }
+.kilit-cagri { background: var(--yuzey); border: 1px dashed var(--cizgi); padding: 16px; margin-bottom: 12px; }
+.kilit-cagri p { margin: 0 0 10px; }
+.ozel-kart { background: #FFFDF7; }
+.gezinme .donem-sec { margin-right: 8px; }
+@media (max-width: 900px) { .gosterge-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 380px) { .gosterge .g-deger { font-size: 22px; } }
+@media print { .kilit-kap, .kilit-cagri, #gostergeKilitKapat, #ozelKilitle { display: none !important; } .gosterge-izgara { grid-template-columns: repeat(4, 1fr); } }

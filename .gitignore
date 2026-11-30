@@ -10,3 +10,8 @@ _kurulum/
 .ruff_cache/
 # Yalnızca bu bilgisayarda: ilk görev metni (herkese açık depoya girmez)
 CLAUDE_CODE_PROMPT.md
+# Lisanslı fiyat Excelleri depoya GİRMEZ (yalnızca şifreli ozel/fiyatlar.json girer)
+*.xlsx
+*.xls
+*.xlsm
+*.csv.bak
