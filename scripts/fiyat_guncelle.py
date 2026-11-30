@@ -7,6 +7,7 @@ Kullanım:
   python scripts/fiyat_guncelle.py --parola-kaydet          # parolayı bu Mac'in Anahtar Zinciri'ne bir kez kaydet
   python scripts/fiyat_guncelle.py --kontrol                # şifreli dosyadaki serileri ve son tarihleri göster (değer yazmaz)
   python scripts/fiyat_guncelle.py --parola-degistir        # geçmişi koruyarak parolayı değiştir
+  python scripts/fiyat_guncelle.py --json veri.json         # elle hazırlanmış veri (seriler + tablolar) ile güncelle
 
 Sonra: git add ozel/fiyatlar.json && git commit -m "Fiyat verisi" && git push
 Excel'in kendisi depoya GİRMEZ (lisanslı veri). Hangi sütunların okunacağı kaynaklar.yaml > ozel_fiyatlar içindedir.
@@ -29,12 +30,15 @@ def main():
     p.add_argument("--parola-kaydet", action="store_true", help="parolayı macOS Anahtar Zinciri'ne kaydet")
     p.add_argument("--kontrol", action="store_true", help="şifreli dosyanın içeriğini özetle (değerleri yazmaz)")
     p.add_argument("--parola-degistir", action="store_true", help="geçmişi koruyarak parolayı değiştir")
+    p.add_argument("--json", help="elle hazırlanmış veri dosyası (seriler + tablolar); iş bitince silin")
     a = p.parse_args()
 
     if a.parola_kaydet:
-        p1 = getpass.getpass("Yeni fiyat parolası (en az 10 karakter): ")
-        if len(p1) < 10 or p1 != getpass.getpass("Tekrar: "):
-            sys.exit("Parolalar uyuşmuyor ya da 10 karakterden kısa.")
+        print("Şifreli dosya herkese açık depoda duracak: ilgisiz 4-5 kelimeden oluşan uzun bir parola seçin "
+              "(ör. biçim: kedi-vapur-limon-47-masa). Parola ekranda görünmez.")
+        p1 = getpass.getpass(f"Yeni fiyat parolası (en az {ozel.EN_KISA_PAROLA} karakter): ")
+        if len(p1) < ozel.EN_KISA_PAROLA or p1 != getpass.getpass("Tekrar: "):
+            sys.exit(f"Parolalar uyuşmuyor ya da {ozel.EN_KISA_PAROLA} karakterden kısa.")
         subprocess.run(["security", "add-generic-password", "-U", "-a", "kaucuk-gundemi", "-s", ozel.ANAHTARLIK_SERVIS,
                         "-w", p1], check=True)
         print("Parola Anahtar Zinciri'ne kaydedildi. Aynı parolayı GitHub > Settings > Secrets > Actions içine "
@@ -43,7 +47,7 @@ def main():
 
     if a.parola_degistir:
         eski = getpass.getpass("Eski parola: ")
-        yeni = getpass.getpass("Yeni parola (en az 10 karakter): ")
+        yeni = getpass.getpass(f"Yeni parola (en az {ozel.EN_KISA_PAROLA} karakter): ")
         if yeni != getpass.getpass("Yeni parola tekrar: "):
             sys.exit("Yeni parolalar uyuşmuyor.")
         n = ozel.parola_degistir(eski, yeni)
@@ -59,16 +63,21 @@ def main():
         print(f"Son güncelleme: {veri['guncelleme']}")
         for s in veri["seriler"]:
             print(f"  {s['kod']:10} {s['ad']:35} {len(s['seri']):5} kayıt, son tarih {s['seri'][-1][0]}")
+        for tb in veri.get("tablolar", []):
+            print(f"  {tb['kod']:10} tablo: {tb.get('ad', '')} ({len(tb.get('satirlar', []))} satır)")
         return
-    if not a.excel:
-        p.error("Excel dosyası verin ya da --parola-kaydet / --kontrol kullanın")
+    if not a.excel and not a.json:
+        p.error("Excel dosyası verin ya da --json / --parola-kaydet / --kontrol kullanın")
     tanimlar = ayar_oku().get("ozel_fiyatlar") or []
     if not tanimlar:
         sys.exit("kaynaklar.yaml > ozel_fiyatlar boş: hangi sütunların okunacağı tanımlanmamış.")
-    ozet = ozel.guncelle(Path(a.excel), tanimlar, parola)
+    ozet = ozel.guncelle_json(Path(a.json), tanimlar, parola) if a.json else ozel.guncelle(Path(a.excel), tanimlar, parola)
     print(f"Yazıldı: {ozel.DOSYA}")
     for kod, o in ozet.items():
-        print(f"  {kod:10} {o['kayit']:5} kayıt (bu Excel'den {o['yeni']}), son tarih {o['son_tarih']}")
+        if "tablo" in o:
+            print(f"  {kod:10} tablo: {o['tablo']} ({o['satir']} satır)")
+        else:
+            print(f"  {kod:10} {o['kayit']:5} kayıt (bu dosyadan {o['yeni']}), son tarih {o['son_tarih']}")
     eksik = [t["kod"] for t in tanimlar if t["kod"] not in ozet]
     if eksik:
         print(f"UYARI: Excel'de bulunamayan seriler: {', '.join(eksik)} (sütun adlarını kaynaklar.yaml > ozel_fiyatlar'da kontrol edin)")

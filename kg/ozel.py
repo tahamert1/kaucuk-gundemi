@@ -20,6 +20,7 @@ from kg.emtia import XL, xlsx_sayfa
 from kg.ortak import iso
 
 TUR = 310_000                     # PBKDF2 tekrar sayısı (OWASP 2023 önerisi)
+EN_KISA_PAROLA = 12               # şifreli dosya herkese açık: kısa parola deneme-yanılmayla kırılabilir
 DOSYA = "ozel/fiyatlar.json"      # depoda şifreli dosya (data/ değil: data/ yalnızca iş akışının)
 ANAHTARLIK_SERVIS = "kaucuk-gundemi-fiyat"   # macOS Anahtar Zinciri kaydı (parolayı her seferinde yazmamak için)
 
@@ -144,8 +145,9 @@ def excel_oku(icerik: bytes, tanimlar: list[dict]) -> dict[str, list[list]]:
     return {k: sorted([t, v] for t, v in d.items()) for k, d in sonuc.items()}
 
 
-def birlestir(eski: dict | None, yeni: dict[str, list[list]], tanimlar: list[dict]) -> dict:
-    """Önceki şifreli verinin geçmişine yeni Excel'deki değerleri ekler (aynı tarih varsa yenisi geçerli)."""
+def birlestir(eski: dict | None, yeni: dict[str, list[list]], tanimlar: list[dict], tablolar: list[dict] | None = None) -> dict:
+    """Önceki şifreli verinin geçmişine yeni değerleri ekler (aynı tarih varsa yenisi geçerli).
+    Tablolar (WDK endeksi, tip fiyat listeleri) kod bazında: yeni gelen aynı kodlu tablo eskisinin yerine geçer."""
     eski_seri = {s["kod"]: s.get("seri", []) for s in (eski or {}).get("seriler", [])}
     seriler = []
     for t in tanimlar:
@@ -156,13 +158,15 @@ def birlestir(eski: dict | None, yeni: dict[str, list[list]], tanimlar: list[dic
         seriler.append({"kod": t["kod"], "ad": t.get("ad", t["kod"]), "birim": t.get("birim", ""),
                         "siklik": t.get("siklik", "günlük"), "aciklama": t.get("aciklama", ""),
                         "seri": sorted([k, v] for k, v in d.items())[-1000:]})
-    return {"guncelleme": iso(ortak.SIMDI), "seriler": seriler}
+    tablo = {t["kod"]: t for t in (eski or {}).get("tablolar", [])}
+    tablo.update({t["kod"]: t for t in tablolar or []})
+    return {"guncelleme": iso(ortak.SIMDI), "seriler": seriler, "tablolar": list(tablo.values())}
 
 
 def parola_degistir(eski_parola: str, yeni_parola: str) -> int:
     """Geçmişi koruyarak şifreli dosyayı yeni parolayla yeniden şifreler. Dönüş: seri sayısı."""
-    if len(yeni_parola) < 10:
-        raise ValueError("Yeni parola en az 10 karakter olmalı")
+    if len(yeni_parola) < EN_KISA_PAROLA:
+        raise ValueError(f"Yeni parola en az {EN_KISA_PAROLA} karakter olmalı")
     veri = oku_sifreli(eski_parola)          # yanlış eski parolada InvalidTag
     if veri is None:
         raise ValueError("Şifreli dosya yok")
@@ -171,22 +175,49 @@ def parola_degistir(eski_parola: str, yeni_parola: str) -> int:
     return len(veri.get("seriler", []))
 
 
+def _eski_veri(parola: str) -> dict | None:
+    if len(parola) < EN_KISA_PAROLA:
+        raise ValueError(f"Parola en az {EN_KISA_PAROLA} karakter olmalı")
+    try:
+        return oku_sifreli(parola)
+    except Exception as e:
+        raise ValueError("Mevcut ozel/fiyatlar.json bu parolayla açılmıyor. Parola yanlış olabilir; parolayı değiştirmek "
+                         "için: python scripts/fiyat_guncelle.py --parola-degistir") from e
+
+
+def _yaz(veri: dict, parola: str, yeni: dict[str, list[list]]) -> dict:
+    p = ortak.KOK / DOSYA
+    p.parent.mkdir(exist_ok=True)
+    p.write_text(json.dumps(sifrele(veri, parola), ensure_ascii=False, indent=1), encoding="utf-8")
+    ozet = {s["kod"]: {"son_tarih": s["seri"][-1][0], "kayit": len(s["seri"]), "yeni": len(yeni.get(s["kod"], []))}
+            for s in veri["seriler"]}
+    ozet.update({t["kod"]: {"tablo": t.get("ad", t["kod"]), "satir": len(t.get("satirlar", []))} for t in veri.get("tablolar", [])})
+    return ozet
+
+
 def guncelle(excel_yolu: Path, tanimlar: list[dict], parola: str) -> dict:
     """Excel'i okur, eski şifreli veriyle birleştirir, yeniden şifreleyip ozel/fiyatlar.json'a yazar. Özet döner."""
-    if len(parola) < 10:
-        raise ValueError("Parola en az 10 karakter olmalı")
+    eski = _eski_veri(parola)
     yeni = excel_oku(Path(excel_yolu).read_bytes(), tanimlar)
     if not yeni:
         adlar = ", ".join(str(a) for t in tanimlar for a in (t.get("sutun") or [t["kod"]]))
         raise ValueError(f"Excel'de 'Tarih' sütunu ve şu başlıklardan hiçbiri bulunamadı: {adlar}")
-    try:
-        eski = oku_sifreli(parola)
-    except Exception as e:
-        raise ValueError("Mevcut ozel/fiyatlar.json bu parolayla açılmıyor. Parola yanlış olabilir; parolayı değiştirmek "
-                         "için: python scripts/fiyat_guncelle.py --parola-degistir") from e
-    veri = birlestir(eski, yeni, tanimlar)
-    p = ortak.KOK / DOSYA
-    p.parent.mkdir(exist_ok=True)
-    p.write_text(json.dumps(sifrele(veri, parola), ensure_ascii=False, indent=1), encoding="utf-8")
-    return {s["kod"]: {"son_tarih": s["seri"][-1][0], "kayit": len(s["seri"]), "yeni": len(yeni.get(s["kod"], []))}
-            for s in veri["seriler"]}
+    return _yaz(birlestir(eski, yeni, tanimlar), parola, yeni)
+
+
+def guncelle_json(json_yolu: Path, tanimlar: list[dict], parola: str) -> dict:
+    """Elle hazırlanmış veri (ör. ekran görüntüsünden yazıya geçirilmiş) ile günceller. Biçim:
+    {"seriler": {kod: [["2026-10-01", 2570.91], ...]},
+     "tablolar": [{"kod", "ad", "birim", "not", "sutunlar": [...], "satirlar": [[ad, değer, ...]], "vurgulu": [ad, ...]}]}
+    Bu dosya lisanslı veri içerir: depoya koyma, iş bitince sil."""
+    eski = _eski_veri(parola)
+    girdi = json.loads(Path(json_yolu).read_text(encoding="utf-8"))
+    yeni = {k: sorted([str(t)[:10], float(v)] for t, v in seri) for k, seri in (girdi.get("seriler") or {}).items()}
+    bilinmeyen = set(yeni) - {t["kod"] for t in tanimlar}
+    if bilinmeyen:
+        raise ValueError(f"kaynaklar.yaml > ozel_fiyatlar içinde tanımlı olmayan seri: {', '.join(sorted(bilinmeyen))}")
+    tablolar = girdi.get("tablolar") or []
+    for t in tablolar:
+        if not t.get("kod") or not t.get("sutunlar") or any(len(r) != len(t["sutunlar"]) for r in t.get("satirlar", [])):
+            raise ValueError(f"Tablo biçimi hatalı: {t.get('kod') or '?'} (her satırda sütun sayısı kadar hücre olmalı)")
+    return _yaz(birlestir(eski, yeni, tanimlar, tablolar), parola, yeni)

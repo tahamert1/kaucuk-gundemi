@@ -49,13 +49,13 @@ def test_sifrele_coz_ve_yanlis_parola():
 def test_guncelle_eski_gecmisle_birlestirir_ve_excel_depoya_girmez():
     kok = Path(tempfile.mkdtemp())
     with mock.patch.object(ortak, "KOK", kok):
-        ozel.guncelle(_excel({"S": [["Tarih", "SICOM"], [46353, 168.5], [46354, 169.0]]}), TANIM, "parola-12345")
-        ozet = ozel.guncelle(_excel({"S": [["Tarih", "SICOM", "Platts"], [46354, 169.4], [46356, 170.0, 812]]}), TANIM, "parola-12345")
-        veri = ozel.oku_sifreli("parola-12345")
-        with pytest.raises(ValueError, match="10 karakter"):
+        ozel.guncelle(_excel({"S": [["Tarih", "SICOM"], [46353, 168.5], [46354, 169.0]]}), TANIM, "parola-123456")
+        ozet = ozel.guncelle(_excel({"S": [["Tarih", "SICOM", "Platts"], [46354, 169.4], [46356, 170.0, 812]]}), TANIM, "parola-123456")
+        veri = ozel.oku_sifreli("parola-123456")
+        with pytest.raises(ValueError, match="12 karakter"):
             ozel.guncelle(_excel({"S": [["Tarih", "SICOM"], [46356, 1]]}), TANIM, "kisa")
         with pytest.raises(ValueError, match="bulunamadı"):
-            ozel.guncelle(_excel({"S": [["Tarih", "Başka"], [46356, 1]]}), TANIM, "parola-12345")
+            ozel.guncelle(_excel({"S": [["Tarih", "Başka"], [46356, 1]]}), TANIM, "parola-123456")
     sicom = next(s for s in veri["seriler"] if s["kod"] == "SICOM")["seri"]
     assert sicom == [["2026-11-27", 168.5], ["2026-11-28", 169.4], ["2026-11-30", 170.0]]  # aynı tarihte yeni değer geçerli
     assert ozet["PLATTS"]["kayit"] == 1 and [p.name for p in (kok / "ozel").iterdir()] == ["fiyatlar.json"]
@@ -64,8 +64,31 @@ def test_guncelle_eski_gecmisle_birlestirir_ve_excel_depoya_girmez():
 def test_parola_degistir_ve_yanlis_parolada_anlasilir_hata():
     kok = Path(tempfile.mkdtemp())
     with mock.patch.object(ortak, "KOK", kok):
-        ozel.guncelle(_excel({"S": [["Tarih", "SICOM"], [46353, 168.5]]}), TANIM, "eski-parola-123")
+        ozel.guncelle(_excel({"S": [["Tarih", "SICOM"], [46353, 168.5]]}), TANIM, "eski-parola-1234")
         with pytest.raises(ValueError, match="parola-degistir"):
-            ozel.guncelle(_excel({"S": [["Tarih", "SICOM"], [46354, 169.0]]}), TANIM, "baska-parola-123")
-        assert ozel.parola_degistir("eski-parola-123", "yeni-parola-456") == 1
-        assert ozel.oku_sifreli("yeni-parola-456")["seriler"][0]["seri"] == [["2026-11-27", 168.5]]
+            ozel.guncelle(_excel({"S": [["Tarih", "SICOM"], [46354, 169.0]]}), TANIM, "baska-parola-1234")
+        assert ozel.parola_degistir("eski-parola-1234", "yeni-parola-4567") == 1
+        assert ozel.oku_sifreli("yeni-parola-4567")["seriler"][0]["seri"] == [["2026-11-27", 168.5]]
+
+
+def test_guncelle_json_seri_ve_tablo():
+    kok = Path(tempfile.mkdtemp())
+    girdi = {"seriler": {"SICOM": [["2026-09-01", 2431.23], ["2026-10-01", 2570.91]]},
+             "tablolar": [{"kod": "WDK", "ad": "WDK", "sutunlar": ["Kalem", "Q1"], "satirlar": [["SBR", 101]]}]}
+    yol = kok / "veri.json"
+    yol.write_text(json.dumps(girdi))
+    with mock.patch.object(ortak, "KOK", kok):
+        ozet = ozel.guncelle_json(yol, TANIM, "parola-123456")
+        assert ozet["SICOM"]["kayit"] == 2 and ozet["WDK"]["satir"] == 1
+        # aynı kodlu tablo yenisiyle değişir, seri geçmişi korunur
+        yol.write_text(json.dumps({"seriler": {"SICOM": [["2026-11-01", 2600]]},
+                                   "tablolar": [{"kod": "WDK", "sutunlar": ["Kalem", "Q1"], "satirlar": [["SBR", 102], ["NBR", 99]]}]}))
+        ozel.guncelle_json(yol, TANIM, "parola-123456")
+        v = ozel.oku_sifreli("parola-123456")
+        assert len(v["seriler"][0]["seri"]) == 3 and v["tablolar"][0]["satirlar"] == [["SBR", 102], ["NBR", 99]]
+        yol.write_text(json.dumps({"seriler": {"BILINMEYEN": [["2026-11-01", 1]]}}))
+        with pytest.raises(ValueError, match="tanımlı olmayan"):
+            ozel.guncelle_json(yol, TANIM, "parola-123456")
+        yol.write_text(json.dumps({"tablolar": [{"kod": "X", "sutunlar": ["a", "b"], "satirlar": [["tek"]]}]}))
+        with pytest.raises(ValueError, match="Tablo biçimi"):
+            ozel.guncelle_json(yol, TANIM, "parola-123456")

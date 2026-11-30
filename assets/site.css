@@ -290,3 +290,17 @@ footer { padding: 24px 0 40px; margin-top: 30px; border-top: 1px solid var(--ciz
 @media (max-width: 900px) { .gosterge-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 380px) { .gosterge .g-deger { font-size: 22px; } }
 @media print { .kilit-kap, .kilit-cagri, #gostergeKilitKapat, #ozelKilitle { display: none !important; } .gosterge-izgara { grid-template-columns: repeat(4, 1fr); } }
+
+/* Lisanslı tablolar (WDK endeksi, tip fiyat listeleri) */
+.ozel-tablo-kap { margin-top: 22px; background: var(--yuzey); border: 1px solid var(--cizgi); padding: 14px 16px; }
+.ozel-tablo-kap h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; font-stretch: 80%; }
+.ozel-tablo-kap h3 small { font-size: 13px; font-weight: 600; color: var(--soluk); font-stretch: 100%; }
+.tablo-kaydir { overflow-x: auto; }
+.ozel-tablo { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ozel-tablo th, .ozel-tablo td { padding: 5px 8px; border-bottom: 1px solid var(--cizgi); text-align: right; white-space: nowrap; }
+.ozel-tablo thead th { font-size: 12px; color: var(--soluk); border-bottom: 2px solid var(--murekkep); vertical-align: bottom; }
+.ozel-tablo th[scope="row"], .ozel-tablo thead th.sol { text-align: left; font-weight: 600; position: sticky; left: 0; background: var(--yuzey); }
+.ozel-tablo tr.vurgulu th[scope="row"] { background: #EAF5EC; }
+.ozel-tablo td.bos { color: var(--cizgi); }
+.ozel-tablo-kap .bilgi { font-size: 12px; color: var(--soluk); margin: 8px 0 0; }
+@media print { .tablo-kaydir { overflow: visible; } .ozel-tablo { font-size: 10px; } }

@@ -126,9 +126,29 @@ function ozelKarti(s) {
   return `<div class="piyasa ozel-kart">
     <div class="ad"><span>${kacis(s.ad)}</span><span>${kacis(s.siklik || "")} <span class="kilit-rozet" title="Lisanslı veri">🔒</span></span></div>
     <div class="deger">${sayi(son[1], 2)}<small>${kacis(s.birim || "")}</small></div>
-    <div class="degisim">${yuzde(degisimHesapla(s.seri))} <span class="soluk-not">önceki değere göre</span></div>
+    <div class="degisim">${yuzde(degisimHesapla(s.seri))} <span class="soluk-not">${aylik ? "önceki aya göre" : "önceki değere göre"}</span></div>
     ${grafik(donemSeri(s.seri, aylik), 2, aylik)}
-    <div class="alt">Son veri: ${gunAdi(son[0])}${s.aciklama ? `<br>${kacis(s.aciklama)}` : ""}</div>
+    <div class="alt">Son veri: ${aylik ? ayAdi(son[0]) : gunAdi(son[0])}${s.aciklama ? `<br>${kacis(s.aciklama)}` : ""}</div>
+  </div>`;
+}
+
+// Lisanslı tablo (WDK endeksi, tip fiyat listeleri). t: {kod, ad, birim, not, sutunlar, satirlar, ondalik[], renkli[], vurgulu[]}
+function ozelTabloCiz(t) {
+  const ondalik = t.ondalik || [], renkli = new Set(t.renkli || []), vurgulu = new Set(t.vurgulu || []);
+  const hucre = (v, i) => {
+    if (i === 0) return `<th scope="row">${kacis(v)}</th>`;
+    if (v === null || v === undefined || v === "") return `<td class="bos">–</td>`;
+    if (typeof v !== "number") return `<td>${kacis(v)}</td>`;
+    const metin = sayi(v, ondalik[i] ?? 0);
+    return `<td${renkli.has(i) ? ` class="${v > 0 ? "artis" : v < 0 ? "dusus" : ""}"` : ""}>${renkli.has(i) && v > 0 ? "+" : ""}${metin}</td>`;
+  };
+  return `<div class="ozel-tablo-kap">
+    <h3>${kacis(t.ad)} <span class="kilit-rozet" title="Lisanslı veri">🔒</span>${t.birim ? ` <small>${kacis(t.birim)}</small>` : ""}</h3>
+    <div class="tablo-kaydir"><table class="ozel-tablo">
+      <thead><tr>${t.sutunlar.map((s, i) => `<th scope="col"${i ? "" : ' class="sol"'}>${kacis(s)}</th>`).join("")}</tr></thead>
+      <tbody>${(t.satirlar || []).map(r => `<tr${vurgulu.has(r[0]) ? ' class="vurgulu"' : ""}>${r.map(hucre).join("")}</tr>`).join("")}</tbody>
+    </table></div>
+    ${t.not ? `<p class="bilgi">${kacis(t.not)}</p>` : ""}
   </div>`;
 }
 
@@ -141,7 +161,8 @@ function gostergeBul(kod, kur, emtia, ozelVeri, ozelTanim) {
   if (e) return { ad: e.ad, alt: e.siklik, deger: e.deger, ondalik: 2, birim: e.birim, degisim: e.degisim_yuzde, tarih: e.tarih, seri: e.seri_verisi, aylik: e.siklik === "aylık" };
   const tanim = (ozelTanim || []).find(x => x.kod === kod);
   const s = ((ozelVeri && ozelVeri.seriler) || []).find(x => x.kod === kod);
-  if (s) return { ad: s.ad, alt: s.siklik, deger: s.seri?.at(-1)?.[1], ondalik: 2, birim: s.birim, degisim: degisimHesapla(s.seri), tarih: s.seri?.at(-1)?.[0], seri: s.seri, ozel: true };
+  if (s) return { ad: s.ad, alt: s.siklik, deger: s.seri?.at(-1)?.[1], ondalik: 2, birim: s.birim, degisim: degisimHesapla(s.seri),
+                  tarih: s.seri?.at(-1)?.[0], seri: s.seri, ozel: true, aylik: s.siklik === "aylık" };
   if (tanim) return { ad: tanim.ad, alt: tanim.siklik, ozel: true, kilitli: true };
   return null;
 }
@@ -228,7 +249,7 @@ function kilitFormuCiz(kapId, sonra) {
   kap.hidden = false;
   kap.innerHTML = `<form class="kilit-formu" autocomplete="off">
       <label for="${kapId}-p">Lisanslı fiyatlar için parola</label>
-      <div><input id="${kapId}-p" type="password" required minlength="10" autocomplete="current-password">
+      <div><input id="${kapId}-p" type="password" required minlength="12" autocomplete="current-password">
       <button type="submit" class="dugme">Aç</button> <button type="button" class="metin-dugme" data-kilit-iptal>Vazgeç</button></div>
       <p class="kilit-hata" role="alert" hidden></p>
       <p class="bilgi">ICIS, Platts ve SICOM fiyatları abonelikle gelen lisanslı verilerdir; yalnızca parolayı bilenler görebilir.

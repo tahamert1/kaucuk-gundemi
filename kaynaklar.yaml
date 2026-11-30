@@ -333,29 +333,29 @@ emtia:
 # Excel'in bir sayfasında "Tarih" başlıklı bir sütun ve bu başlıklardan en az biri olmalı.
 ozel_fiyatlar:
   - kod: SICOM
-    ad: SICOM TSR20 (günlük)
-    birim: "US¢/kg"
-    siklik: günlük
-    sutun: [SICOM, SICOM TSR20, TSR20, SGX TSR20]
-    aciklama: "SGX/SICOM TSR20 vadeli fiyatı (lisanslı veri, şirket aboneliğinden)."
+    ad: SICOM TSR20 (aylık ort.)
+    birim: "$/t"
+    siklik: aylık
+    sutun: [SICOM, SICOM (USD), SICOM TSR20]
+    aciklama: "SGX/SICOM TSR20, aylık ortalama, USD/ton (şirket aboneliğinden)."
   - kod: ICIS_BDE
-    ad: Bütadien Avrupa (ICIS)
+    ad: ICIS Bütadien FD NWE
     birim: "€/t"
-    siklik: haftalık
-    sutun: [ICIS BDE, BDE, Butadiene, Bütadien, BD]
-    aciklama: "ICIS bütadien Avrupa (lisanslı veri, şirket aboneliğinden)."
+    siklik: aylık
+    sutun: [ICIS BDE, ICIS BDE (EUR) Monthly FD NWE, BDE]
+    aciklama: "ICIS bütadien aylık kontrat, FD Kuzeybatı Avrupa, EUR/ton (şirket aboneliğinden)."
   - kod: ICIS_STY
-    ad: Stiren Avrupa (ICIS)
+    ad: ICIS Stiren FD NWE (barge)
     birim: "€/t"
-    siklik: haftalık
-    sutun: [ICIS STY, STY, Styrene, Stiren, SM]
-    aciklama: "ICIS stiren Avrupa (lisanslı veri, şirket aboneliğinden)."
+    siklik: aylık
+    sutun: [ICIS STY, ICIS STY (EUR)Monthly FD NWE BARGE, STY]
+    aciklama: "ICIS stiren aylık, FD Kuzeybatı Avrupa barge, EUR/ton (şirket aboneliğinden)."
   - kod: PLATTS
-    ad: Platts
-    birim: ""
-    siklik: haftalık
-    sutun: [PLATTS, Platts]
-    aciklama: "S&P Global Platts (lisanslı veri, şirket aboneliğinden)."
+    ad: Platts %1 NWE
+    birim: "$/t"
+    siklik: aylık
+    sutun: [PLATTS, PLATTS %1 NWE (USD), Platts %1 NWE]
+    aciklama: "S&P Global Platts %1 NWE, aylık, USD/ton (şirket aboneliğinden)."
 
 # ---------- Ana sayfanın en üstündeki göstergeler (soldan sağa) ----------
 # Kurlar: USD/TRY, EUR/TRY, EUR/USD, GBP/TRY, CNY/TRY, 100 JPY/TRY · Hammadde: emtia > seri kodu · Lisanslı: ozel_fiyatlar > kod
@@ -378,11 +378,11 @@ uyarilar:
     ICIS_BDE: 5
     ICIS_STY: 5
     PLATTS: 5
-  eskime_gun:
-    SICOM: 4
-    ICIS_BDE: 10
-    ICIS_STY: 10
-    PLATTS: 10
+  eskime_gun:            # aylık seriler: ayın verisi bir sonraki ayın ilk haftalarında gelir
+    SICOM: 45
+    ICIS_BDE: 45
+    ICIS_STY: 45
+    PLATTS: 45
 
 # Dünya Bankası dosya adresi normalde açılış sayfasından kendiliğinden bulunur. Sayfa değişir ve
 # "Sorun kontrolü" TSR20 için uyarı verirse, worldbank.org/en/research/commodity-markets sayfasındaki

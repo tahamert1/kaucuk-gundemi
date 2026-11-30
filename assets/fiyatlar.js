@@ -13,6 +13,7 @@ function ciz() {
   const kurlar = (kur && kur.kurlar) || [];
   const usd = kurlar.find(x => x.kod === "USD/TRY");
   $("kurIzgara").innerHTML = kurlar.map(kurKarti).join("") || `<p class="bilgi-notu">Kur verisi henüz yok.</p>`;
+  aylikOrtalamaCiz(kur && kur.aylik_ortalamalar);
   $("hammaddeIzgara").innerHTML = ((emtia && emtia.kalemler) || []).map(e => emtiaKarti(e, usd && usd.deger)).join("")
     || `<p class="bilgi-notu">Hammadde verisi henüz yok.</p>`;
   const tarih = kur && kur.tcmb_tarih ? `TCMB bülteni: ${gunAdi(kur.tcmb_tarih)}` : "";
@@ -21,26 +22,43 @@ function ciz() {
   ozelCiz();
 }
 
+// Bu yılın aylık ortalama kurları (TCMB satış). Ay tamamlanmadıysa "ay başından" olduğu belirtilir.
+function aylikOrtalamaCiz(ao) {
+  const kap = $("aylikOrtalama");
+  if (!ao || !ao.USD || !ao.USD.length) { kap.innerHTML = ""; return; }
+  const aylar = ao.USD.map(r => r[0]);
+  const bul = (kod, ay) => (ao[kod] || []).find(r => r[0] === ay) || [];
+  const buAy = new Date().toISOString().slice(0, 7);
+  kap.innerHTML = `<div class="ozel-tablo-kap"><h3>${kacis(aylar[0].slice(0, 4))} aylık ortalama kurlar <small>TCMB döviz satış</small></h3>
+    <div class="tablo-kaydir"><table class="ozel-tablo">
+      <thead><tr><th scope="col" class="sol">Ay</th><th scope="col">Parite (EUR/USD)</th><th scope="col">USD/TRY</th><th scope="col">EUR/TRY</th><th scope="col">Bülten</th></tr></thead>
+      <tbody>${aylar.map(ay => `<tr><th scope="row">${kacis(new Date(ay + "-15T12:00:00").toLocaleDateString("tr-TR", { month: "long" }))}${ay === buAy ? " (ay başından)" : ""}</th>
+        <td>${sayi(bul("EURUSD", ay)[1], 4)}</td><td>${sayi(bul("USD", ay)[1], 4)}</td><td>${sayi(bul("EUR", ay)[1], 4)}</td><td>${bul("USD", ay)[2] ?? ""}</td></tr>`).join("")}</tbody>
+    </table></div>
+    <p class="bilgi">Ortalamalar o aydaki tüm TCMB bültenlerinden hesaplanır; parite, euro ve dolar satış kurlarının oranıdır. Eksik bültenler TCMB arşivinden tamamlanır.</p></div>`;
+}
+
 function ozelCiz() {
   const tanimlar = (V.siteAyar && V.siteAyar.ozel_fiyatlar) || [];
   $("ozelKilitle").hidden = !KILIT.veri;
   if (!KILIT.zarf) {
     $("ozelDurum").innerHTML = `<p class="bilgi-notu">Lisanslı fiyat verisi henüz eklenmedi${tanimlar.length
       ? ` (${tanimlar.map(t => kacis(t.ad)).join(", ")})` : ""}. Excel gönderildiğinde burada görünecek.</p>`;
-    $("ozelIzgara").innerHTML = ""; $("ozelTarih").textContent = "";
+    $("ozelIzgara").innerHTML = ""; $("ozelTablolar").innerHTML = ""; $("ozelTarih").textContent = "";
     return;
   }
   if (!KILIT.veri) {
     $("ozelDurum").innerHTML = `<div class="kilit-cagri"><p>🔒 ${tanimlar.map(t => kacis(t.ad)).join(", ") || "Lisanslı fiyatlar"}
       abonelikle gelen lisanslı verilerdir ve yalnızca parolayla görüntülenir.</p>
       <button type="button" class="dugme" data-kilit-ac>Parola ile görüntüle</button></div>`;
-    $("ozelIzgara").innerHTML = "";
+    $("ozelIzgara").innerHTML = ""; $("ozelTablolar").innerHTML = "";
     $("ozelTarih").textContent = KILIT.zarf.guncelleme ? `Veri güncellemesi: ${tarihSaat(KILIT.zarf.guncelleme)}` : "";
     return;
   }
   $("ozelDurum").innerHTML = "";
   $("ozelTarih").textContent = `Veri güncellemesi: ${tarihSaat(KILIT.veri.guncelleme)}`;
   $("ozelIzgara").innerHTML = (KILIT.veri.seriler || []).map(ozelKarti).join("") || `<p class="bilgi-notu">Şifreli dosyada seri yok.</p>`;
+  $("ozelTablolar").innerHTML = (KILIT.veri.tablolar || []).map(ozelTabloCiz).join("");
 }
 
 document.addEventListener("click", e => {

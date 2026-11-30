@@ -12,6 +12,7 @@ def test_veri_sozlesmesi_site_alanlari():
     for x in h["haberler"]:
         assert alanlar <= x.keys(), alanlar - x.keys()
     k = oku(veri, "kurlar.json")
+    assert set(k["aylik_ortalamalar"]) == {"USD", "EUR", "EURUSD"} and len(k["aylik_ortalamalar"]["USD"][0]) == 3
     assert {"kod", "ad", "deger", "degisim_yuzde", "seri", "ay", "ay_ort", "ay_bulten"} <= k["kurlar"][0].keys()
     e = oku(veri, "emtia.json")
     assert {"seri", "ad", "birim", "siklik", "tarih", "deger", "seri_verisi", "donusum"} <= e["kalemler"][0].keys()
