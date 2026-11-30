@@ -265,6 +265,33 @@ def zenginlestir(yeniler: list[dict], ayar: dict, yz: YZ) -> list[dict]:
     return sonuc
 
 
+SAYI = re.compile(r"\d+(?:[.,]\d+)*")
+
+
+def sayi_bicimleri(metin: str) -> set[str]:
+    """Metindeki sayıların karşılaştırma biçimleri. "4,5" ile "4.5", "1.200" ile "1,200" ve "1200" eşleşir.
+    Tek haneli sayılar ("3 üretici") denetlenmez."""
+    sonuc = set()
+    for t in SAYI.findall(metin or ""):
+        rakam = re.sub(r"\D", "", t)
+        if len(rakam) < 2 and not re.search(r"[.,]", t):
+            continue
+        sonuc |= {t.replace(",", "."), rakam}
+    return sonuc
+
+
+def rakamlar_kaynakta_var(madde: str, kaynaklar: list[dict]) -> bool:
+    """Özet maddesindeki her sayı dayandığı haberlerin başlık/özet/metninde geçiyor mu? (YZ'nin rakam uydurmasına karşı)"""
+    kaynak_metin = " ".join(" ".join(str(h.get(a) or "") for a in ("baslik", "baslik_ozgun", "ozet", "ham_baslik", "ham_metin"))
+                            for h in kaynaklar)
+    kaynak = sayi_bicimleri(kaynak_metin)
+    for t in SAYI.findall(madde):
+        bicim = sayi_bicimleri(t)
+        if bicim and not (bicim & kaynak):
+            return False
+    return True
+
+
 def gunun_ozeti(haberler: list[dict], eski: dict, yz: YZ) -> dict:
     simdi = ortak.SIMDI
     bos = {"guncelleme": iso(simdi), "maddeler": []}
@@ -287,6 +314,15 @@ def gunun_ozeti(haberler: list[dict], eski: dict, yz: YZ) -> dict:
         maddeler = [{"metin": metin_al(m["metin"])[:300],
                      "haber_idleri": [metin_al(i) for i in (m.get("haber_idleri") or []) if metin_al(i) in gecerli]}
                     for m in dizi_bul(yanit) if isinstance(m, dict) and m.get("metin")][:5]
+        idden = {h["id"]: h for h in son}
+        denetli = []
+        for m in maddeler:
+            kaynaklar = [idden[i] for i in m["haber_idleri"]] or son
+            if rakamlar_kaynakta_var(m["metin"], kaynaklar):
+                denetli.append(m)
+            else:
+                log(f"UYARI: özet maddesi gösterilmedi, içindeki sayı kaynak haberlerde yok: {m['metin'][:100]}")
+        maddeler = denetli
         if maddeler:
             return {"guncelleme": iso(simdi), "maddeler": maddeler}
     except Exception as e:

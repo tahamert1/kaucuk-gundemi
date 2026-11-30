@@ -1,3 +1,4 @@
+import json
 import time
 
 import yaml
@@ -114,3 +115,28 @@ def test_hata_ayrintisi_kota_adini_okur():
     a = hata_ayrintisi(Yanit(429, govde))
     assert "PerDay" in a and "exceeded" in a
     assert hata_ayrintisi(Yanit(503, None)) == "" and hata_ayrintisi(Yanit(503, {"error": "metin"})) == ""
+
+
+def test_ozette_kaynakta_olmayan_rakam_gosterilmez():
+    from kg.yz import rakamlar_kaynakta_var
+    k = [{"baslik": "Doğal kauçuk fiyatı %4,5 arttı", "ham_baslik": "Natural rubber up 4.5% to $1,820 a tonne"}]
+    assert rakamlar_kaynakta_var("Doğal kauçuk ton başına 1.820 dolara, %4.5 yükseldi.", k)
+    assert rakamlar_kaynakta_var("Üç büyük üretici fiyat artırdı.", k)          # sayı yok / tek hane denetlenmez
+    assert not rakamlar_kaynakta_var("Doğal kauçuk %7,2 yükseldi.", k)           # uydurma oran
+    assert not rakamlar_kaynakta_var("Fiyat ton başına 2.000 dolar oldu.", k)    # uydurma tutar
+
+
+def test_gunun_ozeti_uydurma_maddeyi_atar():
+    def post(url, **k):
+        girdi = gemini_girdisi(k)
+        if girdi:
+            return Yanit(200, gemini_govde([{"id": g["id"], "ilgili": True, "baslik_tr": g["baslik"], "etki": "orta"}
+                                            for g in girdi]))
+        metin = k["json"]["contents"][0]["parts"][0]["text"]
+        idler = [x["id"] for x in json.loads(metin.rsplit("\n\n", 1)[1])]
+        return Yanit(200, gemini_govde([{"metin": "Kauçuk fiyatları %37 yükseldi.", "haber_idleri": idler[:1]},
+                                        {"metin": "Lastik üreticileri zam yaptı.", "haber_idleri": idler[:1]},
+                                        {"metin": "Sektörde yeni gelişmeler var.", "haber_idleri": []}]))
+    veri = calistir_yz(post, {"GEMINI_API_KEY": "x", "GEMINI_MODEL": "a"})
+    metinler = [m["metin"] for m in oku(veri, "ozet.json")["maddeler"]]
+    assert metinler == ["Lastik üreticileri zam yaptı.", "Sektörde yeni gelişmeler var."], metinler
