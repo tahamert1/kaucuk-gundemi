@@ -16,7 +16,8 @@ Sahibi tek kişi, Python bilgisi orta/az. **Maliyet sıfır olmalı, bakım en a
     `kg/ana.py` (akış ve komut satırı).
 - `kaynaklar.yaml`: kaynaklar, emtia serileri, izleme listesi, anahtar kelimeler. Kod bilmeyen kullanıcı düzenler.
 - `manuel.csv` (+ isteğe bağlı Google E-Tablo CSV): elle eklenen haberler (LinkedIn).
-- `index.html` + `assets/site.css` + `assets/site.js`: derleme adımı olmayan statik site. Veriyi `data/*.json`'dan okur.
+- `index.html` + `assets/site.css` + `assets/site.js`: derleme adımı olmayan statik site.
+  `haftalik.html` + `assets/haftalik.js` + `assets/haftalik.css`: yazdırılabilir haftalık yönetim özeti (aynı JSON'ları okur). Veriyi `data/*.json`'dan okur.
 - `.github/workflows/guncelle.yml`: 07:00 ve 17:15 TR (04:00 ve 14:15 UTC) + elle + push tetikleyicisi;
   test → demo → topla → data commit → Pages yayını → sorun kontrolü.
 - `tests/test_<modül>.py` + `tests/conftest.py` + `tests/yardimci.py` + `tests/fixtures_uret.py`: internetsiz pytest testleri. Örnek dosyalar her test çalışmasında şimdiki

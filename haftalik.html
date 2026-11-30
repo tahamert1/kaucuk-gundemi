@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Haftalık Özet · Kauçuk Gündemi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231D2421'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='18' fill='%23fff' text-anchor='middle'%3EKG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/haftalik.css">
+</head>
+<body class="haftalik">
+
+<div class="sarmal">
+  <header class="h-ust">
+    <div>
+      <p class="h-ust-etiket">Kauçuk Gündemi · Haftalık yönetim özeti</p>
+      <h1 id="hDonem">Son 7 gün</h1>
+      <p class="h-aciklama" id="hBilgi">Veriler yükleniyor…</p>
+    </div>
+    <div class="h-dugmeler">
+      <a class="dugme" href="./">← Gündeme dön</a>
+      <button type="button" class="dugme" id="hYazdir">Yazdır / PDF</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="h-bolum" aria-labelledby="h1">
+      <h2 id="h1">Haftanın öne çıkan gelişmeleri</h2>
+      <p class="h-not">Etki düzeyine göre sıralı. Yön ve etki değerlendirmeleri yapay zekâ (YZ) tarafından yapılır; kararlarda kaynağı açıp okuyun.</p>
+      <ol class="h-gelismeler" id="hGelismeler"></ol>
+    </section>
+
+    <div class="h-iki">
+      <section class="h-bolum" aria-labelledby="h2">
+        <h2 id="h2">Piyasalar: haftalık değişim</h2>
+        <table class="h-tablo" id="hPiyasa">
+          <thead><tr><th scope="col">Gösterge</th><th scope="col">Son</th><th scope="col">Önceki</th><th scope="col">Değişim</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="h-not" id="hPiyasaNot"></p>
+      </section>
+
+      <section class="h-bolum" aria-labelledby="h3">
+        <h2 id="h3">Etki dengesi</h2>
+        <p class="h-not">Son 7 günün etiketli haberleri, etki yönüne göre</p>
+        <ul class="h-denge" id="hDenge"></ul>
+        <h2 class="h-ara-baslik">Konulara göre</h2>
+        <ul class="h-denge" id="hKonu"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="h-alt" id="hAlt"></footer>
+</div>
+
+<script src="assets/haftalik.js"></script>
+</body>
+</html>
