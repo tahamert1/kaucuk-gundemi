@@ -81,7 +81,8 @@ Hiçbir şey yapman gerekmez. İstersen:
 | İş | Nasıl |
 |---|---|
 | Hemen güncelle | Actions > Haberleri güncelle > Run workflow |
-| LinkedIn'de gördüğün bir haberi ekle | Depoda `manuel.csv` > kalem simgesi > yeni satır ekle > Commit (örnek aşağıda) |
+| LinkedIn'de ya da bir forumda gördüğün haberi ekle | Telefondan Google Form (en kolayı, aşağıda) ya da depoda `manuel.csv` > kalem simgesi > yeni satır > Commit |
+| Haftalık toplantı için özet | Sitede **Haftalık özet** > **Yazdır / PDF** (son 7 günün öne çıkanları, kur ve hammadde haftalık değişimi) |
 | Kaynak ekle / çıkar / kapat | `kaynaklar.yaml` dosyasını düzenle (dosyanın içinde açıklama var) |
 | İzlenen kelimeleri değiştir | `kaynaklar.yaml` > `izleme_listesi` |
 | Bir kaynak bozuldu mu? | Sitenin en altındaki **Kaynak durumu** bölümü; sorun varsa sitenin en üstünde de uyarı çıkar |
@@ -97,6 +98,13 @@ tarih,baslik,url,ozet,kaynak,kategori,yon,etki
 - Metinde virgül varsa o alanı tırnak içine al: `"Fiyat, iki hafta içinde artacak."`
 - Dosyayı Excel'de açıp kaydetmek yerine GitHub'da düzenle (Excel noktalı virgülle kaydedebilir; betik bunu da okur ama en güvenlisi budur).
 - **Depo herkese açık.** Bu dosyaya şirket içi yorum ya da gizli bilgi yazma; sadece haberin kendisini ekle.
+
+### LinkedIn ve forum haberleri neden elle?
+LinkedIn'in kullanım koşulları gönderilerin otomatik çekilmesine izin vermiyor; giriş gerektiren forumlar da aynı durumda.
+Bu yüzden site bunları kendisi toplamaz. Önemli bir gönderi gördüğünde 30 saniyede elle eklersin: telefonda gönderinin
+**Paylaş > Bağlantıyı kopyala** seçeneğiyle bağlantıyı al, aşağıdaki Google Form'a yapıştır, bir cümleyle ne olduğunu yaz.
+Elle eklenenler sitede "Elle eklendi" rozetiyle görünür ve yapay zekâya gönderilmez (yön ve etkiyi sen seçersin).
+Kurumların kendi sitelerindeki duyurular (İKMİB, Kauçuk Derneği vb.) ise `kaynaklar.yaml`'daki sayfa izleme ile kendiliğinden gelir.
 
 ### Telefondan eklemek için (isteğe bağlı)
 1. Google Formlar'da `tarih, baslik, url, ozet, kaynak, kategori, yon, etki` sorularıyla bir form aç; yanıtları bir E-Tabloya bağla.
@@ -116,7 +124,8 @@ Elle eklenen bir haberi kaldırmak için satırı sil. 30 günden eski satırlar
 | Sitede "Haber verisi yüklenemedi" | Actions'ta iş akışını bir kez çalıştır. Site dosyadan açıldıysa GitHub Pages adresinden aç. |
 | Actions kırmızı (başarısız) | Kırmızı çalıştırmaya tıkla, hatalı adımın çıktısını oku. "Permission denied" ise Kurulum 4.1'i kontrol et. |
 | Haberler İngilizce ve "Etiketlenmedi" yazıyor | Gemini anahtarı eksik ya da ücretsiz kota doldu (sitenin altında "Kaynak durumu" bölümünde yazar). Anahtarı Settings > Secrets'ta kontrol et. Kota sorunuysa sonraki çalışmalarda son 3 günün etiketsiz haberleri kendiliğinden yeniden işlenir. |
-| Gemini "model bulunamadı" hatası | Settings > Secrets and variables > Actions > **Variables** > `GEMINI_MODEL` adıyla güncel bir model adı ekle (ör. aistudio.google.com'da görünen bir Flash modeli). |
+| Gemini "model bulunamadı" hatası | Settings > Secrets and variables > Actions > **Variables** > `GEMINI_MODEL` adıyla güncel model adlarını virgülle ekle (ör. aistudio.google.com'da görünen iki Flash modeli; ilki çalışmazsa ikincisi denenir). |
+| Logda "GenerateRequestsPerDay…FreeTier" | Gemini'nin günlük ücretsiz hakkı doldu. Bir şey yapma: yedek model denenir, etiketlenemeyen haberler sonraki çalışmalarda yeniden gönderilir. |
 | Bir kaynaktan haber gelmiyor | `kaynaklar.yaml`'da sorguyu sadeleştir ya da `aktif: false` yap. |
 
 ### Kendi bilgisayarında denemek
@@ -134,9 +143,8 @@ python -m http.server                 # sonra tarayıcıda http://localhost:8000
 
 - **Site herkese açık.** Adresi bilen herkes görebilir (arama motorlarına "dizine ekleme" denir ama garanti değildir).
   Sitede yalnızca herkese açık haberler ve TCMB kurları vardır; şirkete ait bilgi ekleme.
-  Gizli olması gerekirse site Cloudflare'e (Workers/Pages) taşınıp Cloudflare Access ile (50 kullanıcıya kadar ücretsiz)
-  e-posta koduyla giriş zorunlu yapılabilir. Bu, `github.io` adresinin önüne konamaz; taşıma gerekir.
   Depo herkese açık olduğu için `kaynaklar.yaml` (hangi konuları izlediğin) ve `manuel.csv` de herkese açıktır.
+  Gizli yapmanın yolları ve bedelleri için aşağıdaki **Gizlilik rehberi**ne bak.
 - **Telif:** Haberin tamamı alınmaz; başlık, kısa özet ve bağlantı gösterilir. Dünya, Ekonomim, ERJ ve SunSirs için
   yalnızca başlık ve bağlantı gösterilir.
 - **Yapay zekâ:** Çeviri, özet, etki yönü ve "Neden önemli" notu yapay zekâ ile üretilir ve "YZ" ile işaretlidir.
@@ -147,11 +155,29 @@ python -m http.server                 # sonra tarayıcıda http://localhost:8000
 - **LinkedIn** otomatik çekilmez (LinkedIn'in kullanım koşulları buna izin vermiyor); `manuel.csv` ile eklenir.
 - Kurlar TCMB'nin gösterge niteliğindeki **döviz satış** kurlarıdır. Hafta sonu ve tatillerde son iş gününün kuru görünür.
 
+## Gizlilik rehberi (isteğe bağlı; şu an uygulanmadı)
+
+Bugünkü kurulum bilerek herkese açık: tamamen ücretsiz, kart istemiyor, bakım gerektirmiyor. Siteyi yalnızca izin
+verilen kişilere açmak istersen seçenekler ve bedelleri şöyle (30.11.2026'da sağlayıcıların kendi belgelerinden kontrol edildi):
+
+| Yol | Ne sağlar | Bedeli |
+|---|---|---|
+| Bugünkü hâl (herkese açık depo + GitHub Pages) | Sıfır maliyet, sıfır bakım | Adresi bilen herkes görür; depo ve ayarlar herkese açık |
+| Depoyu gizli yapmak (GitHub Free) | Kod ve ayarlar gizlenir | **GitHub Pages çalışmaz**: ücretsiz hesapta Pages yalnızca herkese açık depoda çalışıyor. Siteyi başka yerde yayınlamak gerekir |
+| Cloudflare Pages + Cloudflare Access (e-posta koduyla giriş) | Yalnızca izin verilen e-postalar girer; depo gizli olabilir | Zero Trust ücretsiz planı **kayıt sırasında ödeme bilgisi istiyor** (ücret alınmıyor ama kart gerekiyor). Bu projenin "kart isteyen hesap yok" kuralına aykırı; yalnızca şirket kartıyla ve bilinçli olarak seçilmeli. Kurulum yaklaşık 1 saat, yanında yeni bir hesap ve ayar bakımı gelir |
+| GitHub Enterprise / ücretli plan | Gizli depoda Pages ve erişim kontrolü | Ücretli |
+
+**Öneri:** Sitede gizli bilgi olmadığı sürece bugünkü hâliyle kalsın. Gerçekten gizlilik gerekirse Cloudflare yolunu
+seçmeden önce şirket kartıyla açılacak bir hesabın kimde duracağına karar verin; ardından Claude Code ile adım adım taşınabilir
+(iş akışındaki "Pages yayını" adımı Cloudflare'e yayınlayacak şekilde değiştirilir, `data/` aynen kalır).
+
 ## Yılda bir bakım (10 dakika)
 
 - Actions sayfasında sarı "deprecated" uyarısı görürsen `.github/workflows/guncelle.yml` içindeki `actions/...@vN`
   sürümlerini GitHub'ın önerdiği yeni sürüme yükselt.
 - Gemini "model bulunamadı" derse Sorun giderme tablosundaki adımı uygula.
+- "Sorun kontrolü" TSR20/RSS3 için uyarı verirse: worldbank.org/en/research/commodity-markets sayfasındaki
+  **Monthly prices** bağlantısını kopyalayıp `kaynaklar.yaml` > `pink_sheet_url` satırına yapıştır.
 - `kaynaklar.yaml`'daki sorguları gözden geçir: 7 gündür haber getirmeyen kaynaklar sitede uyarıyla işaretlenir.
 
 ## Dosyalar
