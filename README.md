@@ -171,7 +171,11 @@ Excel'in kendisi depoya hiçbir zaman girmez (`.gitignore` engeller). Parolayı 
    Name: `KG_FIYAT_PAROLA`. (Kontrol modülü lisanslı fiyatların eşik ve eskime kontrolü için kullanır; değerler hiçbir yere yazılmaz.)
 3. Parolayı 2-3 yöneticiye güvenli bir yoldan ilet (şirket içi mesaj; e-posta zincirinde bırakma).
 
-**Excel geldikçe:**
+**En kolay yol (ekran görüntüsüyle):** Claude Code'a yeni tabloların ekran görüntüsünü gönder ve "lisanslı fiyatları güncelle" de.
+Claude değerleri yazıya geçirir, denetler, şifreleme komutunu terminalinde başlatır (parola Anahtar Zinciri'nden alınır, ekranda görünmez),
+yazıya geçirdiği geçici dosyayı siler ve şifreli dosyayı gönderir. Sonra sitede birkaç değeri kendi tablonla karşılaştır.
+
+**Excel geldikçe (elle):**
 1. Excel'in bir sayfasında **Tarih** başlıklı bir sütun ve seri başlıkları olsun (ör. `SICOM`, `ICIS BDE`, `ICIS STY`, `Platts`).
    Başlık adları `kaynaklar.yaml` > `ozel_fiyatlar` > `sutun` listesindekilerden biri olmalı; farklıysa oraya ekle.
    Tarih `27.11.2026`, `2026-11-27` ya da Excel tarih hücresi olabilir. Yalnızca yeni satırları içeren bir Excel de yeter:
