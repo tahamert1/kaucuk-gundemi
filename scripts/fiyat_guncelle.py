@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""
+Lisanslı fiyat Excel'ini (ICIS, Platts, SICOM vb.) şifreleyip siteye hazırlar.
+
+Kullanım:
+  python scripts/fiyat_guncelle.py fiyatlar.xlsx            # Excel'i oku, eski veriyle birleştir, ozel/fiyatlar.json'u yaz
+  python scripts/fiyat_guncelle.py --parola-kaydet          # parolayı bu Mac'in Anahtar Zinciri'ne bir kez kaydet
+  python scripts/fiyat_guncelle.py --kontrol                # şifreli dosyadaki serileri ve son tarihleri göster (değer yazmaz)
+
+Sonra: git add ozel/fiyatlar.json && git commit -m "Fiyat verisi" && git push
+Excel'in kendisi depoya GİRMEZ (lisanslı veri). Hangi sütunların okunacağı kaynaklar.yaml > ozel_fiyatlar içindedir.
+"""
+import argparse
+import getpass
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from kg import ozel  # noqa: E402
+from kg.ayar import ayar_oku  # noqa: E402
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("excel", nargs="?", help="fiyat Excel dosyası (.xlsx)")
+    p.add_argument("--parola-kaydet", action="store_true", help="parolayı macOS Anahtar Zinciri'ne kaydet")
+    p.add_argument("--kontrol", action="store_true", help="şifreli dosyanın içeriğini özetle (değerleri yazmaz)")
+    a = p.parse_args()
+
+    if a.parola_kaydet:
+        p1 = getpass.getpass("Yeni fiyat parolası (en az 10 karakter): ")
+        if len(p1) < 10 or p1 != getpass.getpass("Tekrar: "):
+            sys.exit("Parolalar uyuşmuyor ya da 10 karakterden kısa.")
+        subprocess.run(["security", "add-generic-password", "-U", "-a", "kaucuk-gundemi", "-s", ozel.ANAHTARLIK_SERVIS,
+                        "-w", p1], check=True)
+        print("Parola Anahtar Zinciri'ne kaydedildi. Aynı parolayı GitHub > Settings > Secrets > Actions içine "
+              "KG_FIYAT_PAROLA adıyla da ekleyin (uyarı kontrolü için).")
+        return
+
+    parola = ozel.parola_bul(sor=True)
+    if a.kontrol:
+        veri = ozel.oku_sifreli(parola)
+        if not veri:
+            sys.exit("Şifreli dosya yok ya da parola boş.")
+        print(f"Son güncelleme: {veri['guncelleme']}")
+        for s in veri["seriler"]:
+            print(f"  {s['kod']:10} {s['ad']:35} {len(s['seri']):5} kayıt, son tarih {s['seri'][-1][0]}")
+        return
+    if not a.excel:
+        p.error("Excel dosyası verin ya da --parola-kaydet / --kontrol kullanın")
+    tanimlar = ayar_oku().get("ozel_fiyatlar") or []
+    if not tanimlar:
+        sys.exit("kaynaklar.yaml > ozel_fiyatlar boş: hangi sütunların okunacağı tanımlanmamış.")
+    ozet = ozel.guncelle(Path(a.excel), tanimlar, parola)
+    print(f"Yazıldı: {ozel.DOSYA}")
+    for kod, o in ozet.items():
+        print(f"  {kod:10} {o['kayit']:5} kayıt (bu Excel'den {o['yeni']}), son tarih {o['son_tarih']}")
+    eksik = [t["kod"] for t in tanimlar if t["kod"] not in ozet]
+    if eksik:
+        print(f"UYARI: Excel'de bulunamayan seriler: {', '.join(eksik)} (sütun adlarını kaynaklar.yaml > ozel_fiyatlar'da kontrol edin)")
+
+
+if __name__ == "__main__":
+    main()

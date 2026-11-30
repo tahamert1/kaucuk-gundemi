@@ -9,10 +9,11 @@ on:
   workflow_dispatch:        # Actions sekmesinden elle çalıştırmak için
   push:                     # elle ekleme ya da ayar değişince hemen güncelle
     branches: [main]
-    paths: [manuel.csv, kaynaklar.yaml, index.html, haftalik.html, assets/**, scripts/**, kg/**]
+    paths: [manuel.csv, kaynaklar.yaml, index.html, haftalik.html, fiyatlar.html, assets/**, scripts/**, kg/**, ozel/**]
 
 permissions:
   contents: write   # data/ klasörünü depoya kaydetmek için
+  issues: write     # kontrol modülü: "Fiyat uyarısı" kaydı açıp e-posta göndermek için
   pages: write
   id-token: write
 
@@ -53,6 +54,12 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: python scripts/topla.py
 
+      # Kontrol modülü: fiyat eşikleri ve lisanslı veri eskimesi (kaynaklar.yaml > uyarilar). Hata verse de çalışmayı durdurmaz.
+      - name: Kontrol modülü
+        env:
+          KG_FIYAT_PAROLA: ${{ secrets.KG_FIYAT_PAROLA }}   # lisanslı fiyatları kontrol için çözer; değerler loga yazılmaz
+        run: python scripts/kontrol.py --cikti /tmp/uyarilar.md || echo "Kontrol modülü hata verdi"
+
       - name: Veriyi depoya kaydet
         run: |
           git config user.name "kaucuk-gundemi-bot"
@@ -69,10 +76,11 @@ jobs:
       - name: Site dosyalarını hazırla
         run: |
           mkdir -p _site
-          cp index.html haftalik.html _site/
+          cp index.html haftalik.html fiyatlar.html _site/
           cp -r assets _site/
           cp -r data _site/
-          rm -f _site/data/gorulen.json
+          mkdir -p _site/ozel && cp ozel/fiyatlar.json _site/ozel/ 2>/dev/null || true   # lisanslı fiyatlar: yalnızca şifreli
+          rm -f _site/data/gorulen.json _site/data/uyari_durumu.json
           # yayında gerekmeyen ham alanları çıkar (dosya küçülür)
           python - <<'PY'
           import json
@@ -89,6 +97,21 @@ jobs:
           path: _site
       - id: yayin
         uses: actions/deploy-pages@v5
+
+      # Uyarı varsa GitHub'da kayıt (issue) aç: depo sahibine e-posta gider. Açılamazsa çalışma yine de devam eder.
+      - name: Uyarıları bildir
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SAHIP: ${{ github.repository_owner }}
+        run: |
+          if [ -s /tmp/uyarilar.md ]; then
+            printf '\n\n@%s' "$SAHIP" >> /tmp/uyarilar.md
+            gh issue create --title "Fiyat uyarısı: $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')" --body-file /tmp/uyarilar.md \
+              || echo "Uyarı kaydı açılamadı (Settings > General > Features > Issues açık mı?)"
+          else
+            echo "Yeni uyarı yok"
+          fi
 
       # Ciddi sorun varsa çalıştırmayı kırmızı bitir: GitHub bakımcıya e-posta gönderir. Site yine de yayınlanmış olur.
       # Kota dolması kırmızı sayılmaz (bakımcının yapacağı bir şey yok); 2 çalışma üst üste sürerse sayılır.

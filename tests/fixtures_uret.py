@@ -121,5 +121,42 @@ def pink_sheet(yol: Path, now: datetime) -> None:
         z.writestr("xl/worksheets/sheet2.xml", f'<worksheet xmlns="{m}"><sheetData>{"".join(satirlar)}</sheetData></worksheet>')
 
 
+def xlsx_yaz(yol: Path, sayfalar: dict) -> None:
+    """Testler için en küçük geçerli xlsx: {sayfa_adı: [[hücre, ...], ...]}. Metinler paylaşılan metin, sayılar sayı hücresi."""
+    m = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+    r_ns = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+    metinler: list[str] = []
+    def kol(i):
+        s = ""
+        i += 1
+        while i:
+            i, k = divmod(i - 1, 26)
+            s = chr(65 + k) + s
+        return s
+    with zipfile.ZipFile(yol, "w") as z:
+        sheets, rels = [], []
+        for no, (ad, satirlar) in enumerate(sayfalar.items(), start=1):
+            xml = []
+            for r, satir in enumerate(satirlar, start=1):
+                hucre = []
+                for c, v in enumerate(satir):
+                    ref = f"{kol(c)}{r}"
+                    if v is None:
+                        continue
+                    if isinstance(v, (int, float)):
+                        hucre.append(f'<c r="{ref}"><v>{v}</v></c>')
+                    else:
+                        metinler.append(str(v))
+                        hucre.append(f'<c r="{ref}" t="s"><v>{len(metinler) - 1}</v></c>')
+                xml.append(f'<row r="{r}">{"".join(hucre)}</row>')
+            z.writestr(f"xl/worksheets/sheet{no}.xml", f'<worksheet xmlns="{m}"><sheetData>{"".join(xml)}</sheetData></worksheet>')
+            sheets.append(f'<sheet name="{ad}" sheetId="{no}" r:id="rId{no}"/>')
+            rels.append(f'<Relationship Id="rId{no}" Target="worksheets/sheet{no}.xml"/>')
+        z.writestr("xl/workbook.xml", f'<workbook xmlns="{m}" xmlns:r="{r_ns}"><sheets>{"".join(sheets)}</sheets></workbook>')
+        z.writestr("xl/_rels/workbook.xml.rels",
+                   f'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">{"".join(rels)}</Relationships>')
+        z.writestr("xl/sharedStrings.xml", f'<sst xmlns="{m}">' + "".join(f"<si><t>{t}</t></si>" for t in metinler) + "</sst>")
+
+
 if __name__ == "__main__":
     print(uret(Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent / "fixtures"))

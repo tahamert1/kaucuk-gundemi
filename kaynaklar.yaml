@@ -295,6 +295,20 @@ emtia:
     siklik: aylık
     aciklama: "Kaynak: Dünya Bankası Pink Sheet. Singapur RSS3 (füme levha) aylık ortalaması."
     donusum: usd_kg
+  - seri: GAZ_AVRUPA
+    kaynak: dunya_bankasi
+    sutun: "Natural gas, Europe"
+    ad: Doğal gaz Avrupa
+    birim: "$/mmbtu"
+    siklik: aylık
+    aciklama: "Kaynak: Dünya Bankası Pink Sheet (Hollanda TTF). Karbon siyahı ve enerji maliyetinin öncü göstergesi."
+  - seri: CINKO
+    kaynak: dunya_bankasi
+    sutun: "Zinc"
+    ad: Çinko
+    birim: "$/ton"
+    siklik: aylık
+    aciklama: "Kaynak: Dünya Bankası Pink Sheet (LME). Çinko oksit (ZnO) maliyetinin ana girdisi."
   - seri: DCOILBRENTEU
     ad: Brent petrol
     birim: "$/varil"
@@ -311,6 +325,64 @@ emtia:
     birim: "endeks"
     siklik: aylık
     aciklama: "ABD üretici fiyat endeksi, SBR ve EPDM dahil. Yön göstergesi olarak kullanın."
+
+# ---------- Lisanslı fiyatlar (Excel'den, ŞİFRELİ) ----------
+# ICIS, Platts, SICOM gibi abonelikle gelen fiyatlar herkese açık sitede açık yayımlanamaz: depoda şifreli durur,
+# sitede parola girilince görünür. Excel'i güncellemek: python scripts/fiyat_guncelle.py dosya.xlsx (README'de adım adım).
+# sutun: Excel'deki başlık adları (biri eşleşmesi yeter; büyük/küçük harf ve Türkçe karakter fark etmez).
+# Excel'in bir sayfasında "Tarih" başlıklı bir sütun ve bu başlıklardan en az biri olmalı.
+ozel_fiyatlar:
+  - kod: SICOM
+    ad: SICOM TSR20 (günlük)
+    birim: "US¢/kg"
+    siklik: günlük
+    sutun: [SICOM, SICOM TSR20, TSR20, SGX TSR20]
+    aciklama: "SGX/SICOM TSR20 vadeli fiyatı (lisanslı veri, şirket aboneliğinden)."
+  - kod: ICIS_BDE
+    ad: Bütadien Avrupa (ICIS)
+    birim: "€/t"
+    siklik: haftalık
+    sutun: [ICIS BDE, BDE, Butadiene, Bütadien, BD]
+    aciklama: "ICIS bütadien Avrupa (lisanslı veri, şirket aboneliğinden)."
+  - kod: ICIS_STY
+    ad: Stiren Avrupa (ICIS)
+    birim: "€/t"
+    siklik: haftalık
+    sutun: [ICIS STY, STY, Styrene, Stiren, SM]
+    aciklama: "ICIS stiren Avrupa (lisanslı veri, şirket aboneliğinden)."
+  - kod: PLATTS
+    ad: Platts
+    birim: ""
+    siklik: haftalık
+    sutun: [PLATTS, Platts]
+    aciklama: "S&P Global Platts (lisanslı veri, şirket aboneliğinden)."
+
+# ---------- Ana sayfanın en üstündeki göstergeler (soldan sağa) ----------
+# Kurlar: USD/TRY, EUR/TRY, EUR/USD, GBP/TRY, CNY/TRY, 100 JPY/TRY · Hammadde: emtia > seri kodu · Lisanslı: ozel_fiyatlar > kod
+ana_gostergeler: [USD/TRY, EUR/TRY, EUR/USD, DCOILBRENTEU, SICOM, ICIS_BDE, ICIS_STY, PLATTS]
+
+# ---------- Kontrol modülü: fiyat uyarıları ----------
+# Bir gösterge son değerinde bir önceki değere göre bu yüzdeden fazla değişirse GitHub sana e-posta gönderir
+# (depoda "Fiyat uyarısı" başlıklı bir kayıt açılır). Lisanslı fiyatların değeri bildirimde YAZILMAZ (kayıtlar herkese açık).
+# eskime_gun: lisanslı bir seri bu kadar gün güncellenmezse "yeni Excel gönder" hatırlatması gelir.
+uyarilar:
+  bildirim: true
+  esikler:
+    USD/TRY: 1.5
+    EUR/TRY: 1.5
+    EUR/USD: 1.0
+    DCOILBRENTEU: 4
+    TSR20: 5
+    RSS3: 5
+    SICOM: 3
+    ICIS_BDE: 5
+    ICIS_STY: 5
+    PLATTS: 5
+  eskime_gun:
+    SICOM: 4
+    ICIS_BDE: 10
+    ICIS_STY: 10
+    PLATTS: 10
 
 # Dünya Bankası dosya adresi normalde açılış sayfasından kendiliğinden bulunur. Sayfa değişir ve
 # "Sorun kontrolü" TSR20 için uyarı verirse, worldbank.org/en/research/commodity-markets sayfasındaki

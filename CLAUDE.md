@@ -47,7 +47,10 @@ python -m http.server                            # site: http://localhost:8000 (
 - `kaynak_durumu.json`: `{guncelleme, kaynaklar: [{ad, tur, son_deneme, son_basarili, son_hata, son_yeni, haber_7g, uyari, not}], yz: {durum, basarili_cagri, ardisik_sorun, etiketsiz_7g}}`
 - Yayında (`_site`) `haberler.json`'dan `ham_baslik` ve `ham_metin` çıkarılır; site bu alanları kullanmamalı.
 - Bu sözleşme `tests/test_ana.py::test_veri_sozlesmesi_site_alanlari` ile denetlenir; alan eklersen teste de ekle.
-- `gorulen.json`: iç kullanım, yayınlanmaz.
+- `site_ayar.json`: `{ana_gostergeler: [kod], ozel_fiyatlar: [{kod, ad, birim, siklik, aciklama}]}` (değer içermez).
+- `ozel/fiyatlar.json` (data/ dışında, elle güncellenir): şifreli zarf `{surum, kdf, tur, tuz, iv, veri, guncelleme}`.
+  Çözülünce `{guncelleme, seriler: [{kod, ad, birim, siklik, aciklama, seri[[tarih,deger]]}]}`. Biçim `kg/ozel.py` ile `assets/ortak.js` arasında aynı kalmalı.
+- `gorulen.json`, `uyari_durumu.json`: iç kullanım, yayınlanmaz.
 
 ## Kurallar
 - Ücretli servis, kredi kartı isteyen hesap ya da sürekli çalışan sunucu önerme. Sıfır maliyet ana kriter.

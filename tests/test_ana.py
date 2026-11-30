@@ -17,6 +17,9 @@ def test_veri_sozlesmesi_site_alanlari():
     assert {"seri", "ad", "birim", "siklik", "tarih", "deger", "seri_verisi", "donusum"} <= e["kalemler"][0].keys()
     d = oku(veri, "kaynak_durumu.json")
     assert {"ad", "son_basarili", "uyari"} <= d["kaynaklar"][0].keys() and "durum" in d["yz"]
+    sa = oku(veri, "site_ayar.json")
+    assert sa["ana_gostergeler"][:3] == ["USD/TRY", "EUR/TRY", "EUR/USD"] and {"kod", "ad", "birim"} <= sa["ozel_fiyatlar"][0].keys()
+    assert all("seri" not in t for t in sa["ozel_fiyatlar"])   # lisanslı değerler açık dosyaya girmez
     # aynı sayfa farklı id'li iki haber ayrı kalmalı
     assert sum("portal.example" in x["url"] for x in h["haberler"]) == 2
 
