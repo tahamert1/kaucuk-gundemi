@@ -86,7 +86,13 @@
   <section class="bolum" id="piyasalar" aria-labelledby="piyasa-baslik">
     <div class="bolum-baslik">
       <h2 id="piyasa-baslik">Piyasalar</h2>
-      <p id="piyasaTarih"></p>
+      <div class="piyasa-ust">
+        <div class="donem-sec" role="group" aria-label="Grafik dönemi">
+          <button type="button" data-grafik-gun="30" aria-pressed="true">30 gün</button>
+          <button type="button" data-grafik-gun="90" aria-pressed="false">90 gün</button>
+        </div>
+        <p id="piyasaTarih"></p>
+      </div>
     </div>
     <div class="piyasa-izgara" id="piyasaIzgara"></div>
     <p class="piyasa-not" id="piyasaNot"></p>

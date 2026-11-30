@@ -30,6 +30,8 @@ const durum = { arama: "", donem: "30", kategori: null, kaynakTuru: null, etki: 
 let HABERLER = [];
 let SON_ZIYARET = 0;
 let KUR_BAYAT = false;
+let GRAFIK_GUN = 30;          // Piyasalar: 30 ya da 90 gün
+let PIYASA_VERI = [null, null];
 
 /* ================= YARDIMCILAR ================= */
 const $ = id => document.getElementById(id);
@@ -56,12 +58,38 @@ function tarihSaat(isoStr) {
 const gunAdi = ymd => ymd ? new Date(ymd.slice(0, 10) + "T12:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) : "";
 const ayAdi = ym => ym ? new Date(ym.slice(0, 7) + "-15T12:00:00").toLocaleDateString("tr-TR", { month: "long", year: "numeric" }) : "";
 
-function grafik(seri, w = 300, h = 56) {
+// Kütüphanesiz çizgi grafik. Üzerine gelince (ya da dokununca / klavyeyle ok tuşları) o noktanın tarihi ve değeri görünür.
+const GRAFIKLER = [];
+function grafik(seri, ondalik = 2, aylik = false, w = 300, h = 56) {
   if (!seri || seri.length < 2) return "";
   const v = seri.map(s => s[1]), en = Math.min(...v), ust = Math.max(...v);
-  const p = v.map((d, i) => `${(i / (v.length - 1) * w).toFixed(1)},${(ust === en ? h / 2 : h - 3 - (d - en) / (ust - en) * (h - 6)).toFixed(1)}`).join(" ");
-  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
-    <polyline points="${p}" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
+  const y = d => ust === en ? h / 2 : h - 3 - (d - en) / (ust - en) * (h - 6);
+  const p = v.map((d, i) => `${(i / (v.length - 1) * w).toFixed(1)},${y(d).toFixed(1)}`).join(" ");
+  const no = GRAFIKLER.push({ seri, ondalik, aylik, w, h, y }) - 1;
+  const etiket = t => aylik ? ayAdi(t) : gunAdi(t);
+  const ozet = `${etiket(seri[0][0])} – ${etiket(seri.at(-1)[0])}: en düşük ${sayi(en, ondalik)}, en yüksek ${sayi(ust, ondalik)}, son ${sayi(v.at(-1), ondalik)}. Ok tuşlarıyla noktalar arasında gezinin.`;
+  return `<div class="grafik" data-grafik="${no}" tabindex="0" role="img" aria-label="${kacis(ozet)}">
+    <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+      <polyline points="${p}" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+      <line class="imlec" x1="0" x2="0" y1="0" y2="${h}" vector-effect="non-scaling-stroke" visibility="hidden"/></svg>
+    <span class="nokta" hidden></span><span class="ipucu" aria-live="polite" hidden></span></div>`;
+}
+
+function grafikGoster(kap, i) {
+  const g = GRAFIKLER[Number(kap.dataset.grafik)];
+  if (!g) return;
+  i = Math.max(0, Math.min(g.seri.length - 1, i));
+  kap.dataset.i = i;
+  const [t, d] = g.seri[i], oran = i / (g.seri.length - 1);
+  const cizgi = kap.querySelector(".imlec"), nokta = kap.querySelector(".nokta"), ipucu = kap.querySelector(".ipucu");
+  cizgi.setAttribute("x1", oran * g.w); cizgi.setAttribute("x2", oran * g.w); cizgi.setAttribute("visibility", "visible");
+  nokta.hidden = false; nokta.style.left = `${oran * 100}%`; nokta.style.top = `${g.y(d) / g.h * 100}%`;
+  ipucu.hidden = false; ipucu.textContent = `${g.aylik ? ayAdi(t) : gunAdi(t)}: ${sayi(d, g.ondalik)}`;
+  ipucu.style.left = `${Math.min(Math.max(oran * 100, 18), 82)}%`;
+}
+function grafikGizle(kap) {
+  kap.querySelector(".imlec")?.setAttribute("visibility", "hidden");
+  kap.querySelectorAll(".nokta,.ipucu").forEach(x => { x.hidden = true; });
 }
 
 // Aynı olayı anlatan diğer haberler (toplayıcı birleştirir). Kapalı açılır liste; JS gerektirmez.
@@ -189,7 +217,12 @@ function donusumSatiri(e, usdTry) {
   return `<div class="donusum">≈ ${sayi(usdKg * 1000, 0)} $/ton${usdTry ? `, ≈ ${sayi(usdKg * usdTry, 2)} TL/kg (bugünkü kurla)` : ""}</div>`;
 }
 
+// Seçilen döneme göre seri: günlük seriler son N gözlem, aylık seriler 30 günde 12 ay, 90 günde 24 ay
+const donemSeri = (seri, aylik) => (seri || []).slice(-(aylik ? (GRAFIK_GUN === 30 ? 12 : 24) : GRAFIK_GUN));
+
 function piyasaCiz(kur, emtia) {
+  PIYASA_VERI = [kur, emtia];
+  GRAFIKLER.length = 0;
   const kartlar = [], serit = [];
   const kurlar = (kur && kur.kurlar) || [];
   kurlar.forEach(x => {
@@ -197,8 +230,8 @@ function piyasaCiz(kur, emtia) {
       <div class="ad"><span>${kacis(x.kod)}</span><span>${kacis(x.ad)}</span></div>
       <div class="deger">${sayi(x.deger, 4)}</div>
       <div class="degisim">${yuzde(x.degisim_yuzde)}</div>
-      ${grafik(x.seri)}
-      <div class="alt">${x.ay_ort != null ? `${ayAdi(x.ay)} (ay başından): ${sayi(x.ay_ort, 4)}${bultenNotu(x.ay_bulten)}` : ""}${x.onceki_ay_ort != null ? `<br>${ayAdi(x.onceki_ay)} ortalaması: ${sayi(x.onceki_ay_ort, 4)}${bultenNotu(x.onceki_ay_bulten)}` : ""}<br>Grafik: son 30 TCMB bülteni</div>
+      ${grafik(donemSeri(x.seri), 4)}
+      <div class="alt">${x.ay_ort != null ? `${ayAdi(x.ay)} (ay başından): ${sayi(x.ay_ort, 4)}${bultenNotu(x.ay_bulten)}` : ""}${x.onceki_ay_ort != null ? `<br>${ayAdi(x.onceki_ay)} ortalaması: ${sayi(x.onceki_ay_ort, 4)}${bultenNotu(x.onceki_ay_bulten)}` : ""}<br>Grafik: son ${Math.min(GRAFIK_GUN, (x.seri || []).length)} TCMB bülteni</div>
     </div>`);
     if (["USD/TRY", "EUR/TRY", "EUR/USD"].includes(x.kod))
       serit.push(`<span class="kalem"><b>${kacis(x.kod)}</b><span class="d">${sayi(x.deger, 4)}</span> ${yuzde(x.degisim_yuzde)}</span>`);
@@ -212,7 +245,7 @@ function piyasaCiz(kur, emtia) {
       <div class="deger">${sayi(e.deger, 2)}<small>${kacis(e.birim || "")}</small></div>
       <div class="degisim">${yuzde(e.degisim_yuzde)} <span style="color:var(--soluk);font-weight:400">${aylik ? "önceki aya göre" : "önceki güne göre"}</span></div>
       ${donusumSatiri(e, usd && usd.deger)}
-      ${grafik(e.seri_verisi)}
+      ${grafik(donemSeri(e.seri_verisi, aylik), 2, aylik)}
       <div class="alt">Son veri: ${aylik ? ayAdi(e.tarih) : gunAdi(e.tarih)}${e.aciklama ? `<br>${kacis(e.aciklama)}` : ""}
         ${e.hata ? `<br><span class="hata">Son güncelleme başarısız; önceki değer gösteriliyor.</span>` : ""}</div>
     </div>`);
@@ -380,12 +413,35 @@ document.addEventListener("click", e => {
     const idler = JSON.parse($("ozetListesi").dataset.json || "[]")[Number(el.dataset.ozet)] || [];
     filtreSifirla({ idler }); return listeyeGit();
   }
+  if (el.dataset.grafikGun) {
+    GRAFIK_GUN = Number(el.dataset.grafikGun);
+    document.querySelectorAll("[data-grafik-gun]").forEach(b => b.setAttribute("aria-pressed", String(b === el)));
+    try { localStorage.setItem("kg_grafik_gun", String(GRAFIK_GUN)); } catch (_) { /* depolama kapalı olabilir */ }
+    return piyasaCiz(...PIYASA_VERI);
+  }
   switch (el.id) {
     case "hepsiniTemizle": case "hepsiniTemizle2": return filtreSifirla();
     case "dahaFazla": durum.gosterilen += SAYFA; return listeCiz();
     case "yazdir": return window.print();
     case "kaynakAc": $("kaynakDurumu").open = true; return;
   }
+});
+const izgara = $("piyasaIzgara");
+izgara.addEventListener("pointermove", e => {
+  const kap = e.target.closest(".grafik");
+  if (!kap) return;
+  const g = GRAFIKLER[Number(kap.dataset.grafik)], r = kap.getBoundingClientRect();
+  grafikGoster(kap, Math.round((e.clientX - r.left) / r.width * (g.seri.length - 1)));
+});
+izgara.addEventListener("pointerleave", () => izgara.querySelectorAll(".grafik").forEach(grafikGizle), true);
+izgara.addEventListener("focusout", e => { if (e.target.closest(".grafik")) grafikGizle(e.target.closest(".grafik")); });
+izgara.addEventListener("keydown", e => {
+  const kap = e.target.closest(".grafik");
+  if (!kap || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+  e.preventDefault();
+  const son = GRAFIKLER[Number(kap.dataset.grafik)].seri.length - 1;
+  const i = kap.dataset.i === undefined ? son : Number(kap.dataset.i);
+  grafikGoster(kap, { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: son }[e.key]);
 });
 $("arama").addEventListener("input", e => { durum.arama = e.target.value; durum.gosterilen = SAYFA; listeyiYenile(); });
 $("izlemeFiltre").addEventListener("change", e => { durum.izleme = e.target.checked; durum.gosterilen = SAYFA; listeyiYenile(); });
@@ -405,6 +461,10 @@ if ("IntersectionObserver" in window) {
   const bugun = new Date();
   $("tarih").innerHTML = `<strong>${bugun.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })}</strong>` +
     bugun.toLocaleDateString("tr-TR", { weekday: "long" });
+  try {
+    GRAFIK_GUN = localStorage.getItem("kg_grafik_gun") === "90" ? 90 : 30;
+    document.querySelectorAll("[data-grafik-gun]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.grafikGun === String(GRAFIK_GUN))));
+  } catch (_) { /* depolama kapalı olabilir */ }
   try { SON_ZIYARET = Number(localStorage.getItem("kg_son_ziyaret")) || 0; localStorage.setItem("kg_son_ziyaret", String(Date.now())); } catch (_) { /* depolama kapalı olabilir */ }
 
   const [haber, kur, ozet, kaynak, emtia] = await Promise.allSettled(

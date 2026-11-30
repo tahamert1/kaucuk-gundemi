@@ -103,7 +103,7 @@ def kurlari_guncelle(eski: dict) -> dict:
             "kod": "EUR/USD" if kod == "EURUSD" else ("100 JPY/TRY" if kod == "JPY" else f"{kod}/TRY"),
             "ad": adlar[kod], "deger": son, "onceki": onceki,
             "degisim_yuzde": round((son / onceki - 1) * 100, 2) if onceki else None,
-            "seri": seri[-30:],
+            "seri": seri[-90:],  # site 30 ya da 90 bülteni gösterir
             "ay": bu_ay, "ay_ort": ort(bu_ay)[0], "ay_bulten": ort(bu_ay)[1],
             "onceki_ay": onceki_ay, "onceki_ay_ort": ort(onceki_ay)[0], "onceki_ay_bulten": ort(onceki_ay)[1],
         })

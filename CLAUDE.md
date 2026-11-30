@@ -36,7 +36,7 @@ python -m http.server                            # site: http://localhost:8000 (
 ## Veri sözleşmesi (site bu alanlara güvenir; değiştirirsen site.js'i de güncelle)
 - `haberler.json`: `{guncelleme, haberler: [{id, baslik, baslik_ozgun, ozet, etki_notu, url, kaynakAdi, kaynakTuru(haber|web|linkedin), dil, kategori(dogal|sentetik|dolgu|musteri|mevzuat|makro), yon(maliyet_artis|maliyet_dusus|talep_artis|talep_dusus|belirsiz), etki(yuksek|orta|dusuk|""), tarih, eklendi, ai, manuel, izleme[], benzerler[{baslik, url, kaynakAdi, dil, tarih, kaynak_listesi}], kaynak_listesi, ham_baslik, ham_metin}]}`
   `benzerler`: aynı olayı anlatan, bu karta birleştirilmiş diğer haberler (`olay_birlestir`). Etki dengesi yalnızca ana kartları sayar.
-- `kurlar.json`: `{guncelleme, tcmb_tarih, hata, kurlar: [{kod, ad, deger, onceki, degisim_yuzde, seri[[tarih,deger]], ay, ay_ort, ay_bulten, onceki_ay, onceki_ay_ort, onceki_ay_bulten}], gecmis{}}`
+- `kurlar.json`: `{guncelleme, tcmb_tarih, hata, kurlar: [{kod, ad, deger, onceki, degisim_yuzde, seri[[tarih,deger]] (son 90 bülten), ay, ay_ort, ay_bulten, onceki_ay, onceki_ay_ort, onceki_ay_bulten}], gecmis{}}`
 - `emtia.json`: `{guncelleme, kalemler: [{seri, ad, birim, siklik(günlük|aylık), aciklama, donusum(""|cent_lb|usd_kg), tarih, deger, onceki, degisim_yuzde, seri_verisi, hata}]}`
 - `ozet.json`: `{guncelleme, maddeler: [{metin, haber_idleri[]}]}`
 - `kaynak_durumu.json`: `{guncelleme, kaynaklar: [{ad, tur, son_deneme, son_basarili, son_hata, son_yeni, haber_7g, uyari, not}], yz: {durum, basarili_cagri, ardisik_sorun, etiketsiz_7g}}`

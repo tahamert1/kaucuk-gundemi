@@ -120,7 +120,17 @@ button { font: inherit; color: inherit; }
 .piyasa .deger { font-size: 30px; font-weight: 800; font-stretch: 72%; font-variant-numeric: tabular-nums; line-height: 1.1; }
 .piyasa .deger small { font-size: 14px; font-weight: 600; color: var(--soluk); font-stretch: 100%; margin-left: 4px; }
 .piyasa .degisim { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.piyasa svg { display: block; width: 100%; height: 56px; margin: 8px 0 4px; color: var(--murekkep); }
+.piyasa .grafik { position: relative; margin: 8px 0 4px; touch-action: pan-y; border-radius: 2px; }
+.piyasa .grafik:focus-visible { outline: 2px solid var(--murekkep); outline-offset: 2px; }
+.piyasa svg { display: block; width: 100%; height: 56px; color: var(--murekkep); }
+.piyasa .imlec { stroke: var(--soluk); stroke-width: 1; stroke-dasharray: 2 2; }
+.piyasa .nokta { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--murekkep); pointer-events: none; }
+.piyasa .ipucu { position: absolute; bottom: calc(100% + 2px); transform: translateX(-50%); background: var(--murekkep); color: var(--yuzey); font-size: 12px; font-weight: 600; padding: 2px 6px; border-radius: 3px; white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
+.piyasa-ust { display: flex; align-items: center; gap: 14px; }
+.donem-sec { display: inline-flex; border: 1px solid var(--cizgi); border-radius: 3px; overflow: hidden; }
+.donem-sec button { background: none; border: 0; padding: 4px 10px; font-size: 13px; cursor: pointer; color: var(--soluk); }
+.donem-sec button + button { border-left: 1px solid var(--cizgi); }
+.donem-sec button[aria-pressed="true"] { background: var(--murekkep); color: var(--yuzey); font-weight: 600; }
 .piyasa .donusum { font-size: 13px; color: var(--murekkep); margin-top: 2px; font-variant-numeric: tabular-nums; }
 .piyasa .alt { font-size: 12px; color: var(--soluk); font-variant-numeric: tabular-nums; line-height: 1.4; }
 .piyasa .hata { color: var(--uyari); }
@@ -224,6 +234,7 @@ footer { padding: 24px 0 40px; margin-top: 30px; border-top: 1px solid var(--ciz
   .yon-etiketi, .etki { display: inline; margin: 0; }
   .bolum-baslik { flex-direction: column; align-items: flex-start; }
   .bolum-baslik p { text-align: left; }
+  .piyasa-ust { flex-wrap: wrap; }
   .gezinme .dugme { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
@@ -245,4 +256,4 @@ footer { padding: 24px 0 40px; margin-top: 30px; border-top: 1px solid var(--ciz
 .benzerler ul { list-style: none; margin: 6px 0 0; padding: 0 0 0 10px; border-left: 2px solid var(--cizgi); }
 .benzerler li { padding: 2px 0; }
 .benzerler small { margin-left: 6px; color: var(--soluk, #666); }
-@media print { .benzerler { display: none; } }
+@media print { .benzerler, .donem-sec, .piyasa .ipucu, .piyasa .nokta { display: none !important; } }
