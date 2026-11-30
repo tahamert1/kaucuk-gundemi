@@ -140,3 +140,12 @@ def test_sayfa_izle_coklu_desen_ve_zayif_baslik():
       <div><a href="yayindetay.asp?id=108">Kauçuk Dergisi Sayı 88</a></div>"""
     h, _ = _sayfa(dergi, {"ad": "KD", "url": "https://www.kaucukdernegi.org.tr/yayinlar.asp", "desen": "yayindetay.asp?id="})
     assert [x["baslik_ozgun"] for x in h] == ["Kauçuk Dergisi Sayı 88"]
+
+
+def test_sayfa_izle_almanca_weiterlesen():
+    """WDK basın bültenleri (30.11.2026 yapısı): bağlantı metni "weiterlesen...", başlık yanındaki h2'de."""
+    wdk = """<article><h2>Kautschukindustrie schlägt Alarm</h2><p>Kurztext</p>
+      <a href="https://wdk.de/pressemitteilungen/alarm/">weiterlesen...</a></article>
+      <article><h2>Geschäftsführungswechsel</h2><a href="https://wdk.de/pressemitteilungen/wechsel/">weiterlesen...</a></article>"""
+    h, _ = _sayfa(wdk, {"ad": "WDK", "url": "https://wdk.de/pressemitteilungen/", "desen": "/pressemitteilungen/"})
+    assert [x["baslik_ozgun"] for x in h] == ["Kautschukindustrie schlägt Alarm", "Geschäftsführungswechsel"]

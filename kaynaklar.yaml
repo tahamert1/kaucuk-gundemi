@@ -11,7 +11,7 @@
 #   sayfa_izle  : RSS'i olmayan bir sayfadaki yeni bağlantıları yakalar
 #                 (ör. yeni PDF rapor). "desen" = bağlantının içermesi gereken metin.
 #
-# dil: tr | en         -> en ise başlık Türkçeye çevrilir
+# dil: tr | en | de    -> tr değilse başlık Türkçeye çevrilir
 # kaynak_turu: haber | web | linkedin
 # ozet_goster: false   -> haberin metni alınmaz, sadece başlık + bağlantı (telif)
 
@@ -203,6 +203,13 @@ kaynaklar:
     dil: tr
     kaynak_turu: web
     ilgi_filtresi: true   # İKMİB tüm kimya sektörünü kapsar
+  - ad: "WDK basın bültenleri (Alman Kauçuk Sanayii Birliği)"
+    tur: sayfa_izle
+    url: "https://wdk.de/pressemitteilungen/"
+    desen: "/pressemitteilungen/"
+    dil: de             # Almanca; yapay zekâ Türkçeye çevirir
+    kaynak_turu: web
+    # Not: WDK'nın konjonktür raporları ve hammadde bilgileri yalnızca üyelere açık ("Mein wdk"); otomatik alınamaz.
   - ad: "Kauçuk Derneği yayınları (Kauçuk Dergisi)"
     tur: sayfa_izle
     url: "https://www.kaucukdernegi.org.tr/yayinlar.asp"
@@ -252,12 +259,12 @@ anahtar_kelimeler:
   dogal: [doğal kauçuk, natural rubber, lateks, latex, tsr, tsr20, rss3, rss4, smr 20, str 20, smr20, str20, anrpc, irsg, thailand rubber, tayland, rubber futures, rubber prices, kauçuk vadeli, sicom]
   sentetik: [sentetik kauçuk, synthetic rubber, butadien, butadiene, sbr, nbr, epdm, styrene, stiren, nitrile rubber, nitril, acrylonitrile, akrilonitril, polybutadiene, polibütadien, butadiene rubber, chloroprene, kloropren, neoprene, butyl rubber, bütil kauçuk, halobutyl, isoprene, izopren, propylene, propilen, ethylene, etilen, cracker, kraker, petrokimya, petrochemical, crude, brent, petrol]
   dolgu: [karbon siyahı, carbon black, silika, silica, silane, silan, tespt, hızlandırıcı, accelerator, plastifiyan, process oil, proses yağı, tdae, naphthenic, naftenik, zinc oxide, çinko oksit, stearic acid, stearik asit, kükürt, 6ppd, tmq, antioxidant, antioksidan, rubber chemicals, kauçuk kimyasalları]
-  musteri: [otomotiv, automotive, lastik, tire, tires, tyre, tyres, araç üretimi, vehicle production, car production, car sales, osd, oib, otomotiv yan sanayi, havacılık, aerospace, madencilik, mining, oem]
+  musteri: [otomotiv, automotive, lastik, tire, tires, tyre, tyres, reifen, altreifen, araç üretimi, vehicle production, car production, car sales, osd, oib, otomotiv yan sanayi, havacılık, aerospace, madencilik, mining, oem]
   mevzuat: [eudr, reach, ormansızlaşma, deforestation, anti-damping, antidamping, gümrük, tariff, regulation, yönetmelik]
   makro: [kur, döviz, dolar, euro, faiz, enerji, doğal gaz, natural gas, navlun, freight, konteyner, container, enflasyon, inflation]
 
 # Sadece bu genel kelimeler geçiyorsa konu "Doğal kauçuk" sayılır.
-genel_kelimeler: [kauçuk, kauçuğ, rubber, elastomer]
+genel_kelimeler: [kauçuk, kauçuğ, rubber, elastomer, kautschuk, gummi]
 
 # İsteğe bağlı: LinkedIn haberlerini telefondan eklemek için Google Form + E-Tablo.
 # E-Tablo > Dosya > Paylaş > Web'de yayınla > CSV seçip bağlantıyı buraya yapıştır.

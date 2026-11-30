@@ -121,7 +121,8 @@ def besleme_ayristir(icerik: bytes, kaynak: dict, bicim: str) -> list[dict]:
 
 # "Devamı", "View more" gibi bağlantı metinleri başlık sayılmaz; yakındaki başlık etiketi kullanılır.
 GENEL_METIN = {"devami", "devamini oku", "devamini okuyun", "daha fazla", "detay", "detaylar", "incele", "tiklayiniz",
-               "view more", "read more", "more", "learn more", "details", "get started", "indir", "download", "dosya indir"}
+               "view more", "read more", "more", "learn more", "details", "get started", "indir", "download", "dosya indir",
+               "weiterlesen", "mehr", "mehr lesen", "mehr erfahren", "zum artikel"}
 
 
 def _anlamli(metin: str) -> str:

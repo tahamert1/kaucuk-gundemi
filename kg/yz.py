@@ -243,7 +243,7 @@ def zenginlestir(yeniler: list[dict], ayar: dict, yz: YZ) -> list[dict]:
     # Gemini'nin işleyemediği İngilizce başlıklar için DeepL
     deepl = os.getenv("DEEPL_API_KEY", "").strip()
     ceviri: dict[str, str] = {}
-    eksik_en = [h for h in yeniler if h["id"] not in islenen and h["dil"] == "en"]
+    eksik_en = [h for h in yeniler if h["id"] not in islenen and h["dil"] != "tr"]  # İngilizce ve Almanca (WDK)
     if deepl and eksik_en and not ortak.DEMO:
         try:
             for i in range(0, len(eksik_en), 40):
