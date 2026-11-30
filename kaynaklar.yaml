@@ -177,9 +177,27 @@ genel_kelimeler: [kauçuk, kauçuğ, rubber, elastomer]
 # Sütun başlıkları manuel.csv ile aynı olmalı.
 manuel_csv_url: ""
 
-# Hammadde göstergeleri: FRED'den (St. Louis Fed) anahtarsız indirilir.
-# Seri kodunu fred.stlouisfed.org'da arayıp bulabilirsin. Kapatmak için: aktif: false
+# Hammadde göstergeleri. Kapatmak için: aktif: false
+#   Varsayılan kaynak FRED (St. Louis Fed, anahtarsız): seri kodunu fred.stlouisfed.org'da arayıp bulabilirsin.
+#   kaynak: dunya_bankasi -> Dünya Bankası "Pink Sheet" aylık fiyatları; sutun = dosyadaki başlığın başı.
+#   donusum: cent_lb (¢/lb) ya da usd_kg ($/kg) -> sitede $/ton ve bugünkü kurla TL/kg karşılığı da gösterilir.
 emtia:
+  - seri: TSR20
+    kaynak: dunya_bankasi
+    sutun: "Rubber, TSR20"
+    ad: Doğal kauçuk TSR20
+    birim: "$/kg"
+    siklik: aylık
+    aciklama: "Kaynak: Dünya Bankası Pink Sheet. Singapur TSR20 aylık ortalaması; her ayın ilk günlerinde bir önceki ayın verisi eklenir."
+    donusum: usd_kg
+  - seri: RSS3
+    kaynak: dunya_bankasi
+    sutun: "Rubber, RSS3"
+    ad: Doğal kauçuk RSS3
+    birim: "$/kg"
+    siklik: aylık
+    aciklama: "Kaynak: Dünya Bankası Pink Sheet. Singapur RSS3 (füme levha) aylık ortalaması."
+    donusum: usd_kg
   - seri: DCOILBRENTEU
     ad: Brent petrol
     birim: "$/varil"
@@ -196,6 +214,11 @@ emtia:
     birim: "endeks"
     siklik: aylık
     aciklama: "ABD üretici fiyat endeksi, SBR ve EPDM dahil. Yön göstergesi olarak kullanın."
+
+# Dünya Bankası dosya adresi normalde açılış sayfasından kendiliğinden bulunur. Sayfa değişir ve
+# "Sorun kontrolü" TSR20 için uyarı verirse, worldbank.org/en/research/commodity-markets sayfasındaki
+# "Monthly prices" bağlantısını kopyalayıp buraya yapıştırın.
+pink_sheet_url: ""
 
 # Haberlerin sitede kaç gün tutulacağı
 arsiv_gun: 30

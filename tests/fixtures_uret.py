@@ -4,6 +4,7 @@ böylece testler zamanla eskiyip kırılmaz.
 Kullanım: python tests/fixtures_uret.py [hedef_klasör]   (varsayılan: tests/fixtures)
 """
 import sys
+import zipfile
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 from pathlib import Path
@@ -83,10 +84,41 @@ def uret(hedef: Path) -> Path:
                 d = now - timedelta(days=i)
                 satir.append(f"{d:%Y-%m-%d}," + ("." if i % 7 == 0 else f"{taban + (i % 9) * 0.8:.2f}"))
         (hedef / f"fred-{ad}.csv").write_text("\n".join(satir) + "\n", encoding="utf-8")
+    pink_sheet(hedef / "pink-sheet.xlsx", now)
     fred("DCOILBRENTEU", 100, 80)
     fred("PRUBBUSDM", 30, 95, True)
     fred("WPU07110224", 30, 240, True)
     return hedef
+
+
+def pink_sheet(yol: Path, now: datetime) -> None:
+    """Dünya Bankası CMO-Historical-Data-Monthly.xlsx yapısının küçük kopyası (30.11.2026 canlı dosyadan):
+    'Monthly Prices' 2. sayfa, 5. satır başlık ("Rubber, TSR20 **"), 6. satır birim, A sütunu "2026M10", boş değer "…"."""
+    metinler = ["World Bank Commodity Price Data (The Pink Sheet)", "Crude oil, average", "Rubber, TSR20 **", "Rubber, RSS3",
+                "($/bbl)", "($/kg)", "…"]
+    def h(ref, i):
+        return f'<c r="{ref}" t="s"><v>{i}</v></c>'
+    satirlar = [f'<row r="1">{h("A1", 0)}</row>',
+                f'<row r="5">{h("B5", 1)}{h("BD5", 2)}{h("BE5", 3)}</row>',
+                f'<row r="6">{h("B6", 4)}{h("BD6", 5)}{h("BE6", 5)}</row>']
+    for i in range(14, 0, -1):
+        ay = (now.replace(day=15) - timedelta(days=30 * (i + 1)))
+        r = 21 - i
+        tsr = h(f"BD{r}", 6) if i == 9 else f'<c r="BD{r}"><v>{2.0 + (14 - i) * 0.05:.2f}</v></c>'
+        satirlar.append(f'<row r="{r}"><c r="A{r}" t="s"><v>{len(metinler)}</v></c><c r="B{r}"><v>70</v></c>{tsr}'
+                        f'<c r="BE{r}"><v>{2.6 + (14 - i) * 0.02:.2f}</v></c></row>')
+        metinler.append(f"{ay:%Y}M{ay:%m}")
+    m = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+    r_ns = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+    with zipfile.ZipFile(yol, "w") as z:
+        z.writestr("xl/workbook.xml", f'<workbook xmlns="{m}" xmlns:r="{r_ns}"><sheets><sheet name="Mismatch Details" sheetId="1" r:id="rId1"/>'
+                                      f'<sheet name="Monthly Prices" sheetId="2" r:id="rId2"/></sheets></workbook>')
+        z.writestr("xl/_rels/workbook.xml.rels",
+                   '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                   '<Relationship Id="rId1" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Target="worksheets/sheet2.xml"/></Relationships>')
+        z.writestr("xl/sharedStrings.xml", f'<sst xmlns="{m}">' + "".join(f"<si><t>{t}</t></si>" for t in metinler) + "</sst>")
+        z.writestr("xl/worksheets/sheet1.xml", f'<worksheet xmlns="{m}"><sheetData/></worksheet>')
+        z.writestr("xl/worksheets/sheet2.xml", f'<worksheet xmlns="{m}"><sheetData>{"".join(satirlar)}</sheetData></worksheet>')
 
 
 if __name__ == "__main__":

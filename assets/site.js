@@ -183,9 +183,9 @@ function kelimeCiz() {
 const bultenNotu = n => n ? ` <span title="Ortalamaya giren TCMB bülteni sayısı">(${n} bülten)</span>` : "";
 
 function donusumSatiri(e, usdTry) {
-  // ¢/lb -> $/ton ve TL/kg (1 lb = 0,45359237 kg)
-  if (e.donusum !== "cent_lb" || e.deger == null) return "";
-  const usdKg = e.deger / 100 / 0.45359237;
+  // ¢/lb ya da $/kg -> $/ton ve TL/kg (1 lb = 0,45359237 kg)
+  if (e.deger == null || !["cent_lb", "usd_kg"].includes(e.donusum)) return "";
+  const usdKg = e.donusum === "usd_kg" ? e.deger : e.deger / 100 / 0.45359237;
   return `<div class="donusum">≈ ${sayi(usdKg * 1000, 0)} $/ton${usdTry ? `, ≈ ${sayi(usdKg * usdTry, 2)} TL/kg (bugünkü kurla)` : ""}</div>`;
 }
 
@@ -223,8 +223,9 @@ function piyasaCiz(kur, emtia) {
   $("seritPiyasa").innerHTML = serit.length ? `<div class="sarmal" style="display:flex">${serit.join("")}</div>` : "";
   $("piyasaTarih").textContent = kur && kur.tcmb_tarih ? `TCMB bülteni: ${gunAdi(kur.tcmb_tarih)}` : "";
   $("piyasaNot").textContent = "Kurlar TCMB'nin gösterge niteliğindeki döviz satış kurlarıdır; değişim bir önceki bültene göredir. " +
-    "EUR/USD, TCMB euro ve dolar satış kurlarından hesaplanır. Aylık ortalamalar sitenin kaydettiği bültenlerden hesaplanır; parantezdeki sayı ortalamaya giren bülten sayısıdır. " +
-    "Hammadde göstergeleri FRED'den alınır ve kaynağına göre gecikmeli yayımlanır; günlük fiyat takibi için değil, yön göstergesi olarak kullanın." +
+    "EUR/USD, TCMB euro ve dolar satış kurlarından hesaplanır. Aylık ortalamalar TCMB bültenlerinden hesaplanır (eksik günler TCMB arşivinden tamamlanır); parantezdeki sayı ortalamaya giren bülten sayısıdır. " +
+    "Hammadde göstergeleri Dünya Bankası (Pink Sheet) ve FRED'den alınır ve kaynağına göre gecikmeli yayımlanır; günlük fiyat takibi için değil, yön göstergesi olarak kullanın. " +
+    "TL/kg karşılıkları bugünkü dolar kuruyla hesaplanan yaklaşık değerlerdir." +
     (kur && kur.hata ? " Son kur güncellemesi başarısız oldu, önceki değerler gösteriliyor." : "");
 }
 

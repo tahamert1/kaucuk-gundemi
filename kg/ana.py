@@ -160,7 +160,7 @@ def calistir():
 
     kaynak_sagligi(durumlar, haberler)
     kurlar = kurlari_guncelle(ortak.oku_json("kurlar.json", {}))
-    emtia = emtia_guncelle(ayar.get("emtia", []), ortak.oku_json("emtia.json", {}))
+    emtia = emtia_guncelle(ayar.get("emtia", []), ortak.oku_json("emtia.json", {}), str(ayar.get("pink_sheet_url") or ""))
     ozet = gunun_ozeti(haberler, ortak.oku_json("ozet.json", {}), yz)
     for m in ozet.get("maddeler", []):  # birleşen haberlerin id'leri ana karta yönlensin
         m["haber_idleri"] = list(dict.fromkeys(eslesme_coz(emilen, i) for i in m.get("haber_idleri") or []))

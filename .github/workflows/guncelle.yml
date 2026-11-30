@@ -112,6 +112,13 @@ jobs:
           # push çalışmalarında Gemini bilerek kapalı: YZ maddesi yalnızca zamanlanmış/elle çalışmalarda kontrol edilir
           if os.environ.get("OLAY") != "push" and (durum.startswith(kalici) or yz.get("ardisik_sorun", 0) >= 2):
               sorun.append("Yapay zekâ: " + durum)
+          # Hammadde: güncelleme hata veriyor ve veri eskidiyse (aylık 100, günlük 14 gün) bakım gerekir
+          e = json.load(open("data/emtia.json", encoding="utf-8"))
+          for x in e.get("kalemler", []):
+              sinir = 100 if x.get("siklik") == "aylık" else 14
+              eski = not x.get("tarih") or (date.today() - datetime.strptime(x["tarih"], "%Y-%m-%d").date()).days > sinir
+              if x.get("hata") and eski:
+                  sorun.append(f"Hammadde '{x.get('ad')}' güncellenemiyor: {x['hata'][:150]}")
           k = json.load(open("data/kurlar.json", encoding="utf-8"))
           t = k.get("tcmb_tarih")
           if not t or (date.today() - datetime.strptime(t, "%Y-%m-%d").date()).days > 7:
