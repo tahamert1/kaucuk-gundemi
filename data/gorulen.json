@@ -212,7 +212,98 @@
   "1f64fb41a4d8",
   "8dcaa93d9ec8",
   "137651f5fd2b",
-  "7ebf31a1b774"
+  "7ebf31a1b774",
+  "a6bb13f7027c",
+  "0e3299c48077",
+  "af1a88e7d655",
+  "b4f30d9136bb",
+  "1c22aa40fbfe",
+  "b7567e254ca7",
+  "ee643c4df924",
+  "8d59dd41b937",
+  "2020fbcd63ab",
+  "22f272d9fa3a",
+  "e0119c286c4e",
+  "e8554fe4a8ba"
  ],
- "sayfalar": {}
+ "sayfalar": {
+  "ANRPC duyuruları": [
+   "0e9c1062056f",
+   "7acb84680c92",
+   "e7babe56c52c",
+   "bc251d6080b5",
+   "dc9960353741",
+   "a670657ac412",
+   "27f91d24b47f",
+   "7df9664a093c",
+   "e347b8a0477b",
+   "733af2f6f672",
+   "25994f11e70e",
+   "29f846d92f3c"
+  ],
+  "ANRPC piyasa haberleri": [
+   "277037f2a8e2",
+   "be8d6cbbad21",
+   "7d2ec5aa7bac",
+   "76958ca6af85",
+   "c9c0934feb75",
+   "ba2f9ff19fb5",
+   "f84202b7822c",
+   "2daa3cf301c6"
+  ],
+  "IRSG (Uluslararası Kauçuk Çalışma Grubu)": [
+   "60b2b14b3cc3",
+   "70480d5bd959",
+   "593c56ec38f1",
+   "23e5a84ca5cb",
+   "a59f899ae055",
+   "8f0167c5d855",
+   "b16e601f025f",
+   "bccd5eb15d8d",
+   "c8cd6164ce4f",
+   "ecba79c783e8"
+  ],
+  "İKMİB kauçuk sektör raporları": [
+   "b60145e92da7"
+  ],
+  "İKMİB duyuruları": [
+   "3c472aa806a0",
+   "8bf01285a160",
+   "c55b337ba946",
+   "0df232cd9df3",
+   "a86d60eeb7a4",
+   "df2dbc735502",
+   "fbab6506878d",
+   "8d01623f0a8d",
+   "7719cde65c2b",
+   "0cc764348944",
+   "396bcd18930c",
+   "289ad117e5ba"
+  ],
+  "Kauçuk Derneği": [
+   "1702b581484d",
+   "22257596e3ae",
+   "ce377b243655",
+   "19b8e74f0d1a",
+   "5ed9da1ff40e",
+   "3f9431d71090",
+   "d128272b1373",
+   "e35693b3800f",
+   "0c12446e77cb",
+   "275aceaa5fae",
+   "81d07f7f2e14",
+   "b515a82f2be3",
+   "f793a3d7bcab",
+   "274b000074c4",
+   "884717652984",
+   "cb6636aadc15",
+   "9f399376f21a",
+   "5d150265b0af",
+   "4214b9e6cf86",
+   "5bb4e12a9ee7",
+   "90466e53979c",
+   "86d62fa59333",
+   "ff58c4e46efd"
+  ]
+ }
 }
