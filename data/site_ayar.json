@@ -1,0 +1,42 @@
+{
+ "ana_gostergeler": [
+  "USD/TRY",
+  "EUR/TRY",
+  "EUR/USD",
+  "DCOILBRENTEU",
+  "SICOM",
+  "ICIS_BDE",
+  "ICIS_STY",
+  "PLATTS"
+ ],
+ "ozel_fiyatlar": [
+  {
+   "kod": "SICOM",
+   "ad": "SICOM TSR20 (günlük)",
+   "birim": "US¢/kg",
+   "siklik": "günlük",
+   "aciklama": "SGX/SICOM TSR20 vadeli fiyatı (lisanslı veri, şirket aboneliğinden)."
+  },
+  {
+   "kod": "ICIS_BDE",
+   "ad": "Bütadien Avrupa (ICIS)",
+   "birim": "€/t",
+   "siklik": "haftalık",
+   "aciklama": "ICIS bütadien Avrupa (lisanslı veri, şirket aboneliğinden)."
+  },
+  {
+   "kod": "ICIS_STY",
+   "ad": "Stiren Avrupa (ICIS)",
+   "birim": "€/t",
+   "siklik": "haftalık",
+   "aciklama": "ICIS stiren Avrupa (lisanslı veri, şirket aboneliğinden)."
+  },
+  {
+   "kod": "PLATTS",
+   "ad": "Platts",
+   "birim": "",
+   "siklik": "haftalık",
+   "aciklama": "S&P Global Platts (lisanslı veri, şirket aboneliğinden)."
+  }
+ ]
+}
