@@ -65,3 +65,60 @@ def test_manuel_turkce_etiket_ve_tarih():
     assert etiket_coz("Yüksek", ETKI_ETIKET) == "yuksek"
     assert tarih_coz("27.11.2026").day == 27 and tarih_coz("2026-11-27 10:15:00").month == 11
     assert tarih_coz("dün") is None
+
+
+def _sayfa(html: str, kaynak: dict, gorulen=frozenset()):
+    with mock.patch.object(ortak, "getir", lambda url, dosya=None: html.encode("utf-8")):
+        return kaynaklar.oku_sayfa(kaynak, set(gorulen))
+
+
+def test_sayfa_izle_genel_baglanti_metni_yerine_basligi_alir():
+    """30.11.2026 canlı yapılardan sadeleştirildi: İKMİB (h4 başlık + h5 etiket, "Devamını Oku"),
+    ANRPC (Wix, başlık 5 kat yukarıda, "View more"), Kauçuk Derneği (title="Get Started")."""
+    ikmib = """<div class="duyurular">
+      <div class="duyuru-item"><h4 class="title">AB Korunma Önlemi Soruşturması</h4><h5>Duyurular</h5>
+        <a href="https://ikmib.org.tr/duyuru/ab-korunma">Devamını Oku</a></div>
+      <div class="duyuru-item"><h4 class="title">Tarife Kontenjanı Duyurusu</h4><h5>Duyurular</h5>
+        <a href="https://ikmib.org.tr/duyuru/tarife">Devamını Oku</a></div></div>"""
+    h, bulunan = _sayfa(ikmib, {"ad": "İKMİB", "url": "https://ikmib.org.tr/duyurular", "desen": "/duyuru/"})
+    assert [x["baslik_ozgun"] for x in h] == ["AB Korunma Önlemi Soruşturması", "Tarife Kontenjanı Duyurusu"] and len(bulunan) == 2
+    anrpc = """<div class="item"><h2>ANRPC releases Monthly NR Statistical Report</h2><div><div><div><div>
+      <a href="/newsla/report-oct" aria-label="View more"><span>View more</span></a></div></div></div></div></div>"""
+    h, _ = _sayfa(anrpc, {"ad": "ANRPC", "url": "https://www.anrpc.org/media/x", "desen": "/newsla/"})
+    assert h[0]["baslik_ozgun"] == "ANRPC releases Monthly NR Statistical Report" and h[0]["url"] == "https://www.anrpc.org/newsla/report-oct"
+    dernek = """<ul><li><div class="caption"><h2>ELASTOMER TEKNOLOJİSİ 2 EĞİTİMİ</h2><p></p>
+      <a href="haberoku.asp?id=59" title="Get Started" class="get-started">Devamı</a></div></li></ul>"""
+    h, _ = _sayfa(dernek, {"ad": "KD", "url": "https://kaucukdernegi.org.tr/", "desen": "haberoku.asp?id="})
+    assert h[0]["baslik_ozgun"] == "ELASTOMER TEKNOLOJİSİ 2 EĞİTİMİ"
+
+
+def test_sayfa_izle_oznitelikteki_baglanti_ve_gorulenler():
+    """IRSG kartları: adres data-sharelink, başlık data-graytitle özniteliğinde (a href yok)."""
+    irsg = """<div class="card" data-graytitle="IRSG Monthly Rubber Bulletin for November 2026"
+      data-sharelink="https://www.rubberstudy.org/content/123"></div>
+      <div class="card" data-graytitle="Latest Rubber Industry Report" data-sharelink="https://www.rubberstudy.org/content/122"></div>"""
+    k = {"ad": "IRSG", "url": "https://www.rubberstudy.org/news", "desen": "/content/"}
+    h, bulunan = _sayfa(irsg, k)
+    assert [x["baslik_ozgun"] for x in h] == ["IRSG Monthly Rubber Bulletin for November 2026", "Latest Rubber Industry Report"]
+    h2, _ = _sayfa(irsg, k, gorulen={bulunan[1]})
+    assert [x["url"] for x in h2] == ["https://www.rubberstudy.org/content/123"]
+
+
+def test_sayfa_izle_coklu_haber_kapsayicisinda_yanlis_baslik_almaz():
+    html = """<div><h3>Birinci haber</h3><h3>İkinci haber</h3><p><a href="/rapor/2026-ozet.pdf">İndir</a></p></div>"""
+    h, _ = _sayfa(html, {"ad": "X", "url": "https://x.example/", "desen": "/rapor/"})
+    assert h[0]["baslik_ozgun"] == "2026 ozet"  # başlık bulunamadı: adresten türetildi, yanlış haberin başlığı alınmadı
+
+
+def test_sayfa_izle_yil_yer_tutucusu_onceki_yila_duser():
+    istenen = []
+    def getir(url, dosya=None):
+        istenen.append(url)
+        if f"/{ortak.SIMDI.year}/" in url:
+            raise requests.HTTPError(response=Yanit(404))
+        return b'<a href="/uploads/sub-sector-reports/r.pdf" aria-label="Dosya \xc4\xb0ndir Ocak - Haziran Kau\xc3\xa7uk Raporu">PDF</a>'
+    k = {"ad": "İKMİB rapor", "url": "https://ikmib.org.tr/alt-sektor-raporlari/{yil}/kaucuk", "desen": "/uploads/sub-sector-reports/"}
+    with mock.patch.object(ortak, "getir", getir):
+        h, _ = kaynaklar.oku_sayfa(k, set())
+    assert istenen == [f"https://ikmib.org.tr/alt-sektor-raporlari/{y}/kaucuk" for y in (ortak.SIMDI.year, ortak.SIMDI.year - 1)]
+    assert h[0]["baslik_ozgun"] == "Ocak - Haziran Kauçuk Raporu"

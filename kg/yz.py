@@ -222,6 +222,11 @@ def yz_uygula(h: dict, y: dict) -> bool:
     return True
 
 
+def yz_istemeyenler(ayar: dict) -> set[str]:
+    """yapay_zeka: false olan kaynaklar (ör. robots.txt'de ai-train=no diyen Tyrepress) Gemini'ye gönderilmez."""
+    return {k["ad"] for k in ayar.get("kaynaklar", []) if k.get("yapay_zeka") is False}
+
+
 def zenginlestir(yeniler: list[dict], ayar: dict, yz: YZ) -> list[dict]:
     """Yeni haberleri çevirir ve etiketler. İlgisiz bulunanları atar."""
     if not yeniler:
@@ -230,7 +235,9 @@ def zenginlestir(yeniler: list[dict], ayar: dict, yz: YZ) -> list[dict]:
     genel = ayar.get("genel_kelimeler", [])
     # en yeni 60 haber YZ'ye gider; kalanlar yedek yöntemle etiketlenir, sonraki çalışmalarda YZ ile yeniden denenir
     yeniler.sort(key=lambda h: h["tarih"], reverse=True)
-    islenen = yz_etiketle(yeniler[:60], yz)
+    yz_yok = yz_istemeyenler(ayar)
+    islenen = yz_etiketle([h for h in yeniler if h.get("kaynak_listesi") not in yz_yok][:60], yz)
+    ilgi = {k["ad"] for k in ayar.get("kaynaklar", []) if k.get("ilgi_filtresi")}
 
     # Gemini'nin işleyemediği İngilizce başlıklar için DeepL
     deepl = os.getenv("DEEPL_API_KEY", "").strip()
@@ -255,8 +262,8 @@ def zenginlestir(yeniler: list[dict], ayar: dict, yz: YZ) -> list[dict]:
             if yz_uygula(h, y):
                 sonuc.append(h)
             continue
-        if kat is None and h["kaynak_tur"] != "sayfa_izle":
-            continue  # YZ yok ve anahtar kelime de tutmadı: ilgisiz say
+        if kat is None and (h["kaynak_tur"] != "sayfa_izle" or h.get("kaynak_listesi") in ilgi):
+            continue  # YZ yok ve anahtar kelime de tutmadı: ilgisiz say (sayfa izlemede yalnızca ilgi_filtresi açıksa)
         h["baslik"] = ceviri.get(h["id"], h["ham_baslik"])
         h["baslik_ozgun"] = h["ham_baslik"] if h["baslik"] != h["ham_baslik"] else ""
         h["ozet"] = h["ham_metin"][:300] if h["dil"] == "tr" else ""

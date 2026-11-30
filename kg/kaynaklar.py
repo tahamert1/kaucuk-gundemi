@@ -5,7 +5,7 @@ import csv
 import re
 import time
 from datetime import datetime, timezone
-from urllib.parse import parse_qsl, quote, urljoin, urlparse
+from urllib.parse import parse_qsl, quote, unquote, urljoin, urlparse
 
 import feedparser
 import requests
@@ -119,22 +119,83 @@ def besleme_ayristir(icerik: bytes, kaynak: dict, bicim: str) -> list[dict]:
     return sonuc
 
 
+# "Devamı", "View more" gibi bağlantı metinleri başlık sayılmaz; yakındaki başlık etiketi kullanılır.
+GENEL_METIN = {"devami", "devamini oku", "devamini okuyun", "daha fazla", "detay", "detaylar", "incele", "tiklayiniz",
+               "view more", "read more", "more", "learn more", "details", "get started", "indir", "download", "dosya indir"}
+
+
+def _anlamli(metin: str) -> str:
+    metin = re.sub(r"\s+", " ", re.sub(r"^\s*(dosya indir|indir|download)\s*[:\-–]?\s*", "", metin or "", flags=re.I)).strip()
+    return metin if len(metin) > 3 and ascii_tr(metin).strip(" .…>»") not in GENEL_METIN else ""
+
+
+def baglanti_basligi(el, url: str) -> str:
+    """Bağlantının başlığı: kendi metni > title/aria-label/data-*title öznitelikleri > yakındaki başlık > adresten türetilen."""
+    adaylar = [el.get_text(" ", strip=True), el.get("aria-label", ""), el.get("title", "")]
+    adaylar += [v for k, v in el.attrs.items() if "title" in k.lower() and isinstance(v, str)]
+    for a in adaylar:
+        if _anlamli(a):
+            return _anlamli(a)
+    # Yukarı doğru başlık içeren en yakın kapsayıcıyı ara. Aynı düzeyde birden çok başlık (iki h4) varsa kapsayıcı
+    # birden çok haberi içeriyordur: yanlış başlık almamak için dur. Farklı düzeylerde (h4 başlık + h5 "Duyurular"
+    # etiketi) en üst düzeydeki asıl başlıktır.
+    ata = el
+    for _ in range(7):
+        ata = ata.parent
+        if ata is None:
+            break
+        hs = [h for h in ata.find_all(["h1", "h2", "h3", "h4", "h5"]) if _anlamli(h.get_text(" ", strip=True))]
+        if not hs:
+            continue
+        if len({h.name for h in hs}) < len(hs):
+            break
+        return _anlamli(min(hs, key=lambda h: h.name).get_text(" ", strip=True))
+    son = unquote(urlparse(url).path.rstrip("/").rsplit("/", 1)[-1])
+    return re.sub(r"\.(html?|aspx?|php|pdf)$", "", re.sub(r"[-_]+", " ", son), flags=re.I).strip() or url
+
+
+def _sayfa_getir(kaynak: dict) -> tuple[bytes, str]:
+    """Adresteki {yil} içinde bulunulan yıla çevrilir; o yılın sayfası henüz yoksa (404) önceki yıl denenir."""
+    url = kaynak["url"]
+    if "{yil}" not in url:
+        return ortak.getir(url, slug(kaynak["ad"]) + ".html"), url
+    yil = ortak.SIMDI.year
+    try:
+        adres = url.replace("{yil}", str(yil))
+        return ortak.getir(adres, slug(kaynak["ad"]) + ".html"), adres
+    except requests.HTTPError as e:
+        if e.response is None or e.response.status_code != 404:
+            raise
+        adres = url.replace("{yil}", str(yil - 1))
+        return ortak.getir(adres, slug(kaynak["ad"]) + ".html"), adres
+
+
 def oku_sayfa(kaynak: dict, gorulen: set) -> tuple[list[dict], list[str]]:
-    """Sayfadaki bağlantılardan deseni içerenleri bulur. Yeni olanları haber olarak döner."""
-    icerik = ortak.getir(kaynak["url"], slug(kaynak["ad"]) + ".html")
+    """Sayfadaki bağlantılardan deseni içerenleri bulur. Yeni olanları haber olarak döner.
+    Normal bağlantıların yanında, adresi bir öznitelikte duran kartlar da okunur (ör. IRSG: data-sharelink)."""
+    icerik, adres = _sayfa_getir(kaynak)
     soup = BeautifulSoup(icerik, "html.parser")
     desen = kaynak.get("desen", "").lower()
+    basliklar: dict[str, str] = {}
+    for el in soup.find_all(True):
+        for ad, deger in el.attrs.items():
+            if not isinstance(deger, str) or (ad != "href" and not (desen and deger.startswith(("http", "/")))):
+                continue
+            if ad == "href" and el.name != "a":
+                continue
+            tam = urljoin(adres, deger)
+            if desen and desen not in tam.lower():
+                continue
+            baslik = baglanti_basligi(el, tam)  # aynı adres birden çok bağlantıda olabilir: ilk anlamlı başlık kalır
+            if tam not in basliklar or (_anlamli(baslik) and not _anlamli(basliklar[tam])):
+                basliklar[tam] = baslik
     bulunan, yeni = [], []
-    for a in soup.find_all("a", href=True):
-        tam = urljoin(kaynak["url"], a["href"])
-        if desen and desen not in tam.lower():
-            continue
+    for tam, baslik in basliklar.items():
         k = kimlik(tam, "")
         bulunan.append(k)
         if k in gorulen:
             continue
-        metin = a.get_text(" ", strip=True) or tam.rsplit("/", 1)[-1]
-        yeni.append({"baslik_ozgun": metin[:200], "url": tam, "aciklama": "",
+        yeni.append({"baslik_ozgun": baslik[:200], "url": tam, "aciklama": "",
                      "kaynakAdi": kaynak["ad"], "tarih": ortak.SIMDI})
     return yeni, bulunan
 

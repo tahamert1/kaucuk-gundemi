@@ -1,4 +1,5 @@
 import json
+from unittest import mock
 import time
 
 import yaml
@@ -31,7 +32,7 @@ def test_gemini_bozuk_tipler_cokertmez():
                                             for g in girdi] + [{"id": "sahte", "ilgili": False}]))
         return Yanit(200, gemini_govde([{"metin": "Özet maddesi", "haber_idleri": ["yok"]}]))
     veri = calistir_yz(post, {"GEMINI_API_KEY": "x"})
-    h = oku(veri, "haberler.json")["haberler"]
+    h = [x for x in oku(veri, "haberler.json")["haberler"] if x["kaynak_listesi"] != "Tyrepress"]  # yapay_zeka: false
     assert h and all(x["ai"] and x["baslik"] == "123" and x["yon"] == "maliyet_artis" for x in h), h[:1]
 
 
@@ -42,7 +43,8 @@ def test_ilgisiz_string_false_atilir():
             return Yanit(200, gemini_govde([{"id": g["id"], "ilgili": "false"} for g in girdi]))
         return Yanit(200, gemini_govde([]))
     veri = calistir_yz(post, {"GEMINI_API_KEY": "x"})
-    assert oku(veri, "haberler.json")["haberler"] == []
+    # yalnızca Gemini'ye hiç gönderilmeyen Tyrepress haberi (yapay_zeka: false, anahtar kelimeyle) kalır
+    assert {x["kaynak_listesi"] for x in oku(veri, "haberler.json")["haberler"]} <= {"Tyrepress"}
 
 
 def test_yz_bozuksa_durum_sorunlu():
@@ -103,7 +105,7 @@ def test_503_veren_modelden_siradakine_gecer():
             return Yanit(503)
         return Yanit(200, gemini_govde([{"id": g["id"], "ilgili": True, "baslik_tr": "Türkçe"} for g in gemini_girdisi(k)]))
     veri = calistir_yz(post, {"GEMINI_API_KEY": "x", "GEMINI_MODEL": "a,b"})
-    h = oku(veri, "haberler.json")["haberler"]
+    h = [x for x in oku(veri, "haberler.json")["haberler"] if x["kaynak_listesi"] != "Tyrepress"]
     assert "b" in cagrilan and h and all(x["ai"] for x in h), cagrilan
 
 
@@ -140,3 +142,25 @@ def test_gunun_ozeti_uydurma_maddeyi_atar():
     veri = calistir_yz(post, {"GEMINI_API_KEY": "x", "GEMINI_MODEL": "a"})
     metinler = [m["metin"] for m in oku(veri, "ozet.json")["maddeler"]]
     assert metinler == ["Lastik üreticileri zam yaptı.", "Sektörde yeni gelişmeler var."], metinler
+
+
+def test_yapay_zeka_false_kaynak_gemini_ye_gitmez_ilgi_filtresi_eler():
+    from datetime import timedelta
+
+    from kg import ortak
+    from kg.yz import YZ, zenginlestir
+    ayar = {"kaynaklar": [{"ad": "Tyrepress", "yapay_zeka": False}, {"ad": "İKMİB duyuruları", "ilgi_filtresi": True},
+                          {"ad": "Kauçuk Derneği"}],
+            "anahtar_kelimeler": {"musteri": ["lastik", "tyre"]}, "genel_kelimeler": ["kauçuk"]}
+    def h(hid, kaynak, baslik, tur="rss"):
+        return {"id": hid, "kaynak_listesi": kaynak, "kaynak_tur": tur, "ham_baslik": baslik, "ham_metin": "", "dil": "tr",
+                "tarih": ortak.SIMDI - timedelta(hours=1)}
+    haberler = [h("t", "Tyrepress", "New tyre plant"), h("i1", "İKMİB duyuruları", "PET soruşturması", "sayfa_izle"),
+                h("i2", "İKMİB duyuruları", "Kauçuk ihracatı arttı", "sayfa_izle"), h("k", "Kauçuk Derneği", "Elastomer eğitimi", "sayfa_izle")]
+    gonderilen = []
+    yz = YZ()
+    yz.kapali = False
+    with mock.patch("kg.yz.yz_etiketle", lambda hs, y: gonderilen.extend(x["id"] for x in hs) or {}):
+        sonuc = {x["id"] for x in zenginlestir(haberler, ayar, yz)}
+    assert "t" not in gonderilen and {"i1", "i2", "k"} <= set(gonderilen)
+    assert sonuc == {"t", "i2", "k"}  # İKMİB'in ilgisiz duyurusu elendi; filtresiz sayfa izleme (Kauçuk Derneği) kaldı

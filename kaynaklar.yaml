@@ -97,13 +97,6 @@ kaynaklar:
     dil: en
     kaynak_turu: haber
 
-  - ad: "European Rubber Journal"
-    tur: google_news
-    sorgu: 'site:european-rubber-journal.com'
-    dil: en
-    kaynak_turu: haber
-    ozet_goster: false   # içerik abonelere özel
-
   - ad: "SunSirs (rubber)"
     tur: google_news
     sorgu: 'site:sunsirs.com rubber'
@@ -112,19 +105,24 @@ kaynaklar:
     ozet_goster: false
 
   # ---------- Sektör yayınlarının kendi RSS'leri ----------
-  # 30.11.2026'da canlı doğrulandı: Tyrepress, Tire Technology International ve Rubber Journal Asia çalışıyor.
-  # Tire Review 403 (erişim engeli) veriyor, kapalı kalsın.
+  # 30.11.2026'da canlı doğrulandı (robots.txt kuralları dahil).
+  - ad: "European Rubber Journal"
+    tur: rss
+    url: "https://www.european-rubber-journal.com/section/1.rss"
+    dil: en
+    kaynak_turu: haber
+    ozet_goster: false   # içerik abonelere özel: yalnızca başlık ve bağlantı
+  - ad: "Rubber World"
+    tur: rss
+    url: "https://rubberworld.com/feed/"
+    dil: en
+    kaynak_turu: haber
   - ad: "Tyrepress"
     tur: rss
     url: "https://www.tyrepress.com/category/news/feed/"
     dil: en
     kaynak_turu: haber
-  - ad: "Tire Review"
-    tur: rss
-    url: "https://www.tirereview.com/feed/"
-    dil: en
-    kaynak_turu: haber
-    aktif: false   # 403 veriyor (30.11.2026)
+    yapay_zeka: false    # robots.txt: ai-train=no. Haberleri Gemini'ye gönderilmez, anahtar kelimeyle etiketlenir
   - ad: "Tire Technology International"
     tur: rss
     url: "https://www.tiretechnologyinternational.com/feed"
@@ -135,15 +133,57 @@ kaynaklar:
     url: "https://rubberjournalasia.com/feed/"
     dil: en
     kaynak_turu: haber
+    aktif: false   # robots.txt tüm otomatik erişimi yasaklıyor (Disallow: /). Açmayın.
+  - ad: "Tire Review"
+    tur: rss
+    url: "https://www.tirereview.com/feed/"
+    dil: en
+    kaynak_turu: haber
+    aktif: false   # 403 (Cloudflare engeli). Rubber News ve Tire Business de bot engelli, eklenmedi.
 
-  # ---------- Sayfa izleme (önce URL'yi doğrula, sonra aktif: true yap) ----------
-  - ad: "İKMİB raporları"
+  # ---------- Kurumların duyuru ve rapor sayfaları (sayfa izleme) ----------
+  # RSS'i olmayan sayfalarda yeni bağlantıları yakalar. İlk çalışmada mevcut bağlantılar yalnızca kaydedilir,
+  # sonraki çalışmalarda çıkan yenileri haber olarak listelenir.
+  #   desen: bağlantı adresinin içermesi gereken metin
+  #   ilgi_filtresi: true -> kauçuk dışı duyurular da yayımlayan sayfalarda ilgisizleri eler
+  #   url'de {yil} -> içinde bulunulan yıl (o yılın sayfası henüz yoksa önceki yıl)
+  - ad: "ANRPC duyuruları"
     tur: sayfa_izle
-    url: "https://ikmib.org.tr/"      # rapor listesinin olduğu sayfanın adresini yaz
-    desen: ".pdf"
+    url: "https://www.anrpc.org/media/news-from-secretariat"
+    desen: "/newsla/"
+    dil: en
+    kaynak_turu: web
+  - ad: "ANRPC piyasa haberleri"
+    tur: sayfa_izle
+    url: "https://www.anrpc.org/market-news"
+    desen: "anrpc.org/news/"
+    dil: en
+    kaynak_turu: haber
+  - ad: "IRSG (Uluslararası Kauçuk Çalışma Grubu)"
+    tur: sayfa_izle
+    url: "https://www.rubberstudy.org/news"
+    desen: "/content/"
+    dil: en
+    kaynak_turu: web
+  - ad: "İKMİB kauçuk sektör raporları"
+    tur: sayfa_izle
+    url: "https://ikmib.org.tr/alt-sektor-raporlari/{yil}/kaucuk-kaucuk-esya"
+    desen: "/uploads/sub-sector-reports/"
     dil: tr
     kaynak_turu: web
-    aktif: false
+  - ad: "İKMİB duyuruları"
+    tur: sayfa_izle
+    url: "https://ikmib.org.tr/duyurular"
+    desen: "ikmib.org.tr/duyuru/"
+    dil: tr
+    kaynak_turu: web
+    ilgi_filtresi: true   # İKMİB tüm kimya sektörünü kapsar
+  - ad: "Kauçuk Derneği"
+    tur: sayfa_izle
+    url: "https://kaucukdernegi.org.tr/"
+    desen: "haberoku.asp?id="
+    dil: tr
+    kaynak_turu: web
 
 # Bu kelimelerden biri geçen haberler sitede işaretlenir ve
 # "Sadece izleme listesi" filtresiyle ayrıca görülebilir.

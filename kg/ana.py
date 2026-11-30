@@ -19,7 +19,7 @@ from kg.kaynaklar import oku_besleme, oku_manuel, oku_sayfa, pencere_gun
 from kg.kurlar import kurlari_guncelle
 from kg.olay import OLAY_GUN, eslesme_coz, olay_birlestir
 from kg.ortak import iso, iso_oku, kelime_var, kimlik, kucuk, log, normal_baslik
-from kg.yz import YZ, gunun_ozeti, yz_etiketle, yz_uygula, zenginlestir
+from kg.yz import YZ, gunun_ozeti, yz_etiketle, yz_istemeyenler, yz_uygula, zenginlestir
 
 
 def izleme_eslesmeleri(h: dict, liste: list[str]) -> list[str]:
@@ -120,7 +120,8 @@ def calistir():
 
     # daha önce YZ olmadan etiketlenmiş son 3 günün haberlerini (en fazla 30) yeniden dene
     if not yz.kapali:
-        bekleyen = [h for h in arsiv if not h.get("ai") and h.get("ham_baslik")
+        yz_yok = yz_istemeyenler(ayar)
+        bekleyen = [h for h in arsiv if not h.get("ai") and h.get("ham_baslik") and h.get("kaynak_listesi") not in yz_yok
                     and iso_oku(h["tarih"]) > simdi - timedelta(days=3)][:30]
         sonuclar = yz_etiketle(bekleyen, yz)
         silinecek = set()
