@@ -13,31 +13,31 @@
  "ozel_fiyatlar": [
   {
    "kod": "SICOM",
-   "ad": "SICOM TSR20 (günlük)",
-   "birim": "US¢/kg",
-   "siklik": "günlük",
-   "aciklama": "SGX/SICOM TSR20 vadeli fiyatı (lisanslı veri, şirket aboneliğinden)."
+   "ad": "SICOM TSR20 (aylık ort.)",
+   "birim": "$/t",
+   "siklik": "aylık",
+   "aciklama": "SGX/SICOM TSR20, aylık ortalama, USD/ton (şirket aboneliğinden)."
   },
   {
    "kod": "ICIS_BDE",
-   "ad": "Bütadien Avrupa (ICIS)",
+   "ad": "ICIS Bütadien FD NWE",
    "birim": "€/t",
-   "siklik": "haftalık",
-   "aciklama": "ICIS bütadien Avrupa (lisanslı veri, şirket aboneliğinden)."
+   "siklik": "aylık",
+   "aciklama": "ICIS bütadien aylık kontrat, FD Kuzeybatı Avrupa, EUR/ton (şirket aboneliğinden)."
   },
   {
    "kod": "ICIS_STY",
-   "ad": "Stiren Avrupa (ICIS)",
+   "ad": "ICIS Stiren FD NWE (barge)",
    "birim": "€/t",
-   "siklik": "haftalık",
-   "aciklama": "ICIS stiren Avrupa (lisanslı veri, şirket aboneliğinden)."
+   "siklik": "aylık",
+   "aciklama": "ICIS stiren aylık, FD Kuzeybatı Avrupa barge, EUR/ton (şirket aboneliğinden)."
   },
   {
    "kod": "PLATTS",
-   "ad": "Platts",
-   "birim": "",
-   "siklik": "haftalık",
-   "aciklama": "S&P Global Platts (lisanslı veri, şirket aboneliğinden)."
+   "ad": "Platts %1 NWE",
+   "birim": "$/t",
+   "siklik": "aylık",
+   "aciklama": "S&P Global Platts %1 NWE, aylık, USD/ton (şirket aboneliğinden)."
   }
  ]
 }
