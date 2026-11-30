@@ -20,7 +20,7 @@ def test_esik_asimi_ve_tekrar_gondermeme():
     with mock.patch.object(ortak, "SIMDI", SIMDI):
         satirlar, durum = kontrol.kontrol_et(AYAR, KUR, EMTIA, OZEL, {})
         metin = "\n".join(satirlar)
-        assert "USD/TRY" in metin and "51,0000" in metin and "%+2.00" in metin
+        assert "USD/TRY" in metin and "51,0000" in metin and "%+2,00" in metin
         assert "Brent" not in metin                                    # eşik altında
         assert "Bütadien" in metin and "artış" in metin
         assert "1080" not in metin and "1.080" not in metin           # lisanslı değer yazılmaz

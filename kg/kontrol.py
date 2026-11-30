@@ -55,7 +55,7 @@ def kontrol_et(ayar: dict, kurlar: dict, emtia: dict, ozel_veri: dict | None, du
                             f"Değer için sitede Fiyatlar > lisanslı bölümü parolayla açın.")
         else:
             satirlar.append(f"- **{x['ad']}** ({t1}): {_sayi(v1, x['ondalik'])} {x['birim']} — önceki ({t0}) "
-                            f"{_sayi(v0, x['ondalik'])}, **%{degisim:+.2f}** ({yon}; eşik %{esik})")
+                            f"{_sayi(v0, x['ondalik'])}, **%{'+' if degisim > 0 else '-'}{_sayi(abs(degisim), 2)}** ({yon}; eşik %{esik})")
     bugun = ortak.SIMDI.date()
     for kod, gun in (u.get("eskime_gun") or {}).items():
         x = g.get(str(kod))
