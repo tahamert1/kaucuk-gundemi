@@ -149,3 +149,12 @@ def test_sayfa_izle_almanca_weiterlesen():
       <article><h2>Geschäftsführungswechsel</h2><a href="https://wdk.de/pressemitteilungen/wechsel/">weiterlesen...</a></article>"""
     h, _ = _sayfa(wdk, {"ad": "WDK", "url": "https://wdk.de/pressemitteilungen/", "desen": "/pressemitteilungen/"})
     assert [x["baslik_ozgun"] for x in h] == ["Kautschukindustrie schlägt Alarm", "Geschäftsführungswechsel"]
+
+
+def test_pazartesi_arama_penceresi_hafta_sonunu_kapsar():
+    from datetime import datetime, timezone
+    pazartesi, sali = datetime(2026, 11, 30, 4, tzinfo=timezone.utc), datetime(2026, 12, 1, 4, tzinfo=timezone.utc)
+    with mock.patch.object(ortak, "SIMDI", pazartesi):
+        assert kaynaklar.arama_penceresi({"dil": "en"}) == 4 and kaynaklar.arama_penceresi({"dil": "tr"}) == 9
+    with mock.patch.object(ortak, "SIMDI", sali):
+        assert kaynaklar.arama_penceresi({"dil": "en"}) == 2 and kaynaklar.arama_penceresi({"dil": "en", "gun": 7}) == 7

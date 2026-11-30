@@ -12,7 +12,7 @@ const KATEGORILER = {
 const KAYNAK_TURLERI = { haber: "Haber sitesi", web: "Kurum / şirket sitesi", linkedin: "LinkedIn" };
 const ETKI_DUZEYLERI = { yuksek: "Yüksek", orta: "Orta", dusuk: "Düşük" };
 const ETKI_SIRASI = { yuksek: 3, orta: 2, dusuk: 1 };
-const DONEMLER = { "1": "Son 24 saat", "7": "Son 7 gün", "30": "Son 30 gün" };
+const DONEMLER = { "1": "Son 24 saat", "7": "Son 7 gün", "30": "Son 30 gün", "90": "Son 90 gün" };
 const YONLER = {
   maliyet_artis: { ad: "Maliyet artışı", renk: "var(--maliyet-artis)" },
   maliyet_dusus: { ad: "Maliyet düşüşü", renk: "var(--maliyet-dusus)" },

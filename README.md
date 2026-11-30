@@ -24,7 +24,7 @@ Site kendi kendine çalışır. Senin yapacakların bunlarla sınırlı:
 | **Haftalık** | Yönetim toplantısından önce **Haftalık özet > Yazdır / PDF** | Site > Haftalık özet | 2 dk |
 | **Haftalık** | Sitenin en altındaki **Kaynak durumu**na göz at: "7 gündür haber gelmedi" yazan kaynak varsa sorgusunu düzelt ya da kapat | Site > Kaynak durumu; `kaynaklar.yaml` | 5 dk |
 | **Aylık** | TÜİK (GTİP 4001–4005 ithalat/ihracat) ve Eurostat dış ticaret verisine elle bak (otomatik alınamıyor) | veriportali.tuik.gov.tr, ec.europa.eu/eurostat | 15 dk |
-| **Aylık** | `manuel.csv`'den 30 günden eski satırları sil (isteğe bağlı; sitede zaten görünmezler) | GitHub > `manuel.csv` | 2 dk |
+| **Aylık** | `manuel.csv`'den 90 günden eski satırları sil (isteğe bağlı; sitede zaten görünmezler) | GitHub > `manuel.csv` | 2 dk |
 | **Yılda bir** | [Yılda bir bakım](#yılda-bir-bakım-10-dakika) listesi: Actions sürüm uyarıları, Gemini model adı, sorguların gözden geçirilmesi | GitHub | 10–20 dk |
 | **Devirde** | Bakımı başkası devralırsa [Sahiplik ve devir](#sahiplik-ve-devir) adımları | GitHub | 15 dk |
 
@@ -147,7 +147,7 @@ Kurumların kendi sitelerindeki duyurular (İKMİB, Kauçuk Derneği vb.) ise `k
    Türkçe adlar ("Maliyet artışı", "Dolgu ve kimyasallar", "Yüksek") ya da kodlar (`maliyet_artis`) kabul edilir.
 3. Bağlantıyı `kaynaklar.yaml` içindeki `manuel_csv_url` satırına yapıştır.
 
-Elle eklenen bir haberi kaldırmak için satırı sil. 30 günden eski satırlar sitede görünmez; dosyayı arada bir temizleyebilirsin.
+Elle eklenen bir haberi kaldırmak için satırı sil. 90 günden eski satırlar sitede görünmez; dosyayı arada bir temizleyebilirsin.
 
 ---
 

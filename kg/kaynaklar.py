@@ -24,6 +24,12 @@ def pencere_gun(dil: str) -> int:
     return 7 if dil == "tr" else 2
 
 
+def arama_penceresi(kaynak: dict) -> int:
+    """Google arama penceresi (gün). Hafta sonu çalışma olmadığı için pazartesi 2 gün eklenir (cuma akşamından beri kaçan haberler)."""
+    gun = int(kaynak.get("gun") or pencere_gun(kaynak.get("dil", "tr")))
+    return gun + 2 if ortak.SIMDI.weekday() == 0 else gun
+
+
 def google_news_url(sorgu: str, dil: str, gun: int | None = None) -> str:
     q = quote(f"{sorgu} when:{gun or pencere_gun(dil)}d")
     if dil == "tr":
@@ -74,7 +80,8 @@ def oku_besleme(kaynak: dict) -> tuple[list[dict], str]:
     if tur != "google_news":
         return besleme_ayristir(ortak.getir(kaynak["url"], slug(kaynak["ad"]) + ".xml"), kaynak, "rss"), ""
     try:
-        icerik = google_getir(google_news_url(kaynak["sorgu"], kaynak.get("dil", "tr"), kaynak.get("gun")), slug(kaynak["ad"]) + ".xml")
+        url = google_news_url(kaynak["sorgu"], kaynak.get("dil", "tr"), arama_penceresi(kaynak))
+        icerik = google_getir(url, slug(kaynak["ad"]) + ".xml")
         return besleme_ayristir(icerik, kaynak, "google"), ""
     except Exception as e:
         log(f"Google Haberler erişilemedi ({kaynak['ad']}: {e}); Bing deneniyor")

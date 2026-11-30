@@ -50,4 +50,4 @@ def hepsini_yaz(haberler: list[dict], kurlar: dict, emtia: dict, ozet: dict, dur
     eski_yz = ortak.oku_json("kaynak_durumu.json", {}).get("yz", {})
     ortak.yaz_json("kaynak_durumu.json", {"guncelleme": simdi, "kaynaklar": durumlar,
                                           "yz": yz_durumu(yz, eski_yz, haberler)})
-    ortak.yaz_json("gorulen.json", {"idler": gorulen_sira[-5000:], "sayfalar": sayfalar})
+    ortak.yaz_json("gorulen.json", {"idler": gorulen_sira[-20000:], "sayfalar": sayfalar})

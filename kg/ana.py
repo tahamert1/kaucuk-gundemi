@@ -15,7 +15,7 @@ from kg import ortak
 from kg.ayar import ayar_oku
 from kg.cikti import hepsini_yaz, kaynak_sagligi
 from kg.emtia import emtia_guncelle
-from kg.kaynaklar import oku_besleme, oku_manuel, oku_sayfa, pencere_gun
+from kg.kaynaklar import arama_penceresi, oku_besleme, oku_manuel, oku_sayfa
 from kg.kurlar import kurlari_guncelle
 from kg.olay import OLAY_GUN, eslesme_coz, olay_birlestir
 from kg.ortak import iso, iso_oku, kelime_var, kimlik, kucuk, log, normal_baslik
@@ -56,8 +56,10 @@ def adaylari_topla(kaynaklar: list[dict], arsiv: list[dict], durum_eski: dict, g
             else:
                 ham, yedek_notu = oku_besleme(k)
             yeni = 0
-            # Google'da arama penceresi kadar geriye bak (TR 7 gün, EN 2 gün, kaynakta "gun" yazıyorsa o); diğerlerinde 3 gün.
-            en_eski_gun = (k.get("gun") or pencere_gun(k.get("dil", "tr"))) + 1 if k["tur"] == "google_news" else 3
+            # Google'da arama penceresi kadar geriye bak (TR 7, EN 2, kaynakta "gun" varsa o; pazartesi +2);
+            # diğerlerinde 3 gün (pazartesi 5: cuma 17:00'den sonraki haberler).
+            pazartesi = ortak.SIMDI.weekday() == 0
+            en_eski_gun = arama_penceresi(k) + 1 if k["tur"] == "google_news" else (5 if pazartesi else 3)
             en_eski_gun = max(en_eski_gun, 3)
             for h in ham:
                 hid = kimlik(h["url"], h["baslik_ozgun"])

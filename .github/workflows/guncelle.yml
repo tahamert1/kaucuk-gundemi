@@ -2,9 +2,10 @@ name: Haberleri güncelle
 
 on:
   schedule:
-    # Saatler UTC'dir. Türkiye saati = UTC + 3
-    - cron: "0 4 * * *"    # 07:00 TR
-    - cron: "15 14 * * *"  # 17:15 TR (TCMB kurları 15:30'dan sonra yayımlanır)
+    # Saatler UTC'dir. Türkiye saati = UTC + 3. Yalnızca hafta içi (1-5 = Pazartesi-Cuma).
+    - cron: "0 4 * * 1-5"   # 07:00 TR
+    - cron: "0 9 * * 1-5"   # 12:00 TR
+    - cron: "0 14 * * 1-5"  # 17:00 TR (TCMB kurları 15:30'da yayımlanır; bu çalışma günün kurunu alır)
   workflow_dispatch:        # Actions sekmesinden elle çalıştırmak için
   push:                     # elle ekleme ya da ayar değişince hemen güncelle
     branches: [main]
