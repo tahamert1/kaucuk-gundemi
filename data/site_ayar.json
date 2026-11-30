@@ -9,7 +9,7 @@
   "ICIS_STY",
   "PLATTS"
  ],
- "ozel_var": false,
+ "ozel_var": true,
  "ozel_fiyatlar": [
   {
    "kod": "SICOM",

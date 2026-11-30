@@ -1,27 +1,37 @@
 {
- "guncelleme": "2026-11-30T11:12:00Z",
+ "guncelleme": "2026-11-30T13:47:02Z",
  "maddeler": [
   {
-   "metin": "Stiren piyasası ve 1,3-butadien fiyatları Kasım ayında düşüş yaşarken, Rusya'nın petrokimya tesislerine düzenlenen saldırılar ve ham petrol üretim öngörüleri maliyet artış risklerini gündeme getirmektedir.",
+   "metin": "Stiren piyasası geçen hafta zayıf bir düşüş yaşarken, arz ve talep dinamiklerinin aşağı yönlü baskısı altında 1,3-butadien fiyatları Kasım ayında gerilemiştir.",
    "haber_idleri": [
     "7ac0da65945c",
-    "70a4161e3dae",
+    "70a4161e3dae"
+   ]
+  },
+  {
+   "metin": "Ukrayna'nın düzenlediği insansız hava aracı saldırısı Rusya'nın petrokimya tesislerini hedef alırken, Rusya'nın 2026'da ham petrol üretiminde rekor düşük seviye öngörmesi maliyet artışı riski oluşturmaktadır.",
+   "haber_idleri": [
     "fd216ec81455",
     "6a9ae3f4b717"
    ]
   },
   {
-   "metin": "Zayıf talep ve Çin rekabeti Alman kauçuk tedarikçilerini baskılarken, lastik üreticileri artan maliyetler sebebiyle fiyat artışlarına gitmektedir.",
+   "metin": "Zayıf talep ve Çin rekabeti Alman kauçuk tedarikçilerini baskı altına almaktadır.",
    "haber_idleri": [
-    "13ce36ba6a95",
-    "35b38c79fbe7",
-    "4e303d09bea7"
+    "13ce36ba6a95"
    ]
   },
   {
-   "metin": "AB'nin EUDR bilgi sistemini güncellemesi maliyet artış yönlü bir etki oluşturmaktadır.",
+   "metin": "AB, uygulama öncesinde EUDR bilgi sistemini güncellemiştir.",
    "haber_idleri": [
     "66f516539b44"
+   ]
+  },
+  {
+   "metin": "Lastik üreticileri artan maliyetler nedeniyle Aralık zammı planlarken, Çinli lastik üreticileri 1 Aralık'ta fiyat artırmıştır.",
+   "haber_idleri": [
+    "35b38c79fbe7",
+    "4e303d09bea7"
    ]
   }
  ]
