@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-11-30T12:52:16Z",
+ "guncelleme": "2026-11-30T12:55:35Z",
  "haberler": [
   {
    "url": "https://rubberworld.com/basf-targets-20-percent-cost-reduction-in-core-businesses-by-2029/",
@@ -646,7 +646,16 @@
    "eklendi": "2026-11-30T09:59:15Z",
    "manuel": false,
    "izleme": [],
-   "benzerler": []
+   "benzerler": [
+    {
+     "baslik": "Ukraine Drone Strikes Ignite Fires at Russia’s Key Petrochemical Hubs",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOZmhMQjRhelBhcEZnbFNrWlcwZXZZRUlEQ1FJbl9faXlEeWQza0RPOTZ5QUhDS2IzSlUtQ215Z3VaNGZ6STdBME5fRjJZcERhRzVvaGVwdWlCSUZYNlFPdHU5UXQ0dFl6Y1MzLWVwSU1GNHZ0c2hMaWYzaGYwWEZfZFdXN0pROU1HT1M1S1pNSzJQRlMwOVVMaXJWbDRQVDMwak40RFcxODF6MFB1?oc=5",
+     "kaynakAdi": "ChemAnalyst",
+     "dil": "en",
+     "tarih": "2026-11-30T12:52:12Z",
+     "kaynak_listesi": "Google News: synthetic rubber & butadiene"
+    }
+   ]
   },
   {
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNQWNoTXJlMHhuMEFiWS1QdW1qcVo2ckEtamlOdXB0eUM1Z2Z1MFRZWklXSXRMbU5nek9xbmZtR1lCUktTRTZnNk1IcU5mOExHSndGQVZVMS1CRXhjT0JQRHlvRWRqUlMwcWNwa045bjJ1QVJCQkd1bXB3YWJZMEwtOHM5YnlNb2pscGZOUjh1VW1penVIT0oyZFo0dUxhZHYxdy0zYmR6Y3JMZw?oc=5",
@@ -1010,6 +1019,29 @@
    "eklendi": "2026-11-30T09:59:15Z",
    "manuel": false,
    "izleme": []
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1jQVpPREVramE3ZHhTZ3NuV0tkb21JS2dfRjd4bG1OSTNlZnVmdDdYVHpyVjlfVkpxeEp5WlZIX2dpQ0dTcmJpOTJ1bVlwTlRaQ2p6NVJLd0puNmFabHR4RUExc3Y0Vzl6THZWbXRHU0doNVk4MnplSVR3?oc=5",
+   "kaynakAdi": "Vietnam.vn",
+   "tarih": "2026-11-28T06:34:50Z",
+   "id": "c03a9b5cb159",
+   "dil": "en",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google News: automotive production Europe",
+   "ham_baslik": "A wave of layoffs casts a shadow over the European automotive industry.",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "A wave of layoffs casts a shadow over the European automotive industry.",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-11-30T12:55:35Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": []
   },
   {
    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPbGRiTXkzeVBxMmk1RGZLX0tYdVVBbUkxcTdsaUpOTVpxVF90QWV3VmtoakhqQWwxbS1YdFlCc0FJemVJV1VpTXRYazNKcExGZ3A1UmZJZEF3RmVsczR6ZDZMVUNqTTlyZlZSRVNBMno1bkRGaGFEZG1vSFp5TkQ0TDgzUzBfcDhCNGEtSUdYQko5b29oaGlQMFVqS0ROSkFk?oc=5",
@@ -1617,6 +1649,29 @@
    "benzerler": []
   },
   {
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPdDRGWlVjaHdXWWh5Wk5RMm9xZFZMWmxacFU2bDFucmFWeE9rMHkyZXIyTE9BTXZ6SDE2Y3ZSZjJxY2pNVlBmS0JUWHhIUEpTTmRqcExGck41NEZrbGFLc3RyMWdfMmxwZ3NaVE1IU1p2aGd1cWt3T0J6UTJtNXpQUVlR?oc=5",
+   "kaynakAdi": "SMMT",
+   "tarih": "2026-11-27T07:55:02Z",
+   "id": "1dc3b396688b",
+   "dil": "en",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google News: automotive production Europe",
+   "ham_baslik": "Car production up again but road to recovery fragile",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "Car production up again but road to recovery fragile",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-11-30T12:55:35Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": []
+  },
+  {
    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBWVlBXMU94dnp5TDFBYzkzQ3V6QTE5c0pIMUtxMkUySVlNVUwxeWc4MjA0cWJNS1E4UEFVNjE2TEZZN1JKY0FGRW1LVFN0WklRRlRPVVdKWkZHTzFlbGZxaTREY3JGdzg?oc=5",
    "kaynakAdi": "Sunsirs",
    "tarih": "2026-11-27T06:48:53Z",
@@ -1890,7 +1945,24 @@
    "eklendi": "2026-11-30T12:48:54Z",
    "manuel": false,
    "izleme": [],
-   "benzerler": []
+   "benzerler": [
+    {
+     "baslik": "UK auto production rises 4.8% from a year ago in October, SMMT data shows",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPVGFCUmdtTHU3ekFLYndYTGIxeEp0VHlvWGdZTTNqOVp4eGtQMVZHUzY0bHN1ZHY5YW4zTlVwZmdXX0hkTnNvRXlOaDVtZFNjR2NJOG92ekhyYmNnNTFyUlg5RUZCUG1XZXZZcENJMExuRE04NHE4LVZqMHVYQjk5QVRQOUtwUld0aF85bk1lUmRQNm1EM3h1ZzhJXy1UREVFYm1kZlJUMW8?oc=5",
+     "kaynakAdi": "Reuters",
+     "dil": "en",
+     "tarih": "2026-11-27T00:06:00Z",
+     "kaynak_listesi": "Google News: automotive production Europe"
+    },
+    {
+     "baslik": "UK vehicle production rises 4.8% year on year in October, SMMT data show",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOUVlNbWd4Nm1zRUJpcFQtR0RVWWtPQVlzLTZYVzRYdGN1R2lubmx2bzBNb2ZCUmZNbzd4WW5JaGZNSkRuX25Ub1plTzV4VThyVGZVM0ZlMmUzM0JxM0xIRjJuaTY4cnNKLTM5V0p1bWtqVDAtSTFpWmx6VUxiRjNaRUF5SnB1TmM?oc=5",
+     "kaynakAdi": "Mezha.net",
+     "dil": "en",
+     "tarih": "2026-11-27T01:00:46Z",
+     "kaynak_listesi": "Google News: automotive production Europe"
+    }
+   ]
   },
   {
    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQRWxUWE5QdkFBVTM5amRocDhIQnNGNmxXS21hdjB4N1diYzBRU3hMeF9pVVBpUkdhTm00Q3pDSWZXMjdQcTVIbFE0aWk4UFhYaWROZlg0TWtmMVc2bkNkNkNnUW1EVGt2MThSQ0d2VnY2ejNzSXRaTDl0MnhmcHBxRUlyNFE5MHUxRzZGV3otZDRyX2JYcDZWX2t5SnZmTExZUm14bHNsOXhYeGk1NnJlM2ZjdXY3TktWVGhxZ3VIaHYzODNJMlNrTTdzZXhtNmh2V1doYm9SaWthcV9q0gHbAUFVX3lxTFBsdHdZZEg2TmFwTDlUcmN0c0hub1luT2tELUdnakItc1BJa3NoNFdWNDdRWGJrMkRkRXVCODY2RDdQcExMNV92NmRSYWdvekEzRExLTnY4d0RIVHY5aEs0ajlYUHlvYzh6a3IxRzEzUXpQd3ZmbHB5X2VNcnFrSHp6cTQ3OTBJLVJTV3pBRk44SjlQWkRsMU01MHlxX1Y3dzhMd0VFUkJOaE00OUc4Y2VSYUsxeEYtbGp5RUZnSlhCcHdSMHVodjg5T2pKQkpfYWJFLTBTZ0tyRGQ4UQ?oc=5",
@@ -2077,6 +2149,29 @@
    "izleme": []
   },
   {
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOeTI0R2drMDBXRzhJdmlqOHIxakJ0TUxnazlFU29fN0t3M21TWUl5UG9DWXBFZ0tmaGRWNFdKY2dLdmtZbGdNRkhXajhFdnBiM0N3ZzhfbHM2cW1VN1JaOHVFbVE2eDRraTNoX2xlSUM5MmFpNmZRVG5sNFBueVFXMmVn?oc=5",
+   "kaynakAdi": "Yahoo Finance Singapore",
+   "tarih": "2026-11-26T22:03:20Z",
+   "id": "e62d18e8d367",
+   "dil": "en",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google News: automotive production Europe",
+   "ham_baslik": "Toyota car sales fall for ninth month as China slump worsens",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "Toyota car sales fall for ninth month as China slump worsens",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-11-30T12:55:35Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": []
+  },
+  {
    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQZ1M5Q1k1ZF9xbWZQQ3lqNGRDVzhrODJVWG5PTi1XdFcyTWZIdDZrMDhydGRITnhES29Ib0R5NzFYSWVSUU9veHAwUndlaXJJZlpUNEQ3SC1VMTEwM2M1bFQ3bTYxb1J5TmZTNkFhX3VwLW8ySUc1bzQtVHQ5Y3U0eHFMREthSmxXVEFyRHM5cVJ5U1FE?oc=5",
    "kaynakAdi": "Dünya Gazetesi",
    "tarih": "2026-11-26T21:00:00Z",
@@ -2195,6 +2290,29 @@
    "izleme": [
     "natural rubber"
    ],
+   "benzerler": []
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNTTQ3alktMzZ4YkNjcDZIUTAtYThzLTNhSFhPNjJMcl90QzhyV3pJR1BqaTRxVEtUYnZoS01DX3dPQTdsVnlQa1V3LVVscjF4NzVnZE5jMW5wbGlQZkpXa1liajZfWUdkMXgzU0VOUkZQT2ZUel9OQTM0NzJ2NThMa29XX3I0OTNpX0lpZW1pZU4zVUtrSWhMUFE4U3hLTkJRbkNZSjk5ZU5LeVFmZWJrMzd6eUt5ZFJMdWllblBPc0JmeEk?oc=5",
+   "kaynakAdi": "Belga Share",
+   "tarih": "2026-11-26T13:37:55Z",
+   "id": "3fb17430eb4d",
+   "dil": "en",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google News: automotive production Europe",
+   "ham_baslik": "Ghent Volvo factory first to test humanoid robots for car production",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "Ghent Volvo factory first to test humanoid robots for car production",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-11-30T12:55:35Z",
+   "manuel": false,
+   "izleme": [],
    "benzerler": []
   },
   {
