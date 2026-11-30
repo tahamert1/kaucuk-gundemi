@@ -1,9 +1,32 @@
 # Kauçuk Gündemi
 
-Kauçuk sektörünü etkileyen haberleri ve TCMB kurlarını her gün iki kez kendiliğinden toplayan,
-İngilizce haberleri Türkçeye çeviren ve tek sayfada gösteren site.
+Kauçuk sektörünü etkileyen haberleri, TCMB kurlarını ve hammadde göstergelerini her gün iki kez kendiliğinden toplayan,
+yabancı haberleri Türkçeye çeviren, maliyet etkisine göre etiketleyen ve tek sayfada gösteren site.
 
-Maliyeti yok: GitHub (ücretsiz hesap) + Google Gemini API (ücretsiz katman) kullanır. Sunucu gerekmez.
+- **Site:** https://tahamert1.github.io/kaucuk-gundemi/ (haftalık özet: `haftalik.html`)
+- **Depo:** https://github.com/tahamert1/kaucuk-gundemi
+- **Maliyet:** Yok. GitHub (ücretsiz hesap) + Google Gemini API (ücretsiz katman). Sunucu, kredi kartı ya da abonelik gerekmez.
+
+**İçindekiler:** [Yapılacaklar tablosu](#yapılacaklar-tablosu) · [Kaynaklar](#kaynaklar-neyi-karşılıyor) ·
+[Günlük kullanım](#günlük-kullanım) · [Sorun giderme](#sorun-giderme) · [Açık riskler](#açık-riskler-ve-sonraki-adımlar) ·
+[Bilinmesi gerekenler](#bilinmesi-gerekenler) · [Sıfırdan kurulum](#sıfırdan-kurulum-başka-bir-hesaba-taşırken) · [Dosyalar](#dosyalar)
+
+---
+
+## Yapılacaklar tablosu
+
+Site kendi kendine çalışır. Senin yapacakların bunlarla sınırlı:
+
+| Ne zaman | Ne yapılır | Nereden | Süre |
+|---|---|---|---|
+| **Günlük** | Hiçbir şey zorunlu değil. Siteye bak; önemli bir LinkedIn/forum gönderisi gördüysen ekle | Site; Google Form ya da `manuel.csv` | 0–2 dk |
+| **Günlük** (gelirse) | GitHub'dan "Run failed" e-postası gelirse e-postadaki bağlantıyla kırmızı çalıştırmayı aç, en alttaki "Sorun kontrolü" çıktısını oku, [Sorun giderme](#sorun-giderme) tablosuna bak | E-posta, GitHub > Actions | 5 dk |
+| **Haftalık** | Yönetim toplantısından önce **Haftalık özet > Yazdır / PDF** | Site > Haftalık özet | 2 dk |
+| **Haftalık** | Sitenin en altındaki **Kaynak durumu**na göz at: "7 gündür haber gelmedi" yazan kaynak varsa sorgusunu düzelt ya da kapat | Site > Kaynak durumu; `kaynaklar.yaml` | 5 dk |
+| **Aylık** | TÜİK (GTİP 4001–4005 ithalat/ihracat) ve Eurostat dış ticaret verisine elle bak (otomatik alınamıyor) | veriportali.tuik.gov.tr, ec.europa.eu/eurostat | 15 dk |
+| **Aylık** | `manuel.csv`'den 30 günden eski satırları sil (isteğe bağlı; sitede zaten görünmezler) | GitHub > `manuel.csv` | 2 dk |
+| **Yılda bir** | [Yılda bir bakım](#yılda-bir-bakım-10-dakika) listesi: Actions sürüm uyarıları, Gemini model adı, sorguların gözden geçirilmesi | GitHub | 10–20 dk |
+| **Devirde** | Bakımı başkası devralırsa [Sahiplik ve devir](#sahiplik-ve-devir) adımları | GitHub | 15 dk |
 
 ---
 
@@ -22,15 +45,21 @@ Maliyeti yok: GitHub (ücretsiz hesap) + Google Gemini API (ücretsiz katman) ku
 | SICOM | Aylık: sitedeki TSR20 ve RSS3, SGX/SICOM en yakın vade kontratının aylık ortalamasıdır. Günlük fiyat ücretsiz ve izinli bir kaynaktan alınamıyor; günlük yön ANRPC piyasa haberlerinden izlenir |
 | ICIS (bütadien, stiren), Platts | **Yok.** Ücretli lisanslı fiyat verisi; siteleri otomatik erişimi engelliyor ve herkese açık bir sitede yayımlanmaları lisansa aykırı olur. Bütadien arzını etkileyen gelişmeler Argus başlıklarından ve haberlerden izlenir |
 | Bilerek eklenmeyenler | Rubber Journal Asia (robots.txt tüm otomatik erişimi yasaklıyor), Tire Business, Tire Review, ECHA (bot engeli), ICIS (Google'daki başlıkları çoğunlukla ücretli rapor sayfaları), TÜİK ve Eurostat (haber değil, sorguyla çalışan veri portalları; aylık elle bakılır), Malezya Kauçuk Kurulu (sayfa JavaScript ile yükleniyor) |
-| Hammadde göstergeleri | **Kısmen.** Doğal kauçuk TSR20 ve RSS3 (Dünya Bankası, aylık, $/kg ve TL/kg), Brent (günlük), doğal kauçuk (IMF, aylık) ve ABD sentetik kauçuk üretici fiyat endeksi (aylık) FRED'den anahtarsız alınır; gecikmeli yayımlanır. Butadien ve günlük doğal kauçuk vadeli fiyatı için ücretsiz kaynak yok; bunlar haberlerden izlenir |
+| Hammadde göstergeleri | **Kısmen.** Doğal kauçuk TSR20 ve RSS3 (Dünya Bankası Pink Sheet, aylık, $/kg ve bugünkü kurla TL/kg); Brent (günlük), doğal kauçuk (IMF, aylık) ve ABD sentetik kauçuk üretici fiyat endeksi (aylık) FRED'den. Hepsi anahtarsız ve gecikmeli yayımlanır. Bütadien, stiren ve günlük kauçuk vadeli fiyatı için ücretsiz ve izinli kaynak yok; bunlar haberlerden izlenir |
 
-## Başlamadan önce
+## Sahiplik ve devir
 
-- **BT / yönetici onayı al.** Site herkese açık bir adreste yayınlanır ve kişisel bir GitHub hesabında çalışır. Şirket kuralları için bir kez sor.
-- **Kişisel değil şirkete ait hesap önerilir.** GitHub'da ücretsiz bir **Organization** aç (şirket e-postanla), depoyu orada oluştur ve bir yöneticini ikinci sahip yap. Sen ayrılsan da site çalışmaya devam eder.
-- **Devir notu:** GitHub, zamanlanmış iş akışı hata verdiğinde e-postayı `guncelle.yml` içindeki `cron` satırını en son değiştiren kişiye gönderir. Bakımı devralan kişi bu satırı bir kez düzenleyip kaydetmeli (örneğin dakikayı 0'dan 1'e alıp geri almak).
+- Site şu an **kişisel** GitHub hesabında (`tahamert1`) çalışıyor. Sen ayrılırsan ya da hesaba erişemezsen site durmaz ama
+  bakımı kimse yapamaz. Önlem olarak ileride depoyu ücretsiz bir GitHub **Organization**'a taşıyıp (Settings > General >
+  Transfer ownership) bir yöneticiyi ikinci sahip yapabilirsin; site adresi değişir, veriler aynen taşınır.
+- **BT / yönetici onayı:** Site herkese açık bir adreste yayınlanıyor. Şirket kuralları için bir kez sor.
+- **Devir notu:** GitHub, zamanlanmış iş akışı hata verdiğinde e-postayı `guncelle.yml` içindeki `cron` satırını en son
+  değiştiren kişiye gönderir. Bakımı devralan kişi bu satırı bir kez düzenleyip kaydetmeli (örneğin dakikayı 0'dan 1'e alıp geri almak).
+  Gemini anahtarı da devralanın kendi Google hesabından alınıp **Settings > Secrets** içinde yenilenmeli.
 
-## Kurulum (bir kez, yaklaşık 20 dakika)
+## Sıfırdan kurulum (başka bir hesaba taşırken)
+
+> Bu site kurulu ve çalışıyor; bu bölüm yalnızca siteyi başka bir hesapta yeniden kurmak gerekirse içindir.
 
 ### 1. GitHub deposu aç
 1. https://github.com adresinde ücretsiz bir hesap aç (varsa giriş yap).
@@ -40,7 +69,7 @@ Maliyeti yok: GitHub (ücretsiz hesap) + Google Gemini API (ücretsiz katman) ku
 
 ### 2. Dosyaları yükle
 1. Depo sayfasında **uploading an existing file** bağlantısına tıkla.
-2. Bu klasördeki tüm dosya ve klasörleri sürükleyip bırak: `index.html`, `assets/`, `kaynaklar.yaml`, `manuel.csv`,
+2. Bu klasördeki tüm dosya ve klasörleri sürükleyip bırak: `index.html`, `haftalik.html`, `assets/`, `kaynaklar.yaml`, `manuel.csv`,
    `requirements.txt`, `requirements-dev.txt`, `pyproject.toml`, `README.md`, `scripts/`, `kg/`, `tests/`, `.github/`.
 3. **Commit changes**.
 
@@ -73,8 +102,8 @@ o haberler sonraki zamanlanmış çalışmada Türkçeye çevrilir).
 GitHub zamanlanmış işleri bazen 5–30 dakika gecikmeli çalıştırır; bu normaldir.
 
 Ciddi bir sorun olursa çalıştırma kırmızı biter ve GitHub sana e-posta gönderir: bir kaynaktan 48 saattir veri gelmiyorsa,
-yapay zekâ anahtarı/modeli reddedildiyse ya da kota sorunu iki çalışma üst üste sürdüyse, TCMB kurları 7 günden eskiyse
-veya veri depoya kaydedilemediyse. Site yine de son verilerle yayınlanır. Tek bir kaynaktaki sorun yöneticilere gösterilmez,
+yapay zekâ anahtarı/modeli reddedildiyse ya da kota sorunu iki zamanlanmış çalışma üst üste sürdüyse, TCMB kurları 7 günden eskiyse,
+bir hammadde göstergesi güncellenemiyor ve verisi eskidiyse (aylık 100, günlük 14 gün) veya veri depoya kaydedilemediyse. Site yine de son verilerle yayınlanır. Tek bir kaynaktaki sorun yöneticilere gösterilmez,
 yalnızca sitenin altındaki **Kaynak durumu** bölümünde görünür.
 
 ---
@@ -131,16 +160,40 @@ Elle eklenen bir haberi kaldırmak için satırı sil. 30 günden eski satırlar
 | Haberler İngilizce ve "Etiketlenmedi" yazıyor | Gemini anahtarı eksik ya da ücretsiz kota doldu (sitenin altında "Kaynak durumu" bölümünde yazar). Anahtarı Settings > Secrets'ta kontrol et. Kota sorunuysa sonraki çalışmalarda son 3 günün etiketsiz haberleri kendiliğinden yeniden işlenir. |
 | Gemini "model bulunamadı" hatası | Settings > Secrets and variables > Actions > **Variables** > `GEMINI_MODEL` adıyla güncel model adlarını virgülle ekle (ör. aistudio.google.com'da görünen iki Flash modeli; ilki çalışmazsa ikincisi denenir). |
 | Logda "GenerateRequestsPerDay…FreeTier" | Gemini'nin günlük ücretsiz hakkı doldu. Bir şey yapma: yedek model denenir, etiketlenemeyen haberler sonraki çalışmalarda yeniden gönderilir. |
-| Bir kaynaktan haber gelmiyor | `kaynaklar.yaml`'da sorguyu sadeleştir ya da `aktif: false` yap. |
+| Bir kaynaktan haber gelmiyor | `kaynaklar.yaml`'da sorguyu sadeleştir ya da `aktif: false` yap. Türkçe aramada tırnaklı ifadeleri `OR` ile bağlamak güvenilmez; her ifadeyi ayrı kaynak yap. |
+| "Sorun kontrolü": Hammadde 'Doğal kauçuk TSR20' güncellenemiyor | Dünya Bankası sayfası değişmiş olabilir: [Yılda bir bakım](#yılda-bir-bakım-10-dakika) içindeki `pink_sheet_url` adımı. |
+| Sayfa izleme kaynağında başlıklar anlamsız ("Devamı" gibi) | Sitenin tasarımı değişmiş olabilir; kaynağı `aktif: false` yapıp Claude Code'a "sayfa izleme başlıklarını düzelt" de. |
+| GitHub'da "Sorun kontrolü" kırmızı ama site güncel | Site her durumda son verilerle yayınlanır; kırmızı yalnızca bakım gerektiğini söyler. Çıktıdaki tek satırlık açıklamayı oku. |
 
 ### Kendi bilgisayarında denemek
 ```
+git pull                                                                 # GitHub'daki son veriyi al (data/ bot tarafından güncellenir)
 pip install -r requirements.txt -r requirements-dev.txt
-python -m pytest -q                   # otomatik testler
-python tests/fixtures_uret.py /tmp/fx                                   # güncel tarihli örnek dosyalar
-python scripts/topla.py --demo --fixture /tmp/fx --veri data            # internet ve anahtar olmadan
-python -m http.server                 # sonra tarayıcıda http://localhost:8000
+python -m pytest -q                                                      # otomatik testler
+python tests/fixtures_uret.py /tmp/fx && python scripts/topla.py --demo --fixture /tmp/fx --veri /tmp/demo   # internetsiz deneme
+python scripts/topla.py --veri /tmp/canli                                # canlı deneme (data/ klasörüne dokunmaz)
+python -m http.server                                                    # siteyi aç: http://localhost:8000
 ```
+`data/` klasörünü elle doldurma; onu yalnızca GitHub'daki iş akışı yazar. Bilgisayarında değişiklik yapmadan önce `git pull` yap.
+
+---
+
+## Açık riskler ve sonraki adımlar
+
+| # | Risk / açık konu | Etkisi | Ne yapılabilir |
+|---|---|---|---|
+| 1 | **Gemini ücretsiz kotası dar.** Ana modelin günlük hakkı ilk gün iki elle çalıştırmada doldu; yedek model devreye girdi | Yoğun günlerde bazı haberler birkaç çalışma boyunca İngilizce/etiketsiz kalabilir | Bir hafta izle. Sürekli etiketsiz haber birikirse `GEMINI_MODEL` değişkenine aistudio.google.com'da görünen üçüncü bir ücretsiz model eklenebilir ya da çalışma başına haber sınırı (60) düşürülebilir |
+| 2 | **Site ve depo herkese açık** | Adresi bilen herkes görür; izlenen konular görünür | Gizli bilgi eklenmediği sürece sorun değil. Gizlilik gerekirse [Gizlilik rehberi](#gizlilik-rehberi-isteğe-bağlı-şu-an-uygulanmadı) (Cloudflare kart istiyor) |
+| 3 | **Kişisel hesap** | Sen ayrılırsan bakım yapılamaz | [Sahiplik ve devir](#sahiplik-ve-devir): Organization'a taşı, ikinci sahip ekle |
+| 4 | **Sayfa izleme kaynakları sitelerin tasarımına bağlı** (ANRPC, IRSG, İKMİB, Kauçuk Derneği, WDK, AB) | Site yeniden tasarlanırsa yeni duyurular yakalanmaz ya da başlıklar bozulur | Kaynak durumu "48 saattir veri alınamıyor" derse ya da başlıklar anlamsızlaşırsa kaynağı kapat, Claude Code ile düzelt |
+| 5 | **Google Haberler engeli/429** | GitHub sunucularından çok istek gidince geçici 429 görülüyor | İstekler arası 6 sn bekleme ve yeniden deneme var; olmazsa Bing yedeği devreye girer. Sürekli olursa bekleme artırılabilir |
+| 6 | **Türkçe sektör haberi az ve gürültülü** | Türkçe aramalardan gelenlerin bir kısmı dolaylı ilgili | Yapay zekâ ilgisizleri eler; anahtar kelime yedeği daha geniş tutar. Sorgular `kaynaklar.yaml`'da birlikte iyileştirilebilir |
+| 7 | **Hammadde verileri gecikmeli ve aylık** (TSR20/RSS3 ~1 ay, IMF 1–2 ay) | Günlük fiyat kararı için kullanılamaz | Yön göstergesi olarak kullan. Günlük SICOM, ICIS bütadien/stiren ve Platts için ücretsiz ve izinli kaynak yok |
+| 8 | **Elle verilecek fiyat verileri (bekliyor)** | ICIS BDE/STY, Platts gibi abonelikle gelen fiyatları siteye ekleme isteği | Teknik olarak kolay (elle doldurulan bir tablo + piyasa kartı), ancak bu veriler lisanslı: **herkese açık sitede yayımlamak sözleşmeye aykırı olabilir.** Önce aboneliğin yeniden yayına izin verip vermediği kontrol edilmeli ya da site gizli yapılmalı. Karar verildiğinde eklenecek |
+| 9 | **Kaynak sağlayıcıların ücretsiz koşulları değişebilir** (GitHub Actions/Pages, Gemini, Dünya Bankası, FRED) | Bir bileşen çalışmayı durdurabilir | Sistem durmaz, ilgili bölüm önceki veriyi gösterir ve "Sorun kontrolü" uyarır |
+
+**Sonraki adım önerileri (öncelik sırasıyla):** (1) Bir hafta boyunca etiketsiz haber sayısını ve Kaynak durumunu izle;
+(2) elle fiyat verisi için lisans kararını ver (madde 8); (3) Organization'a taşı ve ikinci sahip ekle; (4) LinkedIn için Google Form'u kur.
 
 ---
 
@@ -150,13 +203,19 @@ python -m http.server                 # sonra tarayıcıda http://localhost:8000
   Sitede yalnızca herkese açık haberler ve TCMB kurları vardır; şirkete ait bilgi ekleme.
   Depo herkese açık olduğu için `kaynaklar.yaml` (hangi konuları izlediğin) ve `manuel.csv` de herkese açıktır.
   Gizli yapmanın yolları ve bedelleri için aşağıdaki **Gizlilik rehberi**ne bak.
-- **Telif:** Haberin tamamı alınmaz; başlık, kısa özet ve bağlantı gösterilir. Dünya, Ekonomim, ERJ ve SunSirs için
-  yalnızca başlık ve bağlantı gösterilir.
+- **Telif ve erişim kuralları:** Haberin tamamı alınmaz; başlık, kısa özet ve bağlantı gösterilir. Dünya, Ekonomim, ERJ,
+  SunSirs, Rubber News, Argus ve Turkchem için yalnızca başlık ve bağlantı gösterilir. Sitelerin robots.txt kurallarına uyulur
+  (Rubber Journal Asia bu yüzden kapalı; Tyrepress haberleri yapay zekâya gönderilmez). Bot engeli aşılmaya çalışılmaz.
+- **Ücretli fiyat verisi** (ICIS, Platts vb.) herkese açık bu sitede yayımlanmaz; abonelik sözleşmeleri buna genelde izin vermez.
 - **Yapay zekâ:** Çeviri, özet, etki yönü ve "Neden önemli" notu yapay zekâ ile üretilir ve "YZ" ile işaretlidir.
   Hatalı olabilir; karar vermeden önce kaynağa bak. Gemini'nin ücretsiz katmanında gönderilen metinler Google'ın
   ürünlerini geliştirmesinde kullanılabilir; sisteme yalnızca herkese açık haber başlıkları ve özetleri gönderilir.
-- **Ücretsiz kotalar** sağlayıcılar tarafından değiştirilebilir. Gemini çalışmazsa sistem durmaz: DeepL ile çevirir,
-  o da yoksa haberi özgün dilinde ve anahtar kelimeyle konusunu belirleyerek listeler.
+- **Ücretsiz kotalar** sağlayıcılar tarafından değiştirilebilir. Gemini'nin ücretsiz günlük hakkı düşüktür; varsayılan iki model
+  (`gemini-flash-latest`, yedek `gemini-flash-lite-latest`) sırayla denenir. İkisi de çalışmazsa sistem durmaz: DeepL ile çevirir,
+  o da yoksa haberi özgün dilinde ve anahtar kelimeyle konusunu belirleyerek listeler; etiketlenemeyenler sonraki çalışmalarda yeniden denenir.
+- **Aynı olay tek kartta:** Aynı haberi veren farklı siteler tek kartta birleşir ("Diğer kaynaklar (N)"). Kural temkinlidir:
+  emin olmadığında ayrı bırakır; bu yüzden ara sıra aynı olayın iki kartı görünebilir.
+- **Günün özeti:** Yapay zekânın yazdığı bir maddedeki sayı dayandığı haberlerde geçmiyorsa o madde gösterilmez.
 - **LinkedIn** otomatik çekilmez (LinkedIn'in kullanım koşulları buna izin vermiyor); `manuel.csv` ile eklenir.
 - Kurlar TCMB'nin gösterge niteliğindeki **döviz satış** kurlarıdır. Hafta sonu ve tatillerde son iş gününün kuru görünür.
 
@@ -191,13 +250,14 @@ seçmeden önce şirket kartıyla açılacak bir hesabın kimde duracağına kar
 |---|---|
 | `index.html` | Sitenin iskeleti |
 | `assets/site.css`, `assets/site.js` | Sitenin görünümü ve çalışması |
+| `haftalik.html`, `assets/haftalik.js`, `assets/haftalik.css` | Yazdırılabilir haftalık yönetim özeti |
 | `kaynaklar.yaml` | Kaynak listesi, hammadde göstergeleri, izleme listesi, anahtar kelimeler |
 | `manuel.csv` | Elle eklenen haberler |
 | `scripts/topla.py` | Toplayıcıyı başlatan kısa betik |
 | `kg/` | Toplayıcının kodu, modüllere bölünmüş (listesi ve görevleri: `kg/__init__.py`) |
 | `.github/workflows/guncelle.yml` | Günde iki kez çalıştırma ve yayınlama |
 | `data/` | Betiğin ürettiği veriler (elle düzenleme) |
-| `tests/test_*.py` | Otomatik testler (her modülün kendi test dosyası var) |
+| `tests/test_*.py`, `tests/conftest.py`, `tests/yardimci.py` | Otomatik testler (her modülün kendi test dosyası var) |
 | `tests/fixtures_uret.py`, `tests/fixtures/` | İnternetsiz deneme için örnek dosyalar (tarihler çalışma anında üretilir) |
 | `CLAUDE.md` | Claude Code ile geliştirme için proje notları ve kurallar |
 | `pyproject.toml`, `requirements-dev.txt` | Geliştirici araçları (pytest, ruff) |

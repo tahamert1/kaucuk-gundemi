@@ -15,6 +15,10 @@ Sahibi tek kişi, Python bilgisi orta/az. **Maliyet sıfır olmalı, bakım en a
     `kg/kurlar.py` (TCMB), `kg/emtia.py` (FRED), `kg/cikti.py` (kaynak sağlığı, YZ durumu, JSON yazımı),
     `kg/ana.py` (akış ve komut satırı).
 - `kaynaklar.yaml`: kaynaklar, emtia serileri, izleme listesi, anahtar kelimeler. Kod bilmeyen kullanıcı düzenler.
+  Kaynak seçenekleri: `tur` (google_news | rss | sayfa_izle), `dil` (tr | en | de), `gun` (Google arama penceresi; varsayılan TR 7, diğer 2),
+  `ozet_goster: false` (telif/abonelik: yalnızca başlık), `yapay_zeka: false` (Gemini'ye gönderme; ör. robots ai-train=no),
+  `ilgi_filtresi: true` (sayfa izlemede anahtar kelime filtresi), `desen` (metin ya da liste; listede hepsi geçmeli), url'de `{yil}`.
+  Emtia: varsayılan FRED; `kaynak: dunya_bankasi` + `sutun` (Pink Sheet), `donusum: cent_lb | usd_kg`; `pink_sheet_url` yedek adres.
 - `manuel.csv` (+ isteğe bağlı Google E-Tablo CSV): elle eklenen haberler (LinkedIn).
 - `index.html` + `assets/site.css` + `assets/site.js`: derleme adımı olmayan statik site.
   `haftalik.html` + `assets/haftalik.js` + `assets/haftalik.css`: yazdırılabilir haftalık yönetim özeti (aynı JSON'ları okur). Veriyi `data/*.json`'dan okur.
@@ -58,5 +62,12 @@ python -m http.server                            # site: http://localhost:8000 (
 - Bağımlılık eklemeden önce gerçekten gerekli mi düşün; eklersen `requirements.txt`'e üst sınırla yaz.
 - Frontend'e derleme adımı (npm, bundler) ekleme; düz HTML/CSS/JS kalır.
 - Geri dönüşü zor işlemlerden önce (depo oluşturma, push, secrets, Pages ayarı) kullanıcıya sor.
+- Yeni kaynak eklemeden önce canlı dene ve robots.txt'yi kontrol et. `Disallow: /` olan siteyi açma; bot engelini (403, Cloudflare,
+  Akamai) aşmaya çalışma; bunun yerine Google Haberler `site:` sorgusuyla yalnızca başlık + bağlantı al.
+- Ücretli/lisanslı fiyat verisini (ICIS, Platts vb.) herkese açık siteye koyma; kullanıcı verse bile önce lisans/gizlilik kararını sor.
+- Gemini ücretsiz günlük kotası dar: elle art arda çalıştırma kotayı bitirir. Push çalışmaları zaten YZ'siz; YZ'yi denemek için
+  tek bir `workflow_dispatch` yeter.
+- Depo: https://github.com/tahamert1/kaucuk-gundemi (kişisel hesap). Bot her çalışmada `data/`'yı commit'ler: yerelde
+  değişiklikten önce `git pull --rebase`. `gh` aracı `~/.local/bin/gh` konumunda.
 - İş akışındaki "Sorun kontrolü" yalnızca bakımcının müdahale etmesi gereken durumlarda kırmızı bitmeli (e-posta yorgunluğu).
 - Push ile tetiklenen çalışmalarda Gemini kapalıdır (kota koruması); bu davranışı koru.
