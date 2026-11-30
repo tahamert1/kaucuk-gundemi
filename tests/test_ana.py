@@ -1,0 +1,29 @@
+"""Uçtan uca (demo) testler: veri sözleşmesi ve akış kuralları."""
+from yardimci import demo_calistir, oku
+
+
+def test_veri_sozlesmesi_site_alanlari():
+    """Sitenin (assets/site.js) okuduğu alanlar demo çıktısında var mı? (CLAUDE.md > Veri sözleşmesi)"""
+    veri = demo_calistir()
+    h = oku(veri, "haberler.json")
+    assert {"guncelleme", "haberler"} <= h.keys() and h["haberler"]
+    alanlar = {"id", "baslik", "baslik_ozgun", "ozet", "etki_notu", "url", "kaynakAdi", "kaynakTuru", "kategori",
+               "yon", "etki", "tarih", "eklendi", "ai", "manuel", "izleme", "benzerler"}
+    for x in h["haberler"]:
+        assert alanlar <= x.keys(), alanlar - x.keys()
+    k = oku(veri, "kurlar.json")
+    assert {"kod", "ad", "deger", "degisim_yuzde", "seri", "ay", "ay_ort", "ay_bulten"} <= k["kurlar"][0].keys()
+    e = oku(veri, "emtia.json")
+    assert {"seri", "ad", "birim", "siklik", "tarih", "deger", "seri_verisi", "donusum"} <= e["kalemler"][0].keys()
+    d = oku(veri, "kaynak_durumu.json")
+    assert {"ad", "son_basarili", "uyari"} <= d["kaynaklar"][0].keys() and "durum" in d["yz"]
+    # aynı sayfa farklı id'li iki haber ayrı kalmalı
+    assert sum("portal.example" in x["url"] for x in h["haberler"]) == 2
+
+
+def test_turkce_google_5_gunluk_haber_alinir_ingilizce_rss_alinmaz():
+    veri = demo_calistir()
+    urller = {x["url"] for x in oku(veri, "haberler.json")["haberler"]}
+    assert "https://ornek-ekonomi.example/ithalat" in urller
+    assert "https://tyres.example/2026/price-rise" in urller
+    assert "https://tyres.example/2026/old" not in urller and "https://wire.example/old" not in urller

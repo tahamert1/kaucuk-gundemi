@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kauçuk Gündemi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231D2421'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='18' fill='%23fff' text-anchor='middle'%3EKG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<div class="durum-cubugu" role="status">
+  <div class="sarmal">
+    <span id="guncellemeBilgisi">Veriler yükleniyor…</span>
+    <span id="uyariBilgisi"></span>
+  </div>
+</div>
+
+<div class="sarmal">
+  <header class="kunye-ust">
+    <div>
+      <h1>Kauçuk Gündemi</h1>
+      <p>Kauçuk sektörünü etkileyen günlük gelişmeler: hammadde, petrokimya, müşteri sektörleri, mevzuat, kur ve piyasalar.</p>
+    </div>
+    <div class="tarih" id="tarih"></div>
+  </header>
+</div>
+
+<nav class="gezinme" aria-label="Bölümler">
+  <div class="sarmal">
+    <a href="#gundem">Gündem</a>
+    <a href="#piyasalar">Piyasalar</a>
+    <a href="#konular">Konular</a>
+    <a href="#tum">Tüm haberler</a>
+    <a href="#kaynaklar">Kaynaklar</a>
+    <span class="bosluk"></span>
+    <button type="button" class="dugme" id="yazdir">Yazdır / PDF</button>
+  </div>
+</nav>
+
+<div class="serit-piyasa" id="seritPiyasa" aria-label="Piyasa özeti"></div>
+
+<main class="sarmal">
+
+  <!-- ===================== GÜNDEM ===================== -->
+  <section class="bolum" id="gundem" aria-labelledby="gundem-baslik">
+    <div class="bolum-baslik">
+      <h2 id="gundem-baslik">Gündem</h2>
+      <p>Son 36 saatin en etkili gelişmeleri</p>
+    </div>
+    <div class="gundem">
+      <div>
+        <article class="manset" id="manset"></article>
+        <div class="ikincil" id="ikincil"></div>
+        <div class="diger" id="digerKap" hidden>
+          <h3>Diğer önemli gelişmeler</h3>
+          <ul id="diger"></ul>
+        </div>
+      </div>
+      <aside class="yan">
+        <div class="kutu" id="ozetKutu" hidden>
+          <h3>Günün özeti</h3>
+          <p class="bilgi" id="ozetBilgi"></p>
+          <ul class="ozet-listesi" id="ozetListesi"></ul>
+        </div>
+        <div class="kutu">
+          <h3>Etki dengesi</h3>
+          <p class="bilgi">Son 7 günün haber sayısı, etki yönüne göre (yönleri yapay zekâ belirler). Bir satıra tıklayınca o haberler listelenir.</p>
+          <ul class="denge-dikey" id="dengeDikey"></ul>
+          <p class="bilgi" id="dengeNot" hidden></p>
+        </div>
+        <div class="kutu" id="kelimeKutu" hidden>
+          <h3>Gündemdeki kelimeler</h3>
+          <p class="bilgi">İzleme listesindeki kelimelerin son 7 günde geçtiği haber sayısı</p>
+          <div class="kelimeler" id="kelimeler"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================== PİYASALAR ===================== -->
+  <section class="bolum" id="piyasalar" aria-labelledby="piyasa-baslik">
+    <div class="bolum-baslik">
+      <h2 id="piyasa-baslik">Piyasalar</h2>
+      <p id="piyasaTarih"></p>
+    </div>
+    <div class="piyasa-izgara" id="piyasaIzgara"></div>
+    <p class="piyasa-not" id="piyasaNot"></p>
+  </section>
+
+  <!-- ===================== KONULAR ===================== -->
+  <section class="bolum" id="konular" aria-labelledby="konu-baslik">
+    <div class="bolum-baslik">
+      <h2 id="konu-baslik">Konular</h2>
+      <p>Her konunun son 7 gündeki en yeni haberleri</p>
+    </div>
+    <div class="konu-izgara" id="konuIzgara"></div>
+  </section>
+
+  <!-- ===================== TÜM HABERLER ===================== -->
+  <section class="bolum" id="tum" aria-labelledby="tum-baslik">
+    <div class="bolum-baslik">
+      <h2 id="tum-baslik">Tüm haberler</h2>
+      <p>Son 30 gün</p>
+    </div>
+    <div class="duzen">
+      <aside class="filtreler" aria-label="Filtreler">
+        <div class="filtre-grup">
+          <h3><label for="arama">Ara</label></h3>
+          <input id="arama" class="arama" type="search" placeholder="Örn. butadien, EUDR, navlun">
+        </div>
+        <div class="filtre-grup">
+          <h3>Dönem</h3>
+          <ul class="secenekler" id="filtreDonem"></ul>
+        </div>
+        <div class="filtre-grup">
+          <h3>İzleme listesi</h3>
+          <label class="anahtar"><input type="checkbox" id="izlemeFiltre"> Sadece izlenen kelimeler</label>
+        </div>
+        <div class="filtre-grup">
+          <h3>Etki yönü</h3>
+          <ul class="secenekler" id="filtreYon"></ul>
+        </div>
+        <div class="filtre-grup">
+          <h3>Konu</h3>
+          <ul class="secenekler" id="filtreKategori"></ul>
+        </div>
+        <div class="filtre-grup">
+          <h3>Kaynak türü</h3>
+          <ul class="secenekler" id="filtreKaynak"></ul>
+        </div>
+        <div class="filtre-grup">
+          <h3>Etki düzeyi</h3>
+          <ul class="secenekler" id="filtreEtki"></ul>
+        </div>
+      </aside>
+      <div>
+        <div class="liste-ust">
+          <p id="sonucSayisi" aria-live="polite"></p>
+          <label><span class="gizli">Sırala</span>
+            <select id="siralama">
+              <option value="yeni">En yeni önce</option>
+              <option value="etki">En yüksek etki önce</option>
+            </select>
+          </label>
+        </div>
+        <div class="bilgi-notu" id="filtreNot" aria-live="polite"></div>
+        <ul class="haberler" id="haberler"></ul>
+        <div class="daha" id="dahaKap" hidden><button type="button" class="dugme" id="dahaFazla">Daha fazla göster</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== KAYNAKLAR ===================== -->
+  <section class="bolum" id="kaynaklar">
+    <details class="kaynak-durumu" id="kaynakDurumu">
+      <summary id="kaynakOzet">Kaynak durumu</summary>
+      <div class="tablo-kap">
+        <table>
+          <thead><tr><th>Kaynak</th><th>Son başarılı çekim</th><th>Son çekimde yeni</th><th>Son 7 gün</th><th>Durum</th></tr></thead>
+          <tbody id="kaynakTablo"></tbody>
+        </table>
+      </div>
+      <p class="yz-durum" id="yzDurum"></p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="sarmal">
+    Haber başlığı, kısa özet ve kaynak bağlantısı gösterilir; haberin tamamı kaynağında okunur.
+    "YZ" ile işaretli çeviri, özet ve değerlendirmeler yapay zekâ ile üretilir; karar vermeden önce kaynağa bakın.
+    Kurlar: TCMB gösterge niteliğindeki döviz satış kurları. Hammadde göstergeleri: FRED (St. Louis Fed); kaynakları kartların altında yazar.
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

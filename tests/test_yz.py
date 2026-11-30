@@ -1,0 +1,80 @@
+import time
+
+import yaml
+from yardimci import KOK, Yanit, calistir_yz, gemini_girdisi, gemini_govde, oku
+
+from kg.yz import anahtar_kategori, dizi_bul
+
+
+def test_kota_dolunca_hizla_birakir():
+    cagri = []
+    def post(url, **k):
+        cagri.append(url); return Yanit(429)
+    bas = time.monotonic()
+    veri = calistir_yz(post, {"GEMINI_API_KEY": "x", "DEEPL_API_KEY": ""})
+    d = oku(veri, "kaynak_durumu.json")
+    assert "kota" in d["yz"]["durum"], d["yz"]
+    assert len(cagri) == 2, f"429 sonrası en fazla 2 deneme olmalı, {len(cagri)} oldu"
+    assert time.monotonic() - bas < 10
+    h = oku(veri, "haberler.json")["haberler"]
+    assert h and all(not x["ai"] for x in h), "yedek yöntemle yine de haber listelenmeli"
+
+
+def test_gemini_bozuk_tipler_cokertmez():
+    def post(url, **k):
+        girdi = gemini_girdisi(k)
+        if girdi:
+            return Yanit(200, gemini_govde([{"id": g["id"], "ilgili": "true", "baslik_tr": 123, "ozet_tr": None,
+                                             "kategori": "sentetik", "yon": "maliyet_artis", "etki": "yuksek", "etki_notu": 5}
+                                            for g in girdi] + [{"id": "sahte", "ilgili": False}]))
+        return Yanit(200, gemini_govde([{"metin": "Özet maddesi", "haber_idleri": ["yok"]}]))
+    veri = calistir_yz(post, {"GEMINI_API_KEY": "x"})
+    h = oku(veri, "haberler.json")["haberler"]
+    assert h and all(x["ai"] and x["baslik"] == "123" and x["yon"] == "maliyet_artis" for x in h), h[:1]
+
+
+def test_ilgisiz_string_false_atilir():
+    def post(url, **k):
+        girdi = gemini_girdisi(k)
+        if girdi:
+            return Yanit(200, gemini_govde([{"id": g["id"], "ilgili": "false"} for g in girdi]))
+        return Yanit(200, gemini_govde([]))
+    veri = calistir_yz(post, {"GEMINI_API_KEY": "x"})
+    assert oku(veri, "haberler.json")["haberler"] == []
+
+
+def test_yz_bozuksa_durum_sorunlu():
+    """500 hatası ya da JSON olmayan yanıtta durum 'hazır' kalmamalı (sessiz bozulma)."""
+    for yanit in (Yanit(500), Yanit(200, {"candidates": [{"content": {"parts": [{"text": "bozuk"}]}}]})):
+        veri = calistir_yz(lambda url, _y=yanit, **k: _y, {"GEMINI_API_KEY": "x"})
+        yz = oku(veri, "kaynak_durumu.json")["yz"]
+        assert not yz["durum"].startswith(("hazır", "çalışıyor")), yz
+        assert yz["ardisik_sorun"] == 1
+
+
+def test_kota_sonrasi_durum_bicim_hatasi_degil():
+    """İlk çağrı başarılı, sonra kota dolarsa durum kota olmalı (kalıcı hata sanılıp alarm verilmemeli)."""
+    sayac = {"n": 0}
+    def post(url, **k):
+        sayac["n"] += 1
+        if sayac["n"] == 1:
+            return Yanit(200, gemini_govde([{"id": g["id"], "ilgili": True, "baslik_tr": "x"} for g in gemini_girdisi(k)]))
+        return Yanit(429)
+    veri = calistir_yz(post, {"GEMINI_API_KEY": "x", "GEMINI_MODEL": "a,b"})
+    yz = oku(veri, "kaynak_durumu.json")["yz"]
+    assert yz["durum"].startswith("ücretsiz kota") or yz["durum"].startswith("çalışıyor"), yz
+
+
+def test_gemini_nesne_icinde_dizi():
+    assert dizi_bul({"haberler": [{"id": "a"}]}) == [{"id": "a"}] and dizi_bul([1]) == [1] and dizi_bul("x") == []
+
+
+def test_yeni_sektor_kelimeleri_konu_atar():
+    """kaynaklar.yaml'daki gerçek anahtar kelimelerle: kısaltmalar (OSD, OİB) ve yeni terimler doğru konuya düşmeli."""
+    a = yaml.safe_load((KOK / "kaynaklar.yaml").read_text(encoding="utf-8"))
+    kat = lambda b: anahtar_kategori(b, a["anahtar_kelimeler"], a["genel_kelimeler"])  # noqa: E731
+    assert kat("OİB verilerine göre ihracat arttı") == "musteri"
+    assert kat("OSD'den hibrit kota uyarısı") == "musteri"
+    assert kat("Japanese rubber futures post weekly gain") == "dogal"
+    assert kat("Car sales in Europe rose in October") == "musteri"
+    assert kat("Futbolda transfer dönemi") is None

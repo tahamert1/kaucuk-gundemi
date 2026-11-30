@@ -1,0 +1,201 @@
+# =============================================================
+#  KAUÇUK GÜNDEMİ — KAYNAK AYARLARI
+#  Kod bilmeden düzenlenebilir. Satır eklemek / silmek yeterli.
+#  Kaynağı kapatmak için: aktif: false
+# =============================================================
+
+# Kaynak türleri (tur):
+#   google_news : Google Haberler araması. "sorgu" alanı arama metnidir.
+#                 "site:alanadi.com" ile tek bir siteye daraltılabilir.
+#   rss         : Sitenin kendi RSS adresi ("url").
+#   sayfa_izle  : RSS'i olmayan bir sayfadaki yeni bağlantıları yakalar
+#                 (ör. yeni PDF rapor). "desen" = bağlantının içermesi gereken metin.
+#
+# dil: tr | en         -> en ise başlık Türkçeye çevrilir
+# kaynak_turu: haber | web | linkedin
+# ozet_goster: false   -> haberin metni alınmaz, sadece başlık + bağlantı (telif)
+
+kaynaklar:
+  # ---------- Türkçe ----------
+  # Not (30.11.2026 canlı deneme): Türkçe aramada tırnaklı ifadeleri OR ile bağlamak güvenilmez
+  # (ör. '"doğal kauçuk" OR "kauçuk fiyat"' 0 sonuç, tek başına '"doğal kauçuk"' 7 sonuç verdi).
+  # Bu yüzden her ifade ayrı kaynak. "-site:" eki de kullanmayın: haber dışı sonuçlar getiriyor.
+  # Denenip eklenmeyenler (çok gürültülü ya da 7 günde 0-2 sonuç): "kauçuk ihracatı", "kauçuk fiyatları",
+  # butadien, EPDM, "karbon siyahı", "lastik fiyatları", petrokimya (tek olayla siteyi dolduruyor, dolaylı ilgili).
+  - ad: "Google Haberler: doğal kauçuk"
+    tur: google_news
+    sorgu: '"doğal kauçuk"'
+    dil: tr
+    kaynak_turu: haber
+
+  - ad: "Google Haberler: sentetik kauçuk"
+    tur: google_news
+    sorgu: '"sentetik kauçuk"'
+    dil: tr
+    kaynak_turu: haber
+
+  - ad: "Google Haberler: kauçuk ve lastik sektörü"
+    tur: google_news
+    sorgu: '"kauçuk sektörü" OR "lastik sektörü" OR "Kauçuk Derneği" OR İKMİB'
+    dil: tr
+    kaynak_turu: haber
+
+  - ad: "Google Haberler: otomotiv sektörü (OSD, OİB)"
+    tur: google_news
+    sorgu: 'otomotiv üretim OR ihracat OSD OR OİB'    # Türkiye'deki ana müşteri sektörü
+    dil: tr
+    kaynak_turu: haber
+
+  - ad: "Dünya Gazetesi"
+    tur: google_news
+    sorgu: 'site:dunya.com kauçuk OR lastik OR otomotiv OR petrokimya'
+    dil: tr
+    kaynak_turu: haber
+    ozet_goster: false   # Dünya içerik kopyalanmasına izin vermiyor
+
+  - ad: "Ekonomim"
+    tur: google_news
+    sorgu: 'site:ekonomim.com kauçuk OR lastik OR otomotiv OR petrokimya'
+    dil: tr
+    kaynak_turu: haber
+    ozet_goster: false
+
+  # ---------- İngilizce ----------
+  - ad: "Google News: natural rubber"
+    tur: google_news
+    sorgu: '"natural rubber" OR "rubber futures" OR "rubber prices"'
+    dil: en
+    kaynak_turu: haber
+
+  - ad: "Google News: synthetic rubber & butadiene"
+    tur: google_news
+    sorgu: '"synthetic rubber" OR butadiene OR "styrene butadiene" OR EPDM'
+    dil: en
+    kaynak_turu: haber
+
+  - ad: "Google News: carbon black & silica"
+    tur: google_news
+    sorgu: '"carbon black" OR "precipitated silica" tire OR tyre OR rubber'
+    dil: en
+    kaynak_turu: haber
+
+  - ad: "Google News: EUDR & regulation"
+    tur: google_news
+    sorgu: 'EUDR rubber OR "deforestation regulation" rubber OR REACH rubber'
+    dil: en
+    kaynak_turu: haber
+
+  - ad: "Google News: automotive production Europe"
+    tur: google_news
+    sorgu: '"car sales" OR "car production" OR "vehicle production" Europe'
+    dil: en
+    kaynak_turu: haber
+
+  - ad: "Google News: tyre makers"
+    tur: google_news
+    sorgu: '"tyre makers" OR "tire makers" OR "tyre manufacturers" price OR costs OR demand'   # lastik zamları, maliyet
+    dil: en
+    kaynak_turu: haber
+
+  - ad: "European Rubber Journal"
+    tur: google_news
+    sorgu: 'site:european-rubber-journal.com'
+    dil: en
+    kaynak_turu: haber
+    ozet_goster: false   # içerik abonelere özel
+
+  - ad: "SunSirs (rubber)"
+    tur: google_news
+    sorgu: 'site:sunsirs.com rubber'
+    dil: en
+    kaynak_turu: haber
+    ozet_goster: false
+
+  # ---------- Sektör yayınlarının kendi RSS'leri ----------
+  # 30.11.2026'da canlı doğrulandı: Tyrepress, Tire Technology International ve Rubber Journal Asia çalışıyor.
+  # Tire Review 403 (erişim engeli) veriyor, kapalı kalsın.
+  - ad: "Tyrepress"
+    tur: rss
+    url: "https://www.tyrepress.com/category/news/feed/"
+    dil: en
+    kaynak_turu: haber
+  - ad: "Tire Review"
+    tur: rss
+    url: "https://www.tirereview.com/feed/"
+    dil: en
+    kaynak_turu: haber
+    aktif: false   # 403 veriyor (30.11.2026)
+  - ad: "Tire Technology International"
+    tur: rss
+    url: "https://www.tiretechnologyinternational.com/feed"
+    dil: en
+    kaynak_turu: haber
+  - ad: "Rubber Journal Asia"
+    tur: rss
+    url: "https://rubberjournalasia.com/feed/"
+    dil: en
+    kaynak_turu: haber
+
+  # ---------- Sayfa izleme (önce URL'yi doğrula, sonra aktif: true yap) ----------
+  - ad: "İKMİB raporları"
+    tur: sayfa_izle
+    url: "https://ikmib.org.tr/"      # rapor listesinin olduğu sayfanın adresini yaz
+    desen: ".pdf"
+    dil: tr
+    kaynak_turu: web
+    aktif: false
+
+# Bu kelimelerden biri geçen haberler sitede işaretlenir ve
+# "Sadece izleme listesi" filtresiyle ayrıca görülebilir.
+izleme_listesi:
+  - doğal kauçuk
+  - natural rubber
+  - butadien
+  - butadiene
+  - karbon siyahı
+  - carbon black
+  - EPDM
+  - SBR
+  - NBR
+  - EUDR
+
+# Yapay zekâ çalışmazsa konu bu kelimelere göre atanır (küçük/büyük harf fark etmez).
+# Hiçbir kelime geçmeyen haber ilgisiz sayılır ve listelenmez.
+anahtar_kelimeler:
+  dogal: [doğal kauçuk, natural rubber, lateks, latex, tsr, tsr20, rss3, anrpc, thailand rubber, tayland, rubber futures, rubber prices, kauçuk vadeli, sicom]
+  sentetik: [sentetik kauçuk, synthetic rubber, butadien, butadiene, sbr, nbr, epdm, styrene, stiren, petrokimya, petrochemical, crude, brent, petrol]
+  dolgu: [karbon siyahı, carbon black, silika, silica, hızlandırıcı, accelerator, plastifiyan, process oil]
+  musteri: [otomotiv, automotive, lastik, tire, tires, tyre, tyres, araç üretimi, vehicle production, car production, car sales, osd, oib, otomotiv yan sanayi, havacılık, aerospace, madencilik, mining, oem]
+  mevzuat: [eudr, reach, ormansızlaşma, deforestation, anti-damping, antidamping, gümrük, tariff, regulation, yönetmelik]
+  makro: [kur, döviz, dolar, euro, faiz, enerji, doğal gaz, natural gas, navlun, freight, konteyner, container, enflasyon, inflation]
+
+# Sadece bu genel kelimeler geçiyorsa konu "Doğal kauçuk" sayılır.
+genel_kelimeler: [kauçuk, kauçuğ, rubber, elastomer]
+
+# İsteğe bağlı: LinkedIn haberlerini telefondan eklemek için Google Form + E-Tablo.
+# E-Tablo > Dosya > Paylaş > Web'de yayınla > CSV seçip bağlantıyı buraya yapıştır.
+# Sütun başlıkları manuel.csv ile aynı olmalı.
+manuel_csv_url: ""
+
+# Hammadde göstergeleri: FRED'den (St. Louis Fed) anahtarsız indirilir.
+# Seri kodunu fred.stlouisfed.org'da arayıp bulabilirsin. Kapatmak için: aktif: false
+emtia:
+  - seri: DCOILBRENTEU
+    ad: Brent petrol
+    birim: "$/varil"
+    siklik: günlük
+    aciklama: "ABD Enerji Bilgi İdaresi (EIA). Birkaç gün gecikmeli yayımlanır."
+  - seri: PRUBBUSDM
+    ad: Doğal kauçuk (IMF)
+    birim: "¢/lb"
+    siklik: aylık
+    aciklama: "IMF birincil emtia fiyatları, Singapur bazlı aylık ortalama. 1-2 ay gecikmeli yayımlanır."
+    donusum: cent_lb     # sitede $/ton ve bugünkü kurla TL/kg karşılığı da gösterilir
+  - seri: WPU07110224
+    ad: Sentetik kauçuk fiyat endeksi (ABD ÜFE)
+    birim: "endeks"
+    siklik: aylık
+    aciklama: "ABD üretici fiyat endeksi, SBR ve EPDM dahil. Yön göstergesi olarak kullanın."
+
+# Haberlerin sitede kaç gün tutulacağı
+arsiv_gun: 30

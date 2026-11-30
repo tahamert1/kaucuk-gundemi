@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.tmp
+.venv/
+venv/
+_site/
+.DS_Store
+_kurulum/
+.pytest_cache/
+.ruff_cache/
+# Yalnızca bu bilgisayarda: ilk görev metni (herkese açık depoya girmez)
+CLAUDE_CODE_PROMPT.md

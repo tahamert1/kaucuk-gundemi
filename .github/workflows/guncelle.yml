@@ -1,0 +1,119 @@
+name: Haberleri güncelle
+
+on:
+  schedule:
+    # Saatler UTC'dir. Türkiye saati = UTC + 3
+    - cron: "0 4 * * *"    # 07:00 TR
+    - cron: "15 14 * * *"  # 17:15 TR (TCMB kurları 15:30'dan sonra yayımlanır)
+  workflow_dispatch:        # Actions sekmesinden elle çalıştırmak için
+  push:                     # elle ekleme ya da ayar değişince hemen güncelle
+    branches: [main]
+    paths: [manuel.csv, kaynaklar.yaml, index.html, assets/**, scripts/**, kg/**]
+
+permissions:
+  contents: write   # data/ klasörünü depoya kaydetmek için
+  pages: write
+  id-token: write
+
+concurrency:
+  group: guncelle
+  cancel-in-progress: false
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Gerekli paketleri kur
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Betiği internetsiz dene (bozuk değişiklik yayına çıkmasın)
+        run: |
+          python -m pytest -q
+          python tests/fixtures_uret.py /tmp/ornek
+          python scripts/topla.py --demo --fixture /tmp/ornek --veri /tmp/deneme
+
+      - name: Haberleri ve kurları topla
+        env:
+          # Kod/ayar değişikliğiyle (push) tetiklenen çalışmalar Gemini kotasını harcamaz;
+          # o haberler sonraki zamanlanmış çalışmada yapay zekâ ile yeniden işlenir.
+          GEMINI_API_KEY: ${{ github.event_name != 'push' && secrets.GEMINI_API_KEY || '' }}
+          DEEPL_API_KEY: ${{ github.event_name != 'push' && secrets.DEEPL_API_KEY || '' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: python scripts/topla.py
+
+      - name: Veriyi depoya kaydet
+        run: |
+          git config user.name "kaucuk-gundemi-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --staged --quiet; then
+            echo "Değişiklik yok"
+          else
+            git commit -m "Veri güncellemesi $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git pull --rebase -X theirs origin main || { git rebase --abort 2>/dev/null; true; }
+            git push || { echo "Push başarısız"; echo "push" > /tmp/push_hatasi; }
+          fi
+
+      - name: Site dosyalarını hazırla
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -r assets _site/
+          cp -r data _site/
+          rm -f _site/data/gorulen.json
+          # yayında gerekmeyen ham alanları çıkar (dosya küçülür)
+          python - <<'PY'
+          import json
+          p = "_site/data/haberler.json"
+          d = json.load(open(p, encoding="utf-8"))
+          for h in d.get("haberler", []):
+              h.pop("ham_baslik", None); h.pop("ham_metin", None)
+          json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+          PY
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: yayin
+        uses: actions/deploy-pages@v5
+
+      # Ciddi sorun varsa çalıştırmayı kırmızı bitir: GitHub bakımcıya e-posta gönderir. Site yine de yayınlanmış olur.
+      # Kota dolması kırmızı sayılmaz (bakımcının yapacağı bir şey yok); 2 çalışma üst üste sürerse sayılır.
+      - name: Sorun kontrolü
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          from datetime import date, datetime
+          sorun = []
+          if os.path.exists("/tmp/push_hatasi"):
+              sorun.append("Veri depoya kaydedilemedi (git push başarısız).")
+          d = json.load(open("data/kaynak_durumu.json", encoding="utf-8"))
+          bozuk = [k["ad"] for k in d["kaynaklar"] if "48 saattir" in (k.get("uyari") or "")]
+          if bozuk:
+              sorun.append("48 saattir veri gelmeyen kaynaklar: " + ", ".join(bozuk))
+          yz = d.get("yz", {})
+          durum = yz.get("durum", "")
+          kalici = ("anahtar ya da istek reddedildi", "geçerli model yok", "yanıt biçimi hatalı")
+          if durum.startswith(kalici) or yz.get("ardisik_sorun", 0) >= 2:
+              sorun.append("Yapay zekâ: " + durum)
+          k = json.load(open("data/kurlar.json", encoding="utf-8"))
+          t = k.get("tcmb_tarih")
+          if not t or (date.today() - datetime.strptime(t, "%Y-%m-%d").date()).days > 7:
+              sorun.append(f"TCMB kurları 7 günden eski (son: {t or 'yok'}).")  # bayram tatilleri 6 güne çıkabilir
+          if sorun:
+              print("\n".join(sorun)); sys.exit(1)
+          print("Sorun yok")
+          PY
