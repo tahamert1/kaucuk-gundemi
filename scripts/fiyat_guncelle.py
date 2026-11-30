@@ -34,8 +34,8 @@ def main():
     a = p.parse_args()
 
     if a.parola_kaydet:
-        print("Şifreli dosya herkese açık depoda duracak: ilgisiz 4-5 kelimeden oluşan uzun bir parola seçin "
-              "(ör. biçim: kedi-vapur-limon-47-masa). Parola ekranda görünmez.")
+        print("Şifreli dosya herkese açık depoda duracak. Tahmin edilemeyen bir parola seçin: büyük/küçük harf, rakam ve "
+              "işaret karışık (ör. biçim: Kx7#mQ2v). Firma adı, yıl ya da sözlükteki kelimeler kolay kırılır. Parola ekranda görünmez.")
         p1 = getpass.getpass(f"Yeni fiyat parolası (en az {ozel.EN_KISA_PAROLA} karakter): ")
         if len(p1) < ozel.EN_KISA_PAROLA or p1 != getpass.getpass("Tekrar: "):
             sys.exit(f"Parolalar uyuşmuyor ya da {ozel.EN_KISA_PAROLA} karakterden kısa.")

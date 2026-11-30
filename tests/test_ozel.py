@@ -52,7 +52,7 @@ def test_guncelle_eski_gecmisle_birlestirir_ve_excel_depoya_girmez():
         ozel.guncelle(_excel({"S": [["Tarih", "SICOM"], [46353, 168.5], [46354, 169.0]]}), TANIM, "parola-123456")
         ozet = ozel.guncelle(_excel({"S": [["Tarih", "SICOM", "Platts"], [46354, 169.4], [46356, 170.0, 812]]}), TANIM, "parola-123456")
         veri = ozel.oku_sifreli("parola-123456")
-        with pytest.raises(ValueError, match="12 karakter"):
+        with pytest.raises(ValueError, match="8 karakter"):
             ozel.guncelle(_excel({"S": [["Tarih", "SICOM"], [46356, 1]]}), TANIM, "kisa")
         with pytest.raises(ValueError, match="bulunamadı"):
             ozel.guncelle(_excel({"S": [["Tarih", "Başka"], [46356, 1]]}), TANIM, "parola-123456")

@@ -249,7 +249,7 @@ function kilitFormuCiz(kapId, sonra) {
   kap.hidden = false;
   kap.innerHTML = `<form class="kilit-formu" autocomplete="off">
       <label for="${kapId}-p">Lisanslı fiyatlar için parola</label>
-      <div><input id="${kapId}-p" type="password" required minlength="12" autocomplete="current-password">
+      <div><input id="${kapId}-p" type="password" required minlength="8" autocomplete="current-password">
       <button type="submit" class="dugme">Aç</button> <button type="button" class="metin-dugme" data-kilit-iptal>Vazgeç</button></div>
       <p class="kilit-hata" role="alert" hidden></p>
       <p class="bilgi">ICIS, Platts ve SICOM fiyatları abonelikle gelen lisanslı verilerdir; yalnızca parolayı bilenler görebilir.

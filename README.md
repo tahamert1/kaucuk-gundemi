@@ -166,7 +166,7 @@ Depoda yalnızca **şifreli** bir dosya (`ozel/fiyatlar.json`) durur; sitede **p
 Excel'in kendisi depoya hiçbir zaman girmez (`.gitignore` engeller). Parolayı yalnızca yöneticilerle paylaş.
 
 **İlk kurulum (bir kez):**
-1. Bir parola belirle (en az 10 karakter) ve bu Mac'e kaydet: `python scripts/fiyat_guncelle.py --parola-kaydet`
+1. Tahmin edilemeyen bir parola belirle (en az 8 karakter; büyük/küçük harf, rakam ve işaret karışık; firma adı ya da yıl değil) ve bu Mac'e kaydet: `python scripts/fiyat_guncelle.py --parola-kaydet`
 2. Aynı parolayı GitHub'a ekle: depo > **Settings > Secrets and variables > Actions > New repository secret**,
    Name: `KG_FIYAT_PAROLA`. (Kontrol modülü lisanslı fiyatların eşik ve eskime kontrolü için kullanır; değerler hiçbir yere yazılmaz.)
 3. Parolayı 2-3 yöneticiye güvenli bir yoldan ilet (şirket içi mesaj; e-posta zincirinde bırakma).

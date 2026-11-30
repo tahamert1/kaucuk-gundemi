@@ -19,8 +19,8 @@ from kg import ortak
 from kg.emtia import XL, xlsx_sayfa
 from kg.ortak import iso
 
-TUR = 310_000                     # PBKDF2 tekrar sayısı (OWASP 2023 önerisi)
-EN_KISA_PAROLA = 12               # şifreli dosya herkese açık: kısa parola deneme-yanılmayla kırılabilir
+TUR = 600_000                     # PBKDF2-SHA256 tekrar sayısı (OWASP 2023 önerisi; kısa parolayı deneme-yanılmaya karşı yavaşlatır)
+EN_KISA_PAROLA = 8                # şifreli dosya herkese açık: tahmin edilebilir parola deneme-yanılmayla kırılabilir
 DOSYA = "ozel/fiyatlar.json"      # depoda şifreli dosya (data/ değil: data/ yalnızca iş akışının)
 ANAHTARLIK_SERVIS = "kaucuk-gundemi-fiyat"   # macOS Anahtar Zinciri kaydı (parolayı her seferinde yazmamak için)
 
