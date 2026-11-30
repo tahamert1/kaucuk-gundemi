@@ -164,7 +164,10 @@ kaynaklar:
     kaynak_turu: haber
     aktif: false   # 403 (Cloudflare engeli). Tire Business da bot engelli. Rubber News başlıkları Google'dan geliyor (yukarıda).
   # Eklenemeyenler (30.11.2026): ICIS (Google'da çoğu ücretli rapor sayfası), ECHA (403, bot engeli),
-  # TÜİK ve Eurostat (haber değil, sorgu ile çalışan veri portalları), Malezya Kauçuk Kurulu (JavaScript ile yükleniyor).
+  # TÜİK ve Eurostat (haber değil, sorgu ile çalışan veri portalları), Malezya Kauçuk Kurulu (JavaScript ile yükleniyor),
+  # ICIS bütadien/stiren (BDE/STY) ve Platts fiyatları (ücretli lisanslı veri; siteleri bot engelli; herkese açık
+  # sitede yayımlanmaları lisansa aykırı olur), SGX/SICOM günlük fiyatı (sayfa JavaScript, veri servisi 403).
+  # SICOM aylık: emtia > TSR20/RSS3 zaten SGX/SICOM en yakın vade aylık ortalamasıdır (Dünya Bankası açıklaması).
 
   # ---------- Kurumların duyuru ve rapor sayfaları (sayfa izleme) ----------
   # RSS'i olmayan sayfalarda yeni bağlantıları yakalar. İlk çalışmada mevcut bağlantılar yalnızca kaydedilir,

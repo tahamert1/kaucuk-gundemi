@@ -18,6 +18,9 @@ Maliyeti yok: GitHub (ücretsiz hesap) + Google Gemini API (ücretsiz katman) ku
 | TCMB kurları ve EUR/USD paritesi | Otomatik (TCMB), aylık ortalamalarla (eksik günler TCMB arşivinden tamamlanır) |
 | Dünya, Ekonomim, SunSirs | Otomatik, yalnızca başlık + bağlantı (telif) |
 | LinkedIn, giriş gerektiren forumlar | Elle (`manuel.csv` ya da Google Form); kullanım koşulları otomatik çekmeye izin vermiyor |
+| WDK (Alman Kauçuk Sanayii Birliği) | Basın bültenleri otomatik (Almanca, Türkçeye çevrilir). Konjonktür raporları ve hammadde bilgileri yalnızca üyelere açık |
+| SICOM | Aylık: sitedeki TSR20 ve RSS3, SGX/SICOM en yakın vade kontratının aylık ortalamasıdır. Günlük fiyat ücretsiz ve izinli bir kaynaktan alınamıyor; günlük yön ANRPC piyasa haberlerinden izlenir |
+| ICIS (bütadien, stiren), Platts | **Yok.** Ücretli lisanslı fiyat verisi; siteleri otomatik erişimi engelliyor ve herkese açık bir sitede yayımlanmaları lisansa aykırı olur. Bütadien arzını etkileyen gelişmeler Argus başlıklarından ve haberlerden izlenir |
 | Bilerek eklenmeyenler | Rubber Journal Asia (robots.txt tüm otomatik erişimi yasaklıyor), Tire Business, Tire Review, ECHA (bot engeli), ICIS (Google'daki başlıkları çoğunlukla ücretli rapor sayfaları), TÜİK ve Eurostat (haber değil, sorguyla çalışan veri portalları; aylık elle bakılır), Malezya Kauçuk Kurulu (sayfa JavaScript ile yükleniyor) |
 | Hammadde göstergeleri | **Kısmen.** Doğal kauçuk TSR20 ve RSS3 (Dünya Bankası, aylık, $/kg ve TL/kg), Brent (günlük), doğal kauçuk (IMF, aylık) ve ABD sentetik kauçuk üretici fiyat endeksi (aylık) FRED'den anahtarsız alınır; gecikmeli yayımlanır. Butadien ve günlük doğal kauçuk vadeli fiyatı için ücretsiz kaynak yok; bunlar haberlerden izlenir |
 
