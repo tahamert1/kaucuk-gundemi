@@ -93,6 +93,8 @@ jobs:
       # Kota dolması kırmızı sayılmaz (bakımcının yapacağı bir şey yok); 2 çalışma üst üste sürerse sayılır.
       - name: Sorun kontrolü
         if: always()
+        env:
+          OLAY: ${{ github.event_name }}
         run: |
           python - <<'PY'
           import json, os, sys
@@ -107,7 +109,8 @@ jobs:
           yz = d.get("yz", {})
           durum = yz.get("durum", "")
           kalici = ("anahtar ya da istek reddedildi", "geçerli model yok", "yanıt biçimi hatalı")
-          if durum.startswith(kalici) or yz.get("ardisik_sorun", 0) >= 2:
+          # push çalışmalarında Gemini bilerek kapalı: YZ maddesi yalnızca zamanlanmış/elle çalışmalarda kontrol edilir
+          if os.environ.get("OLAY") != "push" and (durum.startswith(kalici) or yz.get("ardisik_sorun", 0) >= 2):
               sorun.append("Yapay zekâ: " + durum)
           k = json.load(open("data/kurlar.json", encoding="utf-8"))
           t = k.get("tcmb_tarih")
