@@ -1,0 +1,159 @@
+{
+ "guncelleme": "2026-11-30T09:59:15Z",
+ "tcmb_tarih": "2026-11-27",
+ "hata": "",
+ "kurlar": [
+  {
+   "kod": "USD/TRY",
+   "ad": "ABD doları",
+   "deger": 50.6955,
+   "onceki": null,
+   "degisim_yuzde": null,
+   "seri": [
+    [
+     "2026-11-27",
+     50.6955
+    ]
+   ],
+   "ay": "2026-11",
+   "ay_ort": 50.6955,
+   "ay_bulten": 1,
+   "onceki_ay": "2026-10",
+   "onceki_ay_ort": null,
+   "onceki_ay_bulten": 0
+  },
+  {
+   "kod": "EUR/TRY",
+   "ad": "Euro",
+   "deger": 55.6058,
+   "onceki": null,
+   "degisim_yuzde": null,
+   "seri": [
+    [
+     "2026-11-27",
+     55.6058
+    ]
+   ],
+   "ay": "2026-11",
+   "ay_ort": 55.6058,
+   "ay_bulten": 1,
+   "onceki_ay": "2026-10",
+   "onceki_ay_ort": null,
+   "onceki_ay_bulten": 0
+  },
+  {
+   "kod": "EUR/USD",
+   "ad": "Euro / Dolar paritesi",
+   "deger": 1.096859,
+   "onceki": null,
+   "degisim_yuzde": null,
+   "seri": [
+    [
+     "2026-11-27",
+     1.096859
+    ]
+   ],
+   "ay": "2026-11",
+   "ay_ort": 1.0969,
+   "ay_bulten": 1,
+   "onceki_ay": "2026-10",
+   "onceki_ay_ort": null,
+   "onceki_ay_bulten": 0
+  },
+  {
+   "kod": "GBP/TRY",
+   "ad": "İngiliz sterlini",
+   "deger": 66.6556,
+   "onceki": null,
+   "degisim_yuzde": null,
+   "seri": [
+    [
+     "2026-11-27",
+     66.6556
+    ]
+   ],
+   "ay": "2026-11",
+   "ay_ort": 66.6556,
+   "ay_bulten": 1,
+   "onceki_ay": "2026-10",
+   "onceki_ay_ort": null,
+   "onceki_ay_bulten": 0
+  },
+  {
+   "kod": "CNY/TRY",
+   "ad": "Çin yuanı",
+   "deger": 7.6608,
+   "onceki": null,
+   "degisim_yuzde": null,
+   "seri": [
+    [
+     "2026-11-27",
+     7.6608
+    ]
+   ],
+   "ay": "2026-11",
+   "ay_ort": 7.6608,
+   "ay_bulten": 1,
+   "onceki_ay": "2026-10",
+   "onceki_ay_ort": null,
+   "onceki_ay_bulten": 0
+  },
+  {
+   "kod": "100 JPY/TRY",
+   "ad": "Japon yeni",
+   "deger": 31.8744,
+   "onceki": null,
+   "degisim_yuzde": null,
+   "seri": [
+    [
+     "2026-11-27",
+     31.8744
+    ]
+   ],
+   "ay": "2026-11",
+   "ay_ort": 31.8744,
+   "ay_bulten": 1,
+   "onceki_ay": "2026-10",
+   "onceki_ay_ort": null,
+   "onceki_ay_bulten": 0
+  }
+ ],
+ "gecmis": {
+  "USD": [
+   [
+    "2026-11-27",
+    50.6955
+   ]
+  ],
+  "EUR": [
+   [
+    "2026-11-27",
+    55.6058
+   ]
+  ],
+  "GBP": [
+   [
+    "2026-11-27",
+    66.6556
+   ]
+  ],
+  "JPY": [
+   [
+    "2026-11-27",
+    0.318744
+   ]
+  ],
+  "CNY": [
+   [
+    "2026-11-27",
+    7.6608
+   ]
+  ],
+  "EURUSD": [
+   [
+    "2026-11-27",
+    1.096859
+   ]
+  ]
+ }
+}
