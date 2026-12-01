@@ -74,6 +74,7 @@ code { background: var(--yuzey2); border: 1px solid var(--cizgi); padding: 0 5px
 .k .ad > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .k .ad small { font-weight: 500; color: var(--soluk); font-size: .8rem; white-space: nowrap; }
 .k .d { font-size: 1.75rem; font-weight: 600; margin: 6px 0 4px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.k .d small { font-family: var(--govde); font-size: .85rem; color: var(--soluk); font-weight: 500; margin-left: 6px; }
 .k .alt { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 26px; }
 .k .alt > span:last-child { font-size: .8rem; color: var(--soluk); white-space: nowrap; }
 .deg { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-size: .85rem; padding: 2px 9px; border-radius: 99px; white-space: nowrap;

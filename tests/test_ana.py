@@ -36,3 +36,13 @@ def test_turkce_google_5_gunluk_haber_alinir_ingilizce_rss_alinmaz():
     assert "https://ornek-ekonomi.example/ithalat" in urller
     assert "https://tyres.example/2026/price-rise" in urller
     assert "https://tyres.example/2026/old" not in urller and "https://wire.example/old" not in urller
+
+
+def test_kurlar_yalnizca_usd_eur_ve_parite():
+    veri = demo_calistir()
+    assert [k["kod"] for k in oku(veri, "kurlar.json")["kurlar"]] == ["USD/TRY", "EUR/TRY", "EUR/USD"]
+
+
+def test_lisansli_adlar_kullanicinin_yazimiyla():
+    sa = oku(demo_calistir(), "site_ayar.json")
+    assert [t["ad"] for t in sa["ozel_fiyatlar"]] == ["SICOM", "ICIS BDE", "ICIS STY", "PLATTS"]

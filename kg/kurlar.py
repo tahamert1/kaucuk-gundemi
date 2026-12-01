@@ -12,7 +12,7 @@ from kg import ortak
 from kg.ortak import iso, log
 
 TCMB_URL = "https://www.tcmb.gov.tr/kurlar/today.xml"
-KURLAR = [("USD", "ABD doları"), ("EUR", "Euro"), ("GBP", "İngiliz sterlini"), ("CNY", "Çin yuanı"), ("JPY", "Japon yeni")]
+KURLAR = [("USD", "ABD doları"), ("EUR", "Euro")]   # kullanıcı: USD ve EUR yeterli (01.12.2026); parite ayrıca hesaplanır
 
 
 ARSIV_URL = "https://www.tcmb.gov.tr/kurlar/{ay}/{gun}.xml"  # ör. 202611/27112026.xml (30.11.2026 canlı doğrulandı)
@@ -106,7 +106,7 @@ def kurlari_guncelle(eski: dict) -> dict:
 
     adlar = dict(KURLAR) | {"EURUSD": "Euro / Dolar paritesi"}
     gosterim = []
-    for kod in ["USD", "EUR", "EURUSD", "GBP", "CNY", "JPY"]:
+    for kod in ["USD", "EUR", "EURUSD"]:
         seri = gecmis.get(kod, [])
         if not seri:
             continue

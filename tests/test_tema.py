@@ -123,3 +123,10 @@ def test_gozden_gecirme_duzeltmeleri():
     # 3) menü vurgusu veri çizildikten sonra başlar
     js = (KOK / "assets" / "site.js").read_text(encoding="utf-8")
     assert "function bolumIzle(" in js and js.rindex("bolumIzle();") > js.index("listeyiYenile();\n  const q")
+
+
+def test_lisansli_kartta_ad_yanina_ek_yazi_yok():
+    js = (KOK / "assets" / "ortak.js").read_text(encoding="utf-8")
+    assert "function ozelAd(" in js            # gösterilen ad site_ayar tanımından (şifreli dosyadaki eski ad değil)
+    f = (KOK / "assets" / "fiyatlar.js").read_text(encoding="utf-8")
+    assert "ozelAd(" in f
