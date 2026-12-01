@@ -15,3 +15,6 @@ CLAUDE_CODE_PROMPT.md
 *.xls
 *.xlsm
 *.csv.bak
+
+# Tasarım taslakları (yerel)
+.superpowers/
