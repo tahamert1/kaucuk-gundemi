@@ -1,25 +1,40 @@
 {
- "guncelleme": "2026-12-01T06:00:39Z",
+ "guncelleme": "2026-12-01T11:13:38Z",
  "maddeler": [
   {
-   "metin": "Çin stoklarındaki düşüş kauçuk piyasasının yüksek kapanmasına yol açarken, 1,3-butadien fiyatları ise Kasım ayında arz ve talep dinamiklerinin aşağı yönlü baskısıyla gerilemiştir.",
+   "metin": "Çin depo stoklarındaki düşüşün etkisiyle kauçuk vadeli işlemleri toparlanarak piyasa günü yüksek seviyede tamamladı.",
    "haber_idleri": [
-    "3ce4cea950f2",
+    "422fcc27e001",
+    "3ce4cea950f2"
+   ]
+  },
+  {
+   "metin": "Sentetik kauçuk ana girdilerinden 1,3-bütadien ve stiren piyasalarında arz-talep dinamiklerinin etkisiyle fiyat gerilemeleri yaşandı.",
+   "haber_idleri": [
+    "7ac0da65945c",
     "70a4161e3dae"
    ]
   },
   {
-   "metin": "Lastik üreticileri artan maliyetler sebebiyle Aralık ayında zam planlarken, Çinli lastik üreticileri 1 Aralık itibarıyla fiyat artırmış ve Ocak ayı için yeni zam sinyali vermiştir.",
+   "metin": "Artan maliyetler gerekçesiyle onu aşkın Çinli üretici dahil olmak üzere lastik firmaları Aralık ayında fiyat artışlarına gitti.",
    "haber_idleri": [
     "35b38c79fbe7",
     "4e303d09bea7"
    ]
   },
   {
-   "metin": "AB'nin kompozit madde girdilerine yönelik önlem uygulama ihtimalinin sektöre yıkıcı etkileri olabileceği belirtilirken, AB ayrıca uygulama öncesinde EUDR bilgi sistemini güncellemiştir.",
+   "metin": "Ford'un Köln tesisindeki üretimi 2028 ortasına kadar sonlandırma kararı ve genel talep zayıflığı ile Çin rekabeti kauçuk tedarikçilerini baskılıyor.",
    "haber_idleri": [
-    "3793e15a21ff",
-    "66f516539b44"
+    "55e5703d10be",
+    "8f2f9669da99",
+    "13ce36ba6a95"
+   ]
+  },
+  {
+   "metin": "Avrupa Birliği'nin PET hammaddesi ve kompozit ürün ithalatına yönelik başlattığı koruma önlemi soruşturmalarının sektöre olumsuz yansımaları bekleniyor.",
+   "haber_idleri": [
+    "2b7618ccae28",
+    "3793e15a21ff"
    ]
   }
  ]
