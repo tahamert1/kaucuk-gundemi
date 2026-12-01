@@ -107,7 +107,9 @@ code { background: var(--yuzey2); border: 1px solid var(--cizgi); padding: 0 5px
 .kilit-kap { background: var(--kilit-zemin); border: 1px dashed var(--cizgi2); border-radius: 14px; padding: 14px 18px; margin-bottom: 14px; }
 .kilit-formu label { font-weight: 700; display: block; margin-bottom: 6px; }
 .kilit-formu > div { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.kilit-formu input { font: inherit; padding: 8px 12px; border: 1px solid var(--cizgi2); background: var(--yuzey); color: var(--metin); border-radius: 10px; min-width: 240px; min-height: 40px; }
+.kilit-formu input { font: inherit; padding: 8px 12px; border: 1px solid var(--cizgi2); background: var(--yuzey); color: var(--metin); border-radius: 10px; min-width: 260px; min-height: 44px; }
+.kilit-formu input:focus { border-color: var(--marka-cizgi); }
+.kilit-formu .dugme { min-height: 44px; }
 .kilit-formu .kilit-hata { color: var(--dus); font-weight: 700; margin: 6px 0 0; }
 .kilit-formu .bilgi { max-width: 80ch; }
 .kilit-cagri { background: var(--kilit-zemin); border: 1px dashed var(--cizgi2); border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; }
@@ -261,6 +263,9 @@ footer { padding: 24px 0 40px; margin-top: 30px; border-top: 1px solid var(--ciz
 .piyasa .donusum { font-size: .88rem; color: var(--metin2); margin-top: 2px; font-family: var(--sayi); }
 .piyasa .alt { font-size: .84rem; color: var(--soluk); line-height: 1.45; }
 .piyasa .hata { color: var(--dus); }
+.piyasa.yukari .grafik { color: var(--m-art); }
+.piyasa.asagi .grafik { color: var(--m-dus); }
+.piyasa .degisim { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
 .piyasa-ust { display: flex; align-items: center; gap: 14px; }
 .piyasa-not { font-size: .88rem; color: var(--soluk); margin: 12px 0 0; max-width: 110ch; }
 .ozel-kart { background: var(--kilit-zemin); }
@@ -280,6 +285,7 @@ footer { padding: 24px 0 40px; margin-top: 30px; border-top: 1px solid var(--ciz
 .ozel-tablo-kap .bilgi { font-size: .82rem; }
 
 /* ---------- duyarlı düzen ---------- */
+@media screen and (min-width: 1440px) { .piyasa-izgara { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media screen and (max-width: 1500px) { .ustblok, .altblok { grid-template-columns: minmax(0, 1fr) 360px; } }
 @media screen and (max-width: 1280px) { .kpi, .gosterge-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media screen and (max-width: 1100px) {

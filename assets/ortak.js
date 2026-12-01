@@ -111,11 +111,13 @@ function donusumSatiri(e, usdTry) {
   return `<div class="donusum">≈ ${sayi(usdKg * 1000, 0)} $/ton${usdTry ? `, ≈ ${sayi(usdKg * usdTry, 2)} TL/kg (bugünkü kurla)` : ""}</div>`;
 }
 
+const yonSinifi = d => d > 0 ? " yukari" : d < 0 ? " asagi" : "";
+
 function kurKarti(x) {
-  return `<div class="piyasa">
+  return `<div class="piyasa${yonSinifi(x.degisim_yuzde)}">
     <div class="ad"><span>${kacis(x.kod)}</span><span>${kacis(x.ad)}</span></div>
     <div class="deger">${sayi(x.deger, 4)}</div>
-    <div class="degisim">${yuzde(x.degisim_yuzde)}</div>
+    <div class="degisim">${degRozet(x.degisim_yuzde)} <span class="soluk-not">önceki bültene göre</span></div>
     ${grafik(donemSeri(x.seri), 4)}
     <div class="alt">${x.ay_ort != null ? `${ayAdi(x.ay)} (ay başından): ${sayi(x.ay_ort, 4)}${bultenNotu(x.ay_bulten)}` : ""}${x.onceki_ay_ort != null ? `<br>${ayAdi(x.onceki_ay)} ortalaması: ${sayi(x.onceki_ay_ort, 4)}${bultenNotu(x.onceki_ay_bulten)}` : ""}<br>Grafik: son ${Math.min(GRAFIK_GUN, (x.seri || []).length)} TCMB bülteni</div>
   </div>`;
@@ -123,10 +125,10 @@ function kurKarti(x) {
 
 function emtiaKarti(e, usdTry) {
   const aylik = e.siklik === "aylık";
-  return `<div class="piyasa">
+  return `<div class="piyasa${yonSinifi(e.degisim_yuzde)}">
     <div class="ad"><span>${kacis(e.ad)}</span><span>${aylik ? "aylık" : "günlük"}</span></div>
     <div class="deger">${sayi(e.deger, 2)}<small>${kacis(e.birim || "")}</small></div>
-    <div class="degisim">${yuzde(e.degisim_yuzde)} <span class="soluk-not">${aylik ? "önceki aya göre" : "önceki güne göre"}</span></div>
+    <div class="degisim">${degRozet(e.degisim_yuzde)} <span class="soluk-not">${aylik ? "önceki aya göre" : "önceki güne göre"}</span></div>
     ${donusumSatiri(e, usdTry)}
     ${grafik(donemSeri(e.seri_verisi, aylik), 2, aylik)}
     <div class="alt">Son veri: ${aylik ? ayAdi(e.tarih) : gunAdi(e.tarih)}${e.aciklama ? `<br>${kacis(e.aciklama)}` : ""}
@@ -135,11 +137,11 @@ function emtiaKarti(e, usdTry) {
 }
 
 function ozelKarti(s) {
-  const son = (s.seri || []).at(-1) || [], aylik = s.siklik === "aylık";
-  return `<div class="piyasa ozel-kart">
+  const son = (s.seri || []).at(-1) || [], aylik = s.siklik === "aylık", d = degisimHesapla(s.seri);
+  return `<div class="piyasa ozel-kart${yonSinifi(d)}">
     <div class="ad"><span>${kacis(s.ad)}</span><span>${kacis(s.siklik || "")} <span class="kilit-rozet" title="Lisanslı veri">${KILIT_SVG}<span class="gizli">Lisanslı veri</span></span></span></div>
     <div class="deger">${sayi(son[1], 2)}<small>${kacis(s.birim || "")}</small></div>
-    <div class="degisim">${yuzde(degisimHesapla(s.seri))} <span class="soluk-not">${aylik ? "önceki aya göre" : "önceki değere göre"}</span></div>
+    <div class="degisim">${degRozet(d)} <span class="soluk-not">${aylik ? "önceki aya göre" : "önceki değere göre"}</span></div>
     ${grafik(donemSeri(s.seri, aylik), 2, aylik)}
     <div class="alt">Son veri: ${aylik ? ayAdi(son[0]) : gunAdi(son[0])}${s.aciklama ? `<br>${kacis(s.aciklama)}` : ""}</div>
   </div>`;

@@ -64,3 +64,16 @@ def test_gundem_yapisi():
     assert "function sistemDurumuCiz(" in js and "function haberSatiri(" in js
     assert 'searchParams.get("q")' in js or "URLSearchParams" in js   # üst menü araması ?q= ile gelir
     assert ".map(haberSatiri)" not in js   # map sıra numarasını kisa parametresine geçirir
+
+
+def test_fiyatlar_yapisi():
+    html = (KOK / "fiyatlar.html").read_text(encoding="utf-8")
+    for k in ["anaGostergeler", "kurlar", "kurIzgara", "aylikOrtalama", "hammaddeler", "hammaddeIzgara", "lisansli",
+              "ozelKilit", "ozelDurum", "ozelIzgara", "ozelTablolar", "yazdir"]:
+        assert f'id="{k}"' in html, k
+    assert '<header class="ust">' in html
+    assert re.search(r'<a href="fiyatlar\.html" aria-current="page">Fiyatlar</a>', html)
+    assert 'class="kpi" id="anaGostergeler"' in html
+    css = (KOK / "assets" / "site.css").read_text(encoding="utf-8")
+    assert re.search(r"min-width:\s*1440px\)\s*\{\s*\.piyasa-izgara\s*\{\s*grid-template-columns:\s*repeat\(4", css)
+    assert re.search(r"\.kilit-formu input \{[^}]*min-height:\s*44px", css)
