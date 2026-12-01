@@ -103,3 +103,23 @@ def test_analiz_yapisi():
         p = _palet(tema)
         for i in range(1, 9):
             assert _oran(p[f"g{i}"], p["yuzey"]) >= 3, (tema, i, round(_oran(p[f"g{i}"], p["yuzey"]), 2))
+
+
+def test_gozden_gecirme_duzeltmeleri():
+    css = (KOK / "assets" / "tema.css").read_text(encoding="utf-8")
+    # 1) üst menü dar masaüstünde iki satıra iner (yatay taşma yok)
+    assert re.search(r"max-width:\s*1600px\)\s*\{[^@]*\.ust-ic\s*\{[^}]*flex-wrap:\s*wrap", css)
+    # 2) boş uyarı şeridi görünmez
+    assert ".uyari-serit:has(> span:empty)" in css
+    # 5) tema/boyut düğmelerinde odak çizgisi kırpılmaz
+    assert not re.search(r"\.tema, \.boyut \{[^}]*overflow:\s*hidden", css)
+    # 4) şirket adı herkese açık dosyalarda yok
+    for p in list((KOK / "assets").glob("*")) + [KOK / s for s in SAYFALAR]:
+        assert "Rekor" not in p.read_text(encoding="utf-8"), p.name
+    # 8) kayıtlı tema/boyut değeri doğrulanır
+    for s in SAYFALAR:
+        bas = (KOK / s).read_text(encoding="utf-8").split("</head>")[0]
+        assert "t==='koyu'||t==='acik'" in bas and "/^[123]$/" in bas, s
+    # 3) menü vurgusu veri çizildikten sonra başlar
+    js = (KOK / "assets" / "site.js").read_text(encoding="utf-8")
+    assert "function bolumIzle(" in js and js.rindex("bolumIzle();") > js.index("listeyiYenile();\n  const q")

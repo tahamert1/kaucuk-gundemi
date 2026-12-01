@@ -203,7 +203,7 @@ function anaGostergeleriCiz(kapId, siteAyar, kur, emtia, ozelVeri, zarfVar) {
     if (!g) return "";
     if (g.kilitli) {
       return `<div class="k kil">
-        <div class="ad"><span>${kacis(g.ad)}</span><small>${kacis(altYazi(g))}</small></div>
+        <div class="ad"><span title="${kacis(g.ad)}">${kacis(g.ad)}</span><small>${kacis(altYazi(g))}</small></div>
         <div class="d">${!KILIT.yuklendi ? "Yükleniyor…" : zarfVar
           ? `<button type="button" class="kilit-dugme" data-kilit-ac>${KILIT_SVG}Parola ile görüntüle</button>` : `${KILIT_SVG} Veri bekleniyor`}</div>
         <div class="alt"><span>Lisanslı veri</span></div>
@@ -211,7 +211,7 @@ function anaGostergeleriCiz(kapId, siteAyar, kur, emtia, ozelVeri, zarfVar) {
     }
     const yon = g.degisim > 0 ? " yukari" : g.degisim < 0 ? " asagi" : "";
     return `<div class="k${yon}${g.ozel ? " ozel" : ""}">
-      <div class="ad"><span>${kacis(g.ad)}${g.ozel ? ` <span class="kilit-rozet" title="Lisanslı veri">${KILIT_SVG}<span class="gizli">Lisanslı veri</span></span>` : ""}</span><small>${kacis(altYazi(g))}</small></div>
+      <div class="ad"><span title="${kacis(g.ad)}">${kacis(g.ad)}${g.ozel ? ` <span class="kilit-rozet" title="Lisanslı veri">${KILIT_SVG}<span class="gizli">Lisanslı veri</span></span>` : ""}</span><small>${kacis(altYazi(g))}</small></div>
       <div class="d sayi">${sayi(g.deger, g.ondalik)}</div>
       <div class="alt">${degRozet(g.degisim)}<span>${g.tarih ? kisaTarih(g.tarih, g.aylik) : ""}</span></div>
       ${grafik(donemSeri(g.seri, !!g.aylik), g.ondalik, !!g.aylik, 200, 38)}

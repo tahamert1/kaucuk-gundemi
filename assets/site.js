@@ -348,15 +348,23 @@ $("arama").addEventListener("input", e => { durum.arama = e.target.value; durum.
 $("izlemeFiltre").addEventListener("change", e => { durum.izleme = e.target.checked; durum.gosterilen = SAYFA; listeyiYenile(); });
 $("siralama").addEventListener("change", e => { durum.siralama = e.target.value; listeCiz(); });
 
-// gezinmede bulunulan bölümü işaretle
-if ("IntersectionObserver" in window) {
+// Üst menüde bulunulan bölümü işaretle (veri çizildikten sonra başlar; sayfa başında ya da hiçbir bölüm görünmezken "Gündem")
+function bolumIzle() {
   const linkler = [...document.querySelectorAll(".sek a")];
   const hedef = a => (a.getAttribute("href").split("#")[1] || (a.getAttribute("href") === "./" ? "gundem" : ""));
-  const gozlem = new IntersectionObserver(girdiler => girdiler.forEach(g => {
-    if (!g.isIntersecting) return;
-    linkler.forEach(a => { if (hedef(a) === g.target.id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-  }), { rootMargin: "-40% 0px -55% 0px" });
-  ["gundem", "konular", "tum", "kaynaklar"].forEach(id => $(id) && gozlem.observe($(id)));
+  const gorunen = new Set();
+  const isaretle = () => {
+    const id = window.scrollY < 200 ? "gundem" : ["kaynaklar", "tum", "konular", "gundem"].find(x => gorunen.has(x)) || "gundem";
+    linkler.forEach(a => { if (hedef(a) === id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  };
+  if ("IntersectionObserver" in window) {
+    const gozlem = new IntersectionObserver(girdiler => {
+      girdiler.forEach(g => { if (g.isIntersecting) gorunen.add(g.target.id); else gorunen.delete(g.target.id); });
+      isaretle();
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    ["gundem", "konular", "tum", "kaynaklar"].forEach(id => $(id) && gozlem.observe($(id)));
+  }
+  isaretle();
 }
 
 /* ================= BAŞLAT ================= */
@@ -382,6 +390,7 @@ if ("IntersectionObserver" in window) {
       <p>Site dosyadan (çift tıklayarak) açıldıysa tarayıcı veriyi okuyamaz; siteyi GitHub Pages adresinden açın.
       Kendi bilgisayarınızda denemek için klasörde <code>python -m http.server</code> çalıştırıp <code>http://localhost:8000</code> adresine gidin.
       İlk kurulumdaysanız GitHub'da Actions sekmesinden "Haberleri güncelle" iş akışını bir kez çalıştırın.</p></li>`;
+    bolumIzle();
     return;
   }
   HABERLER = deger(haber).haberler || [];
@@ -401,4 +410,5 @@ if ("IntersectionObserver" in window) {
   listeyiYenile();
   const q = new URLSearchParams(location.search).get("q");
   if (q) { $("ustArama").value = q; ustAramaUygula(q); }
+  bolumIzle();
 })();

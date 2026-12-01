@@ -1,7 +1,7 @@
 /* =============================================================
    Kauçuk Gündemi — tema: renk paletleri, yazı, üst menü (tüm sayfalar)
    Açık mod varsayılan; koyu mod <html data-tema="koyu">. Yazı boyutu <html data-boyut="1|2|3"> (17/19/21 px).
-   Renkler Rekor kurumsal renklerinden: turuncu #FF7600, koyu lacivert-antrasit #161920 / #2C313F.
+   Ana renkler: turuncu #FF7600, koyu lacivert-antrasit #161920 / #2C313F.
    Tüm metin çiftleri WCAG AA (>= 4,5:1) — tests/test_tema.py ölçer.
    ============================================================= */
 [data-tema="acik"] {
@@ -60,7 +60,7 @@ svg.ik { width: 1.1em; height: 1.1em; vertical-align: -.15em; stroke: currentCol
          padding: 0 13px; border-bottom: 3px solid transparent; margin-bottom: -3px; white-space: nowrap; transition: color .15s, background-color .15s; }
 .sek a:hover { color: var(--ust-yazi); background: var(--ust-hover); }
 .sek a[aria-current="page"], .sek a.etkin { color: #fff; border-bottom-color: var(--marka); }
-.ara { flex: 1; min-width: 160px; max-width: 380px; margin-left: auto; display: flex; align-items: center; gap: 8px;
+.ara { flex: 1; min-width: 140px; max-width: 380px; margin-left: auto; display: flex; align-items: center; gap: 8px;
        border: 1px solid var(--ust-cizgi); background: var(--ust-ara); border-radius: 10px; padding: 0 12px; color: var(--ust-soluk); }
 .ara input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ust-yazi); font: inherit; font-size: .92rem; padding: 10px 0; outline: none; }
 .ara input::placeholder { color: var(--ust-soluk); }
@@ -70,17 +70,27 @@ svg.ik { width: 1.1em; height: 1.1em; vertical-align: -.15em; stroke: currentCol
 .durum i { width: 9px; height: 9px; border-radius: 50%; background: #4ADE80; flex: none; box-shadow: 0 0 0 0 rgba(74,222,128,.5); animation: nabiz 2.4s infinite; }
 .durum.bayat i { background: #FBBF24; animation: none; }
 @keyframes nabiz { 70% { box-shadow: 0 0 0 7px rgba(74,222,128,0); } 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); } }
-.tema, .boyut { display: flex; border: 1px solid var(--ust-cizgi); border-radius: 10px; overflow: hidden; flex: none; }
+.tema, .boyut { display: flex; border: 1px solid var(--ust-cizgi); border-radius: 10px; flex: none; }
+.tema button:first-child, .boyut button:first-child { border-radius: 9px 0 0 9px; }
+.tema button:last-child, .boyut button:last-child { border-radius: 0 9px 9px 0; }
+.tema button:focus-visible, .boyut button:focus-visible { outline: 3px solid var(--ust-yazi); outline-offset: -3px; }
 .tema button, .boyut button { background: transparent; color: var(--ust-soluk); border: 0; padding: 0 11px; min-height: 38px; cursor: pointer;
        font-family: var(--baslik); font-weight: 600; font-size: .86rem; display: flex; align-items: center; gap: 6px; }
 .tema button + button, .boyut button + button { border-left: 1px solid var(--ust-cizgi); }
 .tema button:hover, .boyut button:hover { color: var(--ust-yazi); }
 .tema button[aria-pressed="true"], .boyut button[aria-pressed="true"] { background: var(--marka); color: var(--marka-ustu); }
 .uyari-serit { background: var(--dus-zemin); color: var(--dus); font-weight: 600; font-size: .92rem; }
-.uyari-serit:empty { display: none; }
+.uyari-serit:empty, .uyari-serit:has(> span:empty) { display: none; }
 .uyari-serit > span { display: block; max-width: 1760px; margin: 0 auto; padding: 9px 32px; }
 .uyari-serit a { color: inherit; }
-@media (max-width: 1180px) { .durum { display: none; } .sek a { padding: 0 9px; } }
+/* 1600 px altı: sekmeler ikinci satıra iner; tema düğmeleri yalnız simge (yatay taşma olmasın, A++ dahil) */
+@media (max-width: 1600px) {
+  .ust-ic { flex-wrap: wrap; row-gap: 0; padding-top: 8px; }
+  .sek { order: 3; width: 100%; min-height: 48px; overflow-x: auto; margin: 0 -13px; }
+  .tema button .tema-ad { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ara { max-width: 460px; }
+}
+@media (max-width: 1280px) { .durum { display: none; } }
 @media (max-width: 900px) {
   .ust-ic { flex-wrap: wrap; gap: 10px; padding: 8px 16px; }
   .sek { order: 3; width: 100%; overflow-x: auto; }
