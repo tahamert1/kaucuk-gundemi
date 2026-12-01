@@ -328,9 +328,11 @@ $("siralama").addEventListener("change", e => { durum.siralama = e.target.value;
 
 // gezinmede bulunulan bölümü işaretle
 if ("IntersectionObserver" in window) {
-  const linkler = [...document.querySelectorAll(".gezinme a")];
+  const linkler = [...document.querySelectorAll(".sek a")];
+  const hedef = a => (a.getAttribute("href").split("#")[1] || (a.getAttribute("href") === "./" ? "gundem" : ""));
   const gozlem = new IntersectionObserver(girdiler => girdiler.forEach(g => {
-    if (g.isIntersecting) linkler.forEach(a => a.classList.toggle("etkin", a.getAttribute("href") === "#" + g.target.id));
+    if (!g.isIntersecting) return;
+    linkler.forEach(a => { if (hedef(a) === g.target.id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   }), { rootMargin: "-40% 0px -55% 0px" });
   ["gundem", "konular", "tum", "kaynaklar"].forEach(id => $(id) && gozlem.observe($(id)));
 }
@@ -353,7 +355,7 @@ if ("IntersectionObserver" in window) {
   kaynakCiz(deger(kaynak));
 
   if (!deger(haber)) {
-    $("guncellemeBilgisi").textContent = "Veriler yüklenemedi.";
+    durumYaz("Veriler yüklenemedi", "Haber verisi yüklenemedi.", true);
     $("manset").innerHTML = `<div class="hata-kutu"><h4>Haber verisi yüklenemedi</h4>
       <p>Site dosyadan (çift tıklayarak) açıldıysa tarayıcı veriyi okuyamaz; siteyi GitHub Pages adresinden açın.
       Kendi bilgisayarınızda denemek için klasörde <code>python -m http.server</code> çalıştırıp <code>http://localhost:8000</code> adresine gidin.
@@ -366,10 +368,9 @@ if ("IntersectionObserver" in window) {
   // pazartesi sabahı cuma akşamından beri geçen süre (en fazla ~62 saat) normaldir.
   const gun = new Date().getDay(), sinirSaat = (gun === 6 || gun === 0 || (gun === 1 && new Date().getHours() < 9)) ? 70 : 16;
   if (saat > sinirSaat) {
-    document.querySelector(".durum-cubugu").classList.add("bayat");
-    $("guncellemeBilgisi").textContent = `Dikkat: site ${Math.floor(saat)} saattir güncellenmedi (son güncelleme ${tarihSaat(deger(haber).guncelleme)}). Haberler eski olabilir.`;
+    durumYaz(`${Math.floor(saat)} saattir güncellenmedi`, `Dikkat: site ${Math.floor(saat)} saattir güncellenmedi (son güncelleme ${tarihSaat(deger(haber).guncelleme)}). Haberler eski olabilir.`, true);
   } else {
-    $("guncellemeBilgisi").textContent = `Son güncelleme: ${tarihSaat(deger(haber).guncelleme)}. Hafta içi her gün 07:00, 12:00 ve 17:00 civarında kendiliğinden güncellenir.`;
+    durumYaz(`Güncel · ${tarihSaat(deger(haber).guncelleme)}`, `Son güncelleme: ${tarihSaat(deger(haber).guncelleme)}. Hafta içi her gün 07:00, 12:00 ve 17:00 civarında kendiliğinden güncellenir.`);
   }
   gundemCiz();
   kelimeCiz();

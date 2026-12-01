@@ -48,7 +48,7 @@ function ozelCiz() {
     return;
   }
   if (!KILIT.veri) {
-    $("ozelDurum").innerHTML = `<div class="kilit-cagri"><p>🔒 ${tanimlar.map(t => kacis(t.ad)).join(", ") || "Lisanslı fiyatlar"}
+    $("ozelDurum").innerHTML = `<div class="kilit-cagri"><p>${KILIT_SVG} ${tanimlar.map(t => kacis(t.ad)).join(", ") || "Lisanslı fiyatlar"}
       abonelikle gelen lisanslı verilerdir ve yalnızca parolayla görüntülenir.</p>
       <button type="button" class="dugme" data-kilit-ac>Parola ile görüntüle</button></div>`;
     $("ozelIzgara").innerHTML = ""; $("ozelTablolar").innerHTML = "";
@@ -90,12 +90,12 @@ document.addEventListener("click", e => {
   await ozelZarfYukle(V.siteAyar);
   if (KILIT.zarf) await kayitliAnahtarlaAc();
   ciz();
-  $("guncellemeBilgisi").textContent = V.kur && V.kur.guncelleme
-    ? `Son güncelleme: ${tarihSaat(V.kur.guncelleme)}. Hafta içi her gün 07:00, 12:00 ve 17:00 civarında kendiliğinden güncellenir.`
-    : "Veriler yüklenemedi.";
+  if (V.kur && V.kur.guncelleme) durumYaz(`Güncel · ${tarihSaat(V.kur.guncelleme)}`,
+    `Son güncelleme: ${tarihSaat(V.kur.guncelleme)}. Hafta içi her gün 07:00, 12:00 ve 17:00 civarında kendiliğinden güncellenir.`);
+  else durumYaz("Veriler yüklenemedi", "Kur verisi yüklenemedi.", true);
   $("piyasaNot").textContent = "Kurlar TCMB'nin gösterge niteliğindeki döviz satış kurlarıdır; değişim bir önceki bültene göredir. " +
     "EUR/USD, TCMB euro ve dolar satış kurlarından hesaplanır. Aylık ortalamalar TCMB bültenlerinden hesaplanır (eksik günler TCMB arşivinden tamamlanır). " +
     "Hammadde göstergeleri Dünya Bankası (Pink Sheet) ve FRED'den alınır ve kaynağına göre gecikmeli yayımlanır; yön göstergesi olarak kullanın. " +
     "TSR20 ve RSS3, SGX/SICOM en yakın vade kontratının aylık ortalamasıdır. TL/kg karşılıkları bugünkü dolar kuruyla hesaplanan yaklaşık değerlerdir. " +
-    "Lisanslı fiyatlar (🔒) şirket aboneliğinden gelir, parolayla görüntülenir ve paylaşılmamalıdır.";
+    "Lisanslı fiyatlar (kilit simgeli) şirket aboneliğinden gelir, parolayla görüntülenir ve paylaşılmamalıdır.";
 })();

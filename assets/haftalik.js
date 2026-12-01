@@ -112,7 +112,9 @@ async function basla() {
   const [haber, kur, emtia] = await Promise.allSettled(["haberler.json", "kurlar.json", "emtia.json"].map(getir));
   const deger = s => s.status === "fulfilled" ? s.value : null;
   const hb = deger(haber);
-  if (!hb) { $("hBilgi").textContent = "Haber verisi yüklenemedi."; return; }
+  const durum = $("guncellemeBilgisi");
+  if (!hb) { $("hBilgi").textContent = "Haber verisi yüklenemedi."; if (durum) durum.textContent = "Veriler yüklenemedi"; return; }
+  if (durum) durum.textContent = "Güncel · " + new Date(hb.guncelleme).toLocaleString("tr-TR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
   const haberler = hb.haberler || [];
   gelismeler(haberler, simdi);
   denge(haberler, simdi);

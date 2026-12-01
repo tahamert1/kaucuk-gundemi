@@ -1,0 +1,49 @@
+"""Arayüz: tema paletleri (WCAG AA kontrast), sayfaların ortak tema bağlantıları, ikon kuralları."""
+import re
+from pathlib import Path
+
+KOK = Path(__file__).resolve().parent.parent
+SAYFALAR = ["index.html", "fiyatlar.html", "haftalik.html"]
+
+
+def _palet(tema: str) -> dict[str, str]:
+    css = (KOK / "assets" / "tema.css").read_text(encoding="utf-8")
+    m = re.search(r'\[data-tema="%s"\]\s*\{(.*?)\}' % tema, css, re.S)
+    assert m, f"{tema} paleti yok"
+    return dict(re.findall(r"--([a-z0-9-]+)\s*:\s*(#[0-9A-Fa-f]{6})", m.group(1)))
+
+
+def _oran(a: str, b: str) -> float:
+    def L(h):
+        c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        c = [x / 12.92 if x <= 0.03928 else ((x + .055) / 1.055) ** 2.4 for x in c]
+        return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
+    return (max(L(a), L(b)) + .05) / (min(L(a), L(b)) + .05)
+
+
+METIN_CIFTLERI = [("metin", "zemin"), ("metin2", "yuzey"), ("soluk", "zemin"), ("soluk", "kilit-zemin"),
+                  ("marka-yazi", "yuzey"), ("marka-yazi", "marka-zemin"), ("ust-yazi", "ust"), ("ust-soluk", "ust"),
+                  ("ozet-yazi", "ozet-zemin"), ("ozet-etiket", "ozet-zemin"), ("m-art", "yuzey"), ("m-dus", "yuzey"),
+                  ("t-art", "yuzey"), ("t-dus", "yuzey"), ("art", "art-zemin"), ("dus", "dus-zemin")]
+
+
+def test_tema_paletleri_aa_kontrast():
+    for tema in ("acik", "koyu"):
+        p = _palet(tema)
+        for a, b in METIN_CIFTLERI:
+            assert _oran(p[a], p[b]) >= 4.5, (tema, a, b, round(_oran(p[a], p[b]), 2))
+        assert _oran(p["marka-cizgi"], p["yuzey"]) >= 3, (tema, "marka-cizgi")
+
+
+def test_sayfalar_tema_baglantilari():
+    for s in SAYFALAR:
+        html = (KOK / s).read_text(encoding="utf-8")
+        bas = html.split("</head>")[0]
+        assert "assets/tema.css?v=SURUM" in bas and "assets/tema.js?v=SURUM" in html, s
+        assert "kg_tema" in bas and "prefers-color-scheme" in bas, s   # boyamadan önce tema
+        assert re.search(r'class="tema"[^>]*aria-label=', html) and re.search(r'class="boyut"[^>]*aria-label=', html), s
+
+
+def test_emoji_ikon_yok():
+    for p in list((KOK / "assets").glob("*.js")) + [KOK / s for s in SAYFALAR]:
+        assert "🔒" not in p.read_text(encoding="utf-8"), p.name

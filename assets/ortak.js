@@ -4,6 +4,16 @@
    Şifre biçimi kg/ozel.py ile aynıdır: PBKDF2-SHA256 -> AES-GCM-256.
    ============================================================= */
 "use strict";
+/* Üst menüdeki güncelleme durumu: kısa metin görünür, uzun açıklama ipucu ve ekran okuyucu için */
+function durumYaz(kisa, uzun, bayat = false) {
+  const el = document.getElementById("guncellemeBilgisi");
+  if (!el) return;
+  el.textContent = kisa;
+  el.title = uzun || kisa;
+  el.setAttribute("aria-label", uzun || kisa);
+  el.parentElement.classList.toggle("bayat", bayat);
+}
+const KILIT_SVG = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 
 const GUN = 864e5;
 const $ = id => document.getElementById(id);
@@ -124,7 +134,7 @@ function emtiaKarti(e, usdTry) {
 function ozelKarti(s) {
   const son = (s.seri || []).at(-1) || [], aylik = s.siklik === "aylık";
   return `<div class="piyasa ozel-kart">
-    <div class="ad"><span>${kacis(s.ad)}</span><span>${kacis(s.siklik || "")} <span class="kilit-rozet" title="Lisanslı veri">🔒</span></span></div>
+    <div class="ad"><span>${kacis(s.ad)}</span><span>${kacis(s.siklik || "")} <span class="kilit-rozet" title="Lisanslı veri">${KILIT_SVG}<span class="gizli">Lisanslı veri</span></span></span></div>
     <div class="deger">${sayi(son[1], 2)}<small>${kacis(s.birim || "")}</small></div>
     <div class="degisim">${yuzde(degisimHesapla(s.seri))} <span class="soluk-not">${aylik ? "önceki aya göre" : "önceki değere göre"}</span></div>
     ${grafik(donemSeri(s.seri, aylik), 2, aylik)}
@@ -143,7 +153,7 @@ function ozelTabloCiz(t) {
     return `<td${renkli.has(i) ? ` class="${v > 0 ? "artis" : v < 0 ? "dusus" : ""}"` : ""}>${renkli.has(i) && v > 0 ? "+" : ""}${metin}</td>`;
   };
   return `<div class="ozel-tablo-kap">
-    <h3>${kacis(t.ad)} <span class="kilit-rozet" title="Lisanslı veri">🔒</span>${t.birim ? ` <small>${kacis(t.birim)}</small>` : ""}</h3>
+    <h3>${kacis(t.ad)} <span class="kilit-rozet" title="Lisanslı veri">${KILIT_SVG}<span class="gizli">Lisanslı veri</span></span>${t.birim ? ` <small>${kacis(t.birim)}</small>` : ""}</h3>
     <div class="tablo-kaydir"><table class="ozel-tablo">
       <thead><tr>${t.sutunlar.map((s, i) => `<th scope="col"${i ? "" : ' class="sol"'}>${kacis(s)}</th>`).join("")}</tr></thead>
       <tbody>${(t.satirlar || []).map(r => `<tr${vurgulu.has(r[0]) ? ' class="vurgulu"' : ""}>${r.map(hucre).join("")}</tr>`).join("")}</tbody>
@@ -178,13 +188,13 @@ function anaGostergeleriCiz(kapId, siteAyar, kur, emtia, ozelVeri, zarfVar) {
     if (g.kilitli) {
       return `<div class="gosterge kilitli">
         <div class="g-ad">${kacis(g.ad)}</div>
-        <div class="g-deger">🔒</div>
+        <div class="g-deger kilitli">${KILIT_SVG}<span class="gizli">Kilitli</span></div>
         <div class="g-alt">${!KILIT.yuklendi ? "Yükleniyor…" : zarfVar
           ? `<button type="button" class="metin-dugme" data-kilit-ac>Parola ile görüntüle</button>` : "Veri bekleniyor"}</div>
       </div>`;
     }
     return `<div class="gosterge${g.ozel ? " ozel" : ""}">
-      <div class="g-ad">${kacis(g.ad)}${g.ozel ? ' <span class="kilit-rozet" title="Lisanslı veri">🔒</span>' : ""}</div>
+      <div class="g-ad">${kacis(g.ad)}${g.ozel ? ` <span class="kilit-rozet" title="Lisanslı veri">${KILIT_SVG}<span class="gizli">Lisanslı veri</span></span>` : ""}</div>
       <div class="g-deger">${sayi(g.deger, g.ondalik)}<small>${kacis(g.birim || "")}</small></div>
       <div class="g-alt">${yuzde(g.degisim)} <span class="soluk-not">${g.tarih ? (g.aylik ? ayAdi(g.tarih) : gunAdi(g.tarih)) : ""}</span></div>
       ${grafik((g.seri || []).slice(g.aylik ? -12 : -30), g.ondalik, !!g.aylik, 200, 36)}
