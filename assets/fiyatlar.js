@@ -83,7 +83,7 @@ document.addEventListener("click", e => {
   const bugun = new Date();
   $("tarih").innerHTML = `<strong>${bugun.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })}</strong>` +
     bugun.toLocaleDateString("tr-TR", { weekday: "long" });
-  document.querySelectorAll("[data-grafik-gun]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.grafikGun === String(GRAFIK_GUN))));
+  donemDugmeleri();
   const [kur, emtia, siteAyar] = await Promise.allSettled(["kurlar.json", "emtia.json", "site_ayar.json"].map(jsonGetir));
   const deger = s => s.status === "fulfilled" ? s.value : null;
   Object.assign(V, { kur: deger(kur), emtia: deger(emtia), siteAyar: deger(siteAyar) });

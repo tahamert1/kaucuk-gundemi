@@ -28,65 +28,68 @@ h.dataset.tema=t||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)')
 </div></header>
 <div class="uyari-serit" role="alert"><span id="uyariBilgisi"></span></div>
 
-<div class="sarmal">
-  <header class="kunye-ust">
-    <div>
-      <h1>Kauçuk Gündemi</h1>
-      <p>Kauçuk sektörünü etkileyen günlük gelişmeler: hammadde, petrokimya, müşteri sektörleri, mevzuat, kur ve piyasalar.</p>
-    </div>
-    <div class="kunye-arac">
-      <div class="tarih" id="tarih"></div>
+<main class="sarmal govde" id="icerik" tabindex="-1">
+
+  <!-- ===================== SELAM ===================== -->
+  <div class="selam">
+    <h1 id="selamBaslik">Kauçuk Gündemi</h1>
+    <p id="selamBilgi"></p>
+    <div class="selam-arac">
+      <div class="donem-sec" role="group" aria-label="Grafik dönemi">
+        <button type="button" data-grafik-gun="30" aria-pressed="true">30 gün</button>
+        <button type="button" data-grafik-gun="90" aria-pressed="false">90 gün</button>
+      </div>
       <button type="button" class="dugme" id="yazdir"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>Yazdır / PDF</button>
     </div>
-  </header>
-</div>
+  </div>
 
-<main class="sarmal" id="icerik" tabindex="-1">
-
-  <!-- ===================== ANA GÖSTERGELER ===================== -->
-  <section class="bolum gostergeler-bolum" id="gostergeler" aria-labelledby="gosterge-baslik">
-    <div class="bolum-baslik">
-      <h2 id="gosterge-baslik">Ana göstergeler</h2>
-      <p><span id="gostergeTarih"></span> · <button type="button" class="metin-dugme" id="gostergeKilitKapat" hidden>Kilitle</button>
-        <a href="fiyatlar.html">Tüm fiyatlar →</a></p>
+  <!-- ===================== ÜST BLOK: GÖSTERGELER + GÜNÜN ÖZETİ ===================== -->
+  <section class="ustblok" id="gostergeler" aria-labelledby="gosterge-baslik">
+    <div>
+      <div class="blok-bas">
+        <h2 id="gosterge-baslik">Ana göstergeler</h2>
+        <span class="s" id="gostergeTarih"></span>
+        <button type="button" class="metin-dugme" id="gostergeKilitKapat" hidden>Kilitle</button>
+        <a class="git" href="fiyatlar.html">Tüm fiyatlar →</a>
+      </div>
+      <div class="kilit-kap" id="gostergeKilit" hidden></div>
+      <div class="kpi" id="anaGostergeler"></div>
     </div>
-    <div class="kilit-kap" id="gostergeKilit" hidden></div>
-    <div class="gosterge-izgara" id="anaGostergeler"></div>
+    <aside class="ozet" id="ozetKutu" aria-labelledby="ozet-baslik" hidden>
+      <div class="et"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><span id="ozetBilgi">Günün özeti</span></div>
+      <h2 id="ozet-baslik">Bugün öne çıkanlar</h2>
+      <ol class="ozet-listesi" id="ozetListesi"></ol>
+      <p class="yz-not">Yapay zekâ ile hazırlandı; kaynakları açıp kontrol edin.</p>
+    </aside>
   </section>
 
-  <!-- ===================== GÜNDEM ===================== -->
-  <section class="bolum" id="gundem" aria-labelledby="gundem-baslik">
-    <div class="bolum-baslik">
-      <h2 id="gundem-baslik">Gündem</h2>
-      <p>Son 36 saatin en etkili gelişmeleri</p>
-    </div>
-    <div class="gundem">
-      <div>
-        <article class="manset" id="manset"></article>
-        <div class="ikincil" id="ikincil"></div>
-        <div class="diger" id="digerKap" hidden>
-          <h3>Diğer önemli gelişmeler</h3>
-          <ul id="diger"></ul>
-        </div>
+  <!-- ===================== ALT BLOK: GÜNDEM + YAN SÜTUN ===================== -->
+  <section class="altblok" id="gundem" aria-labelledby="gundem-baslik">
+    <div class="kart">
+      <div class="kart-bas">
+        <h2 id="gundem-baslik">Gündem</h2><span class="s">Son 7 gün · etkiye göre</span>
+        <div class="filtre" id="gundemFiltre" role="group" aria-label="Gündem filtresi"></div>
       </div>
-      <aside class="yan">
-        <div class="kutu" id="ozetKutu" hidden>
-          <h3>Günün özeti</h3>
-          <p class="bilgi" id="ozetBilgi"></p>
-          <ul class="ozet-listesi" id="ozetListesi"></ul>
-        </div>
-        <div class="kutu">
-          <h3>Etki dengesi</h3>
-          <p class="bilgi">Son 7 günün haber sayısı, etki yönüne göre (yönleri yapay zekâ belirler). Bir satıra tıklayınca o haberler listelenir.</p>
+      <ul class="haberler gundem-liste" id="haberGundem"></ul>
+      <div class="kart-alt"><a class="git" href="#tum">Tüm haberler →</a></div>
+    </div>
+    <div class="yanlar">
+      <section class="kart" aria-labelledby="denge-baslik">
+        <div class="kart-bas"><h2 id="denge-baslik">Etki dengesi</h2><span class="s">Son 7 gün</span></div>
+        <div class="ic">
           <ul class="denge-dikey" id="dengeDikey"></ul>
           <p class="bilgi" id="dengeNot" hidden></p>
+          <p class="bilgi">Yönleri yapay zekâ belirler. Bir satıra tıklayınca o haberler listelenir.</p>
         </div>
-        <div class="kutu" id="kelimeKutu" hidden>
-          <h3>Gündemdeki kelimeler</h3>
-          <p class="bilgi">İzleme listesindeki kelimelerin son 7 günde geçtiği haber sayısı</p>
-          <div class="kelimeler" id="kelimeler"></div>
-        </div>
-      </aside>
+      </section>
+      <section class="kart" id="kelimeKutu" aria-labelledby="kelime-baslik" hidden>
+        <div class="kart-bas"><h2 id="kelime-baslik">Gündemdeki kelimeler</h2><span class="s">7 gün</span></div>
+        <div class="ic"><div class="kelimeler" id="kelimeler"></div></div>
+      </section>
+      <section class="kart" aria-labelledby="sistem-baslik">
+        <div class="kart-bas"><h2 id="sistem-baslik">Sistem durumu</h2><a class="git" href="#kaynaklar">Ayrıntı</a></div>
+        <div class="ic"><ul class="saglik" id="sistemDurumu"></ul></div>
+      </section>
     </div>
   </section>
 
@@ -136,7 +139,7 @@ h.dataset.tema=t||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)')
           <ul class="secenekler" id="filtreEtki"></ul>
         </div>
       </aside>
-      <div>
+      <div class="kart liste-kart">
         <div class="liste-ust">
           <p id="sonucSayisi" aria-live="polite"></p>
           <label><span class="gizli">Sırala</span>

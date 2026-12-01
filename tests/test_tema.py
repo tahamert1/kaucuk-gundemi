@@ -47,3 +47,20 @@ def test_sayfalar_tema_baglantilari():
 def test_emoji_ikon_yok():
     for p in list((KOK / "assets").glob("*.js")) + [KOK / s for s in SAYFALAR]:
         assert "🔒" not in p.read_text(encoding="utf-8"), p.name
+
+
+def test_gundem_yapisi():
+    html = (KOK / "index.html").read_text(encoding="utf-8")
+    kimlikler = ["anaGostergeler", "ozetKutu", "ozetListesi", "haberGundem", "gundemFiltre", "dengeDikey", "kelimeler",
+                 "sistemDurumu", "konuIzgara", "tum", "filtreDonem", "filtreYon", "filtreKategori", "filtreKaynak",
+                 "filtreEtki", "arama", "izlemeFiltre", "siralama", "haberler", "dahaFazla", "kaynakDurumu", "selamBilgi"]
+    for k in kimlikler:
+        assert f'id="{k}"' in html, k
+    for eski in ("manset", "ikincil", "digerKap"):
+        assert f'id="{eski}"' not in html, eski
+    css = (KOK / "assets" / "site.css").read_text(encoding="utf-8")
+    assert "Archivo" not in css and "font-stretch" not in css
+    js = (KOK / "assets" / "site.js").read_text(encoding="utf-8")
+    assert "function sistemDurumuCiz(" in js and "function haberSatiri(" in js
+    assert 'searchParams.get("q")' in js or "URLSearchParams" in js   # üst menü araması ?q= ile gelir
+    assert ".map(haberSatiri)" not in js   # map sıra numarasını kisa parametresine geçirir
