@@ -4,6 +4,16 @@
    Şifre biçimi kg/ozel.py ile aynıdır: PBKDF2-SHA256 -> AES-GCM-256.
    ============================================================= */
 "use strict";
+/* Üst menüdeki güncelleme durumu: kısa metin görünür, uzun açıklama ipucu ve ekran okuyucu için */
+function durumYaz(kisa, uzun, bayat = false) {
+  const el = document.getElementById("guncellemeBilgisi");
+  if (!el) return;
+  el.textContent = kisa;
+  el.title = uzun || kisa;
+  el.setAttribute("aria-label", uzun || kisa);
+  el.parentElement.classList.toggle("bayat", bayat);
+}
+const KILIT_SVG = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 
 const GUN = 864e5;
 const $ = id => document.getElementById(id);
@@ -42,7 +52,7 @@ function grafik(seri, ondalik = 2, aylik = false, w = 300, h = 56) {
   const ozet = `${etiket(seri[0][0])} – ${etiket(seri.at(-1)[0])}: en düşük ${sayi(en, ondalik)}, en yüksek ${sayi(ust, ondalik)}, son ${sayi(v.at(-1), ondalik)}. Ok tuşlarıyla noktalar arasında gezinin.`;
   return `<div class="grafik" data-grafik="${no}" tabindex="0" role="img" aria-label="${kacis(ozet)}">
     <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
-      <polyline points="${p}" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+      <polyline points="${p}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
       <line class="imlec" x1="0" x2="0" y1="0" y2="${h}" vector-effect="non-scaling-stroke" visibility="hidden"/></svg>
     <span class="nokta" hidden></span><span class="ipucu" aria-live="polite" hidden></span></div>`;
 }
@@ -86,6 +96,9 @@ function grafikOlaylari(kap) {
 
 // Seçilen döneme göre seri: günlük seriler son N gözlem, aylık seriler 30 günde 12 ay, 90 günde 24 ay
 const donemSeri = (seri, aylik) => (seri || []).slice(-(aylik ? (GRAFIK_GUN === 30 ? 12 : 24) : GRAFIK_GUN));
+function donemDugmeleri() {
+  document.querySelectorAll("[data-grafik-gun]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.grafikGun === String(GRAFIK_GUN))));
+}
 const degisimHesapla = seri => (seri && seri.length > 1 && seri.at(-2)[1]) ? (seri.at(-1)[1] / seri.at(-2)[1] - 1) * 100 : null;
 
 /* ================= KARTLAR ================= */
@@ -98,11 +111,13 @@ function donusumSatiri(e, usdTry) {
   return `<div class="donusum">≈ ${sayi(usdKg * 1000, 0)} $/ton${usdTry ? `, ≈ ${sayi(usdKg * usdTry, 2)} TL/kg (bugünkü kurla)` : ""}</div>`;
 }
 
+const yonSinifi = d => d > 0 ? " yukari" : d < 0 ? " asagi" : "";
+
 function kurKarti(x) {
-  return `<div class="piyasa">
+  return `<div class="piyasa${yonSinifi(x.degisim_yuzde)}">
     <div class="ad"><span>${kacis(x.kod)}</span><span>${kacis(x.ad)}</span></div>
     <div class="deger">${sayi(x.deger, 4)}</div>
-    <div class="degisim">${yuzde(x.degisim_yuzde)}</div>
+    <div class="degisim">${degRozet(x.degisim_yuzde)} <span class="soluk-not">önceki bültene göre</span></div>
     ${grafik(donemSeri(x.seri), 4)}
     <div class="alt">${x.ay_ort != null ? `${ayAdi(x.ay)} (ay başından): ${sayi(x.ay_ort, 4)}${bultenNotu(x.ay_bulten)}` : ""}${x.onceki_ay_ort != null ? `<br>${ayAdi(x.onceki_ay)} ortalaması: ${sayi(x.onceki_ay_ort, 4)}${bultenNotu(x.onceki_ay_bulten)}` : ""}<br>Grafik: son ${Math.min(GRAFIK_GUN, (x.seri || []).length)} TCMB bülteni</div>
   </div>`;
@@ -110,10 +125,10 @@ function kurKarti(x) {
 
 function emtiaKarti(e, usdTry) {
   const aylik = e.siklik === "aylık";
-  return `<div class="piyasa">
+  return `<div class="piyasa${yonSinifi(e.degisim_yuzde)}">
     <div class="ad"><span>${kacis(e.ad)}</span><span>${aylik ? "aylık" : "günlük"}</span></div>
     <div class="deger">${sayi(e.deger, 2)}<small>${kacis(e.birim || "")}</small></div>
-    <div class="degisim">${yuzde(e.degisim_yuzde)} <span class="soluk-not">${aylik ? "önceki aya göre" : "önceki güne göre"}</span></div>
+    <div class="degisim">${degRozet(e.degisim_yuzde)} <span class="soluk-not">${aylik ? "önceki aya göre" : "önceki güne göre"}</span></div>
     ${donusumSatiri(e, usdTry)}
     ${grafik(donemSeri(e.seri_verisi, aylik), 2, aylik)}
     <div class="alt">Son veri: ${aylik ? ayAdi(e.tarih) : gunAdi(e.tarih)}${e.aciklama ? `<br>${kacis(e.aciklama)}` : ""}
@@ -122,11 +137,11 @@ function emtiaKarti(e, usdTry) {
 }
 
 function ozelKarti(s) {
-  const son = (s.seri || []).at(-1) || [], aylik = s.siklik === "aylık";
-  return `<div class="piyasa ozel-kart">
-    <div class="ad"><span>${kacis(s.ad)}</span><span>${kacis(s.siklik || "")} <span class="kilit-rozet" title="Lisanslı veri">🔒</span></span></div>
+  const son = (s.seri || []).at(-1) || [], aylik = s.siklik === "aylık", d = degisimHesapla(s.seri);
+  return `<div class="piyasa ozel-kart${yonSinifi(d)}">
+    <div class="ad"><span>${kacis(s.ad)}</span><span>${kacis(s.siklik || "")} <span class="kilit-rozet" title="Lisanslı veri">${KILIT_SVG}<span class="gizli">Lisanslı veri</span></span></span></div>
     <div class="deger">${sayi(son[1], 2)}<small>${kacis(s.birim || "")}</small></div>
-    <div class="degisim">${yuzde(degisimHesapla(s.seri))} <span class="soluk-not">${aylik ? "önceki aya göre" : "önceki değere göre"}</span></div>
+    <div class="degisim">${degRozet(d)} <span class="soluk-not">${aylik ? "önceki aya göre" : "önceki değere göre"}</span></div>
     ${grafik(donemSeri(s.seri, aylik), 2, aylik)}
     <div class="alt">Son veri: ${aylik ? ayAdi(son[0]) : gunAdi(son[0])}${s.aciklama ? `<br>${kacis(s.aciklama)}` : ""}</div>
   </div>`;
@@ -143,7 +158,7 @@ function ozelTabloCiz(t) {
     return `<td${renkli.has(i) ? ` class="${v > 0 ? "artis" : v < 0 ? "dusus" : ""}"` : ""}>${renkli.has(i) && v > 0 ? "+" : ""}${metin}</td>`;
   };
   return `<div class="ozel-tablo-kap">
-    <h3>${kacis(t.ad)} <span class="kilit-rozet" title="Lisanslı veri">🔒</span>${t.birim ? ` <small>${kacis(t.birim)}</small>` : ""}</h3>
+    <h3>${kacis(t.ad)} <span class="kilit-rozet" title="Lisanslı veri">${KILIT_SVG}<span class="gizli">Lisanslı veri</span></span>${t.birim ? ` <small>${kacis(t.birim)}</small>` : ""}</h3>
     <div class="tablo-kaydir"><table class="ozel-tablo">
       <thead><tr>${t.sutunlar.map((s, i) => `<th scope="col"${i ? "" : ' class="sol"'}>${kacis(s)}</th>`).join("")}</tr></thead>
       <tbody>${(t.satirlar || []).map(r => `<tr${vurgulu.has(r[0]) ? ' class="vurgulu"' : ""}>${r.map(hucre).join("")}</tr>`).join("")}</tbody>
@@ -156,15 +171,25 @@ function ozelTabloCiz(t) {
 // Kod: kur (USD/TRY), emtia seri kodu (DCOILBRENTEU) ya da lisanslı seri kodu (ICIS_BDE). Sıra kaynaklar.yaml > ana_gostergeler.
 function gostergeBul(kod, kur, emtia, ozelVeri, ozelTanim) {
   const k = ((kur && kur.kurlar) || []).find(x => x.kod === kod);
-  if (k) return { ad: k.kod, alt: k.ad, deger: k.deger, ondalik: 4, birim: "", degisim: k.degisim_yuzde, tarih: k.seri?.at(-1)?.[0], seri: k.seri };
+  if (k) return { ad: k.kod, alt: "TCMB", deger: k.deger, ondalik: 4, birim: "", degisim: k.degisim_yuzde, tarih: k.seri?.at(-1)?.[0], seri: k.seri };
   const e = ((emtia && emtia.kalemler) || []).find(x => x.seri === kod);
   if (e) return { ad: e.ad, alt: e.siklik, deger: e.deger, ondalik: 2, birim: e.birim, degisim: e.degisim_yuzde, tarih: e.tarih, seri: e.seri_verisi, aylik: e.siklik === "aylık" };
   const tanim = (ozelTanim || []).find(x => x.kod === kod);
   const s = ((ozelVeri && ozelVeri.seriler) || []).find(x => x.kod === kod);
   if (s) return { ad: s.ad, alt: s.siklik, deger: s.seri?.at(-1)?.[1], ondalik: 2, birim: s.birim, degisim: degisimHesapla(s.seri),
                   tarih: s.seri?.at(-1)?.[0], seri: s.seri, ozel: true, aylik: s.siklik === "aylık" };
-  if (tanim) return { ad: tanim.ad, alt: tanim.siklik, ozel: true, kilitli: true };
+  if (tanim) return { ad: tanim.ad, alt: tanim.siklik, birim: tanim.birim, ozel: true, kilitli: true };
   return null;
+}
+
+// Değişim rozeti: fiyat artışı maliyet artışıdır (kırmızı), düşüşü yeşil; yön ok ve metinle de verilir (yalnız renk değil).
+const kisaTarih = (t, aylik) => aylik
+  ? new Date(t.slice(0, 7) + "-15T12:00:00").toLocaleDateString("tr-TR", { month: "short", year: "numeric" })
+  : new Date(t.slice(0, 10) + "T12:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
+function degRozet(d) {
+  if (d == null) return "<span></span>";
+  const yon = d > 0 ? "yukari" : d < 0 ? "asagi" : "";
+  return `<span class="deg ${yon}">${d > 0 ? "▲" : d < 0 ? "▼" : "■"} ${sayi(Math.abs(d), 2)}%<span class="gizli">${d > 0 ? " artış" : d < 0 ? " düşüş" : " değişmedi"}</span></span>`;
 }
 
 function anaGostergeleriCiz(kapId, siteAyar, kur, emtia, ozelVeri, zarfVar) {
@@ -172,22 +197,24 @@ function anaGostergeleriCiz(kapId, siteAyar, kur, emtia, ozelVeri, zarfVar) {
   if (!kap) return;
   const kodlar = (siteAyar && siteAyar.ana_gostergeler && siteAyar.ana_gostergeler.length)
     ? siteAyar.ana_gostergeler : ["USD/TRY", "EUR/TRY", "EUR/USD", "DCOILBRENTEU"];
+  const altYazi = g => [g.birim, g.alt].filter(Boolean).join(" · ");
   kap.innerHTML = kodlar.map(kod => {
     const g = gostergeBul(kod, kur, emtia, ozelVeri, siteAyar && siteAyar.ozel_fiyatlar);
     if (!g) return "";
     if (g.kilitli) {
-      return `<div class="gosterge kilitli">
-        <div class="g-ad">${kacis(g.ad)}</div>
-        <div class="g-deger">🔒</div>
-        <div class="g-alt">${!KILIT.yuklendi ? "Yükleniyor…" : zarfVar
-          ? `<button type="button" class="metin-dugme" data-kilit-ac>Parola ile görüntüle</button>` : "Veri bekleniyor"}</div>
+      return `<div class="k kil">
+        <div class="ad"><span title="${kacis(g.ad)}">${kacis(g.ad)}</span><small>${kacis(altYazi(g))}</small></div>
+        <div class="d">${!KILIT.yuklendi ? "Yükleniyor…" : zarfVar
+          ? `<button type="button" class="kilit-dugme" data-kilit-ac>${KILIT_SVG}Parola ile görüntüle</button>` : `${KILIT_SVG} Veri bekleniyor`}</div>
+        <div class="alt"><span>Lisanslı veri</span></div>
       </div>`;
     }
-    return `<div class="gosterge${g.ozel ? " ozel" : ""}">
-      <div class="g-ad">${kacis(g.ad)}${g.ozel ? ' <span class="kilit-rozet" title="Lisanslı veri">🔒</span>' : ""}</div>
-      <div class="g-deger">${sayi(g.deger, g.ondalik)}<small>${kacis(g.birim || "")}</small></div>
-      <div class="g-alt">${yuzde(g.degisim)} <span class="soluk-not">${g.tarih ? (g.aylik ? ayAdi(g.tarih) : gunAdi(g.tarih)) : ""}</span></div>
-      ${grafik((g.seri || []).slice(g.aylik ? -12 : -30), g.ondalik, !!g.aylik, 200, 36)}
+    const yon = g.degisim > 0 ? " yukari" : g.degisim < 0 ? " asagi" : "";
+    return `<div class="k${yon}${g.ozel ? " ozel" : ""}">
+      <div class="ad"><span title="${kacis(g.ad)}">${kacis(g.ad)}${g.ozel ? ` <span class="kilit-rozet" title="Lisanslı veri">${KILIT_SVG}<span class="gizli">Lisanslı veri</span></span>` : ""}</span><small>${kacis(altYazi(g))}</small></div>
+      <div class="d sayi">${sayi(g.deger, g.ondalik)}</div>
+      <div class="alt">${degRozet(g.degisim)}<span>${g.tarih ? kisaTarih(g.tarih, g.aylik) : ""}</span></div>
+      ${grafik(donemSeri(g.seri, !!g.aylik), g.ondalik, !!g.aylik, 200, 38)}
     </div>`;
   }).join("");
 }

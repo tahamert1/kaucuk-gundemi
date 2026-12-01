@@ -122,12 +122,13 @@ Hiçbir şey yapman gerekmez. İstersen:
 | Hemen güncelle | Actions > Haberleri güncelle > Run workflow |
 | LinkedIn'de ya da bir forumda gördüğün haberi ekle | Telefondan Google Form (en kolayı, aşağıda) ya da depoda `manuel.csv` > kalem simgesi > yeni satır > Commit |
 | Haftalık toplantı için özet | Sitede **Haftalık özet** > **Yazdır / PDF** (son 7 günün öne çıkanları, kur ve hammadde haftalık değişimi) |
-| Fiyatlara bak | Ana sayfanın üstünde 8 ana gösterge (lisanslılar 🔒 parolayla); tümü için **Fiyatlar** sekmesi (kurlar, hammaddeler, lisanslı fiyatlar, 30/90 gün grafik) |
+| Fiyatlara bak | Ana sayfanın üstünde 8 ana gösterge (lisanslılar kilit simgeli, parolayla); tümü için **Fiyatlar** sekmesi (kurlar, hammaddeler, lisanslı fiyatlar, 30/90 gün grafik) |
+| Koyu mod / büyük yazı | Üst menünün sağındaki **Açık / Koyu** ve **A / A+ / A++** düğmeleri; seçim o tarayıcıda hatırlanır. Yazdırma her zaman açık renkte çıkar |
 | Ana sayfadaki göstergeleri değiştir | `kaynaklar.yaml` > `ana_gostergeler` |
 | Uyarı eşiklerini değiştir | `kaynaklar.yaml` > `uyarilar` |
 | Kaynak ekle / çıkar / kapat | `kaynaklar.yaml` dosyasını düzenle (dosyanın içinde açıklama var) |
 | İzlenen kelimeleri değiştir | `kaynaklar.yaml` > `izleme_listesi` |
-| Bir kaynak bozuldu mu? | Sitenin en altındaki **Kaynak durumu** bölümü; sorun varsa sitenin en üstünde de uyarı çıkar |
+| Bir kaynak bozuldu mu? | Ana sayfada sağdaki **Sistem durumu** kutusu ve en alttaki **Kaynak durumu** bölümü; ciddi sorun varsa üst menünün altında kırmızı uyarı şeridi çıkar |
 
 ### `manuel.csv` örnek satırı
 ```
@@ -305,6 +306,7 @@ seçmeden önce şirket kartıyla açılacak bir hesabın kimde duracağına kar
 | Dosya | Ne işe yarar |
 |---|---|
 | `index.html` | Sitenin iskeleti |
+| `assets/tema.css`, `assets/tema.js` | Renkler (açık/koyu), yazı tipleri, yazı boyutu ve üç sayfanın ortak üst menüsü |
 | `assets/site.css`, `assets/site.js` | Sitenin görünümü ve çalışması |
 | `fiyatlar.html`, `assets/fiyatlar.js` | Fiyatlar sekmesi (kurlar, hammaddeler, lisanslı fiyatlar) |
 | `assets/ortak.js` | Ana sayfa ve Fiyatlar sayfasının ortak kodu (grafik, kartlar, parolayla şifre çözme) |

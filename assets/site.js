@@ -55,73 +55,49 @@ function benzerHtml(h) {
 
 /* ================= GÜNDEM ================= */
 function etiketliMi(h) { return h.ai || h.manuel; }
+const kisalt = (m, n) => !m ? "" : m.length > n ? m.slice(0, n).replace(/\s+\S*$/, "") + "…" : m;
 
-function yonIsareti(h) {
-  if (!etiketliMi(h)) return "";
-  const y = YONLER[h.yon] || YONLER.belirsiz;
-  return `<span class="yon-isaret" style="color:${y.renk}">${y.ad}${h.ai ? '<span class="yz" title="Yapay zekâ değerlendirmesi">YZ</span>' : ""}</span>`;
-}
+// Gündem filtre hapları: son 7 günün haberleri, etkiye göre
+const GUNDEM_FILTRELERI = {
+  tumu:          { ad: "Tümü",           uyar: () => true },
+  maliyet_artis: { ad: "Maliyet artışı", uyar: h => etiketliMi(h) && h.yon === "maliyet_artis" },
+  maliyet_dusus: { ad: "Maliyet düşüşü", uyar: h => etiketliMi(h) && h.yon === "maliyet_dusus" },
+  talep:         { ad: "Talep",          uyar: h => etiketliMi(h) && /^talep_/.test(h.yon || "") },
+  mevzuat:       { ad: "Mevzuat",        uyar: h => h.kategori === "mevzuat" }
+};
+const GUNDEM_SAYI = 8;
+let GUNDEM_FILTRE = "tumu";
 
-function gundemSec() {
-  const sirala = l => l.slice().sort((a, b) =>
+function gundemSec(filtre = "tumu") {
+  const f = GUNDEM_FILTRELERI[filtre] || GUNDEM_FILTRELERI.tumu;
+  return HABERLER.filter(h => yas(h) < 7 * GUN && f.uyar(h)).sort((a, b) =>
     ((ETKI_SIRASI[b.etki] || 0) - (ETKI_SIRASI[a.etki] || 0)) || (etiketliMi(b) - etiketliMi(a)) || (yas(a) - yas(b)));
-  let havuz = sirala(HABERLER.filter(h => yas(h) < 36 * 36e5));
-  if (havuz.length < 4) havuz = havuz.concat(sirala(HABERLER.filter(h => yas(h) >= 36 * 36e5 && yas(h) < 7 * GUN)));
-  if (!havuz.length) return { manset: null, ikincil: [], diger: [] };
-  const manset = havuz[0], ikincil = [], kullanilan = new Set([manset.kategori]);
-  for (const h of havuz.slice(1)) {            // önce farklı konulardan seç
-    if (ikincil.length === 3) break;
-    if (!kullanilan.has(h.kategori)) { ikincil.push(h); kullanilan.add(h.kategori); }
-  }
-  for (const h of havuz.slice(1)) {
-    if (ikincil.length === 3) break;
-    if (!ikincil.includes(h)) ikincil.push(h);
-  }
-  const diger = havuz.slice(1).filter(h => !ikincil.includes(h)).slice(0, 8);
-  return { manset, ikincil, diger };
 }
 
 function gundemCiz() {
-  const { manset, ikincil, diger } = gundemSec();
-  $("digerKap").hidden = !diger.length;
-  $("diger").innerHTML = diger.map(h => {
-    const y = YONLER[h.yon] || YONLER.belirsiz;
-    return `<li><i style="background:${etiketliMi(h) ? y.renk : "var(--cizgi)"}" title="${etiketliMi(h) ? y.ad : "Etiketlenmedi"}"></i>
-      <a href="${kacis(guvenliUrl(h.url))}" target="_blank" rel="noopener noreferrer">${kacis(h.baslik)}</a>
-      <small>${kacis(h.kaynakAdi)}, ${zamanMetni(h.tarih)}</small></li>`;
-  }).join("");
-  if (!manset) {
-    $("manset").innerHTML = `<p class="bilgi-notu">Son 7 günde haber yok. Kaynak durumunu kontrol edin.</p>`;
-    $("ikincil").innerHTML = ""; return;
-  }
-  const m = manset;
-  $("manset").innerHTML = `
-    <div class="ust-etiket">${yonIsareti(m)}${etiketliMi(m) && m.etki ? `<span>Etki: ${ETKI_DUZEYLERI[m.etki]}</span>` : ""}</div>
-    <h3><a href="${kacis(guvenliUrl(m.url))}" target="_blank" rel="noopener noreferrer">${kacis(m.baslik)}</a></h3>
-    ${m.baslik_ozgun ? `<p class="ozgun" lang="en">Özgün başlık: ${kacis(m.baslik_ozgun)}</p>` : ""}
-    ${m.ozet ? `<p class="ozet-metin">${kacis(m.ozet)}</p>` : ""}
-    ${m.etki_notu ? `<p class="not"><b>Neden önemli (YZ):</b> ${kacis(m.etki_notu)}</p>` : ""}
-    <div class="mini-kunye"><span class="kaynak-turu">${kacis(m.kaynakAdi)}</span><span>${KATEGORILER[m.kategori] || ""}</span><span>${zamanMetni(m.tarih)}</span></div>
-    ${benzerHtml(m)}`;
-  $("ikincil").innerHTML = ikincil.map(h => {
-    const y = YONLER[h.yon] || YONLER.belirsiz;
-    return `<article style="border-top-color:${etiketliMi(h) ? y.renk : "var(--cizgi)"}">
-      ${yonIsareti(h)}
-      <h4><a href="${kacis(guvenliUrl(h.url))}" target="_blank" rel="noopener noreferrer">${kacis(h.baslik)}</a></h4>
-      ${h.etki_notu ? `<p>${kacis(h.etki_notu)}</p>` : h.ozet ? `<p>${kacis(h.ozet.slice(0, 140))}${h.ozet.length > 140 ? "…" : ""}</p>` : ""}
-      <div class="mini-kunye"><span>${kacis(h.kaynakAdi)}</span><span>${zamanMetni(h.tarih)}</span>${
-        (h.benzerler || []).length ? `<span>+${h.benzerler.length} kaynak</span>` : ""}</div>
-    </article>`;
-  }).join("");
+  $("gundemFiltre").innerHTML = Object.entries(GUNDEM_FILTRELERI).map(([k, f]) =>
+    `<button type="button" data-gundem="${k}" aria-pressed="${k === GUNDEM_FILTRE}">${f.ad}</button>`).join("");
+  const liste = gundemSec(GUNDEM_FILTRE);
+  $("haberGundem").innerHTML = liste.length
+    ? liste.slice(0, GUNDEM_SAYI).map(h => haberSatiri(h, true)).join("")
+    : `<li class="bos"><p>${GUNDEM_FILTRE === "tumu" ? "Son 7 günde haber yok. Kaynak durumunu kontrol edin." : "Bu başlıkta son 7 günde haber yok."}</p></li>`;
+}
+
+function selamCiz() {
+  const simdi = new Date(), saat = simdi.getHours();
+  $("selamBaslik").textContent = saat < 12 ? "Günaydın" : saat < 18 ? "İyi günler" : "İyi akşamlar";
+  const tarih = simdi.toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const yeni = HABERLER.filter(h => yas(h) < GUN).length;
+  $("selamBilgi").textContent = HABERLER.length ? `${tarih} · son 24 saatte ${yeni} yeni gelişme` : tarih;
 }
 
 function ozetCiz(o) {
   if (!o || !o.maddeler || !o.maddeler.length) { $("ozetKutu").hidden = true; return; }
   $("ozetKutu").hidden = false;
-  $("ozetBilgi").textContent = `Yapay zekâ ile üretildi, ${tarihSaat(o.guncelleme)}`;
+  $("ozetBilgi").textContent = `Günün özeti · ${tarihSaat(o.guncelleme)}`;
   $("ozetListesi").innerHTML = o.maddeler.map((m, i) =>
     `<li>${kacis(m.metin)}${m.haber_idleri && m.haber_idleri.length
-      ? ` <button type="button" data-ozet="${i}">İlgili haberler (${m.haber_idleri.length})</button>` : ""}</li>`).join("");
+      ? `<button type="button" data-ozet="${i}">İlgili ${m.haber_idleri.length} haber →</button>` : ""}</li>`).join("");
   $("ozetListesi").dataset.json = JSON.stringify(o.maddeler.map(m => m.haber_idleri || []));
 }
 
@@ -140,7 +116,7 @@ function dengeCiz() {
   $("dengeDikey").innerHTML = Object.entries(YONLER).map(([k, y]) => {
     const n = sayilar[k] || 0;
     return `<li class="${durum.yon && durum.yon !== k ? "soluk" : ""}"><button type="button" data-git-yon="${k}" aria-label="${y.ad}: ${n} haber">
-      <span>${y.ad}</span><span class="cubuk" style="width:${n / enCok * 100}%;background:${y.renk}"></span><span class="sayi">${n}</span></button></li>`;
+      <span>${y.ad}</span><span class="iz" aria-hidden="true"><i style="width:${n / enCok * 100}%;background:${y.renk}"></i></span><b>${n}</b></button></li>`;
   }).join("");
 }
 
@@ -152,13 +128,47 @@ function kelimeCiz() {
   $("kelimeler").innerHTML = liste.map(([k, n]) => `<button type="button" data-kelime="${kacis(k)}">${kacis(k)}<b>${n}</b></button>`).join("");
 }
 
+/* ================= SİSTEM DURUMU ================= */
+// Push çalışmalarında anahtar bilerek kapalıdır, kota dolması geçicidir: yöneticiye yalnızca kalıcı ya da süren sorun gösterilir.
+function yzSorunlu(yz) {
+  const kalici = yz && /^(anahtar ya da istek reddedildi|geçerli model yok|yanıt biçimi hatalı)/.test(yz.durum || "");
+  return !!(yz && (kalici || (yz.ardisik_sorun || 0) >= 2));
+}
+const DURUM_IKON = {
+  calisiyor: '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',
+  gecikmeli: '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  sorunlu: '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20z"/><path d="M12 10v4M12 17.5v.5"/></svg>'
+};
+function sistemDurumuCiz(kaynak, kur, emtia) {
+  const satir = (ad, d, metin) => `<li><span>${ad}</span><span class="d-${d}">${DURUM_IKON[d]}${kacis(metin)}</span></li>`;
+  const liste = (kaynak && kaynak.kaynaklar) || [], sorunlu = liste.filter(x => x.uyari || x.son_hata).length;
+  const satirlar = [];
+  satirlar.push(!liste.length ? satir("Haber kaynakları", "sorunlu", "Bilgi yok")
+    : satir("Haber kaynakları", sorunlu >= Math.ceil(liste.length / 2) ? "sorunlu" : "calisiyor", `${liste.length - sorunlu} / ${liste.length} çalışıyor`));
+  const yz = kaynak && kaynak.yz;
+  satirlar.push(!yz ? satir("Yapay zekâ", "gecikmeli", "Bilgi yok")
+    : yzSorunlu(yz) ? satir("Yapay zekâ", "sorunlu", "Çalışmıyor")
+    : /kota/.test(yz.durum || "") ? satir("Yapay zekâ", "gecikmeli", "Kota doldu, sonra dener")
+    : satir("Yapay zekâ", "calisiyor", "Çalışıyor"));
+  if (kur && kur.tcmb_tarih) {
+    const gun = (Date.now() - new Date(kur.tcmb_tarih + "T15:30:00+03:00")) / GUN;
+    const kisa = new Date(kur.tcmb_tarih + "T12:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "long" });
+    satirlar.push(satir("TCMB kurları", gun > 7 ? "sorunlu" : gun > 4 || kur.hata ? "gecikmeli" : "calisiyor", `${kisa} bülteni`));
+  } else satirlar.push(satir("TCMB kurları", "sorunlu", "Yüklenemedi"));
+  const kalemler = (emtia && emtia.kalemler) || [], hatali = kalemler.filter(e => e.hata).length;
+  satirlar.push(!kalemler.length ? satir("Hammaddeler", "sorunlu", "Yüklenemedi")
+    : hatali ? satir("Hammaddeler", "gecikmeli", `${hatali} seri güncellenemedi`)
+    : satir("Hammaddeler", "calisiyor", `${kalemler.length} seri güncel`));
+  $("sistemDurumu").innerHTML = satirlar.join("");
+}
+
 /* ================= ANA GÖSTERGELER ================= */
 function gostergeleriCiz() {
   const { siteAyar, kur, emtia } = SAYFA_VERI;
   anaGostergeleriCiz("anaGostergeler", siteAyar, kur, emtia, KILIT.veri, !!KILIT.zarf);
   $("gostergeKilitKapat").hidden = !KILIT.veri;
   KUR_BAYAT = !!(kur && kur.tcmb_tarih && (Date.now() - new Date(kur.tcmb_tarih + "T15:30:00+03:00")) / GUN > 7);
-  $("gostergeTarih").textContent = kur && kur.tcmb_tarih ? `TCMB bülteni: ${gunAdi(kur.tcmb_tarih)}` : "";
+  $("gostergeTarih").textContent = kur && kur.tcmb_tarih ? `TCMB bülteni ${gunAdi(kur.tcmb_tarih)}` : "";
 }
 
 /* ================= KONULAR ================= */
@@ -207,32 +217,37 @@ function secenekCiz(kapId, alan, sozluk, sayimli = true) {
     Object.entries(sozluk).map(([k, ad]) => satir(k, ad, sayilar[k] || 0)).join("");
 }
 
-function haberSatiri(h) {
-  const yon = YONLER[h.yon] || YONLER.belirsiz;
+// kisa = Gündem kartı (özet satır); uzun = Tüm haberler (özet, neden önemli, izleme kelimeleri, diğer kaynaklar)
+function haberSatiri(h, kisa = false) {
+  const yon = YONLER[h.yon] || YONLER.belirsiz, etiketli = etiketliMi(h);
   const yeni = SON_ZIYARET && new Date(h.eklendi).getTime() > SON_ZIYARET;
-  return `<li class="haber" id="h-${kacis(h.id)}">
-    <div class="serit" style="background:${etiketliMi(h) ? yon.renk : "var(--cizgi)"}" aria-hidden="true"></div>
+  const benzer = (h.benzerler || []).length;
+  const url = kacis(guvenliUrl(h.url));
+  const metin = kisa
+    ? ((h.etki_notu || h.ozet) ? `<p>${kacis(kisalt(h.etki_notu || h.ozet, 200))}</p>` : "")
+    : `${h.baslik_ozgun ? `<p class="ozgun" lang="en">Özgün başlık: ${kacis(h.baslik_ozgun)}</p>` : ""}
+       ${h.ozet ? `<p class="ozet-metin">${kacis(h.ozet)}</p>` : ""}
+       ${h.etki_notu ? `<p class="not"><b>Neden önemli (YZ):</b> ${kacis(h.etki_notu)}</p>` : ""}`;
+  return `<li class="haber"${kisa ? "" : ` id="h-${kacis(h.id)}"`}>
+    <div class="serit" style="background:${etiketli ? yon.renk : "var(--cizgi2)"}" aria-hidden="true"></div>
     <div>
-      <h4><a href="${kacis(guvenliUrl(h.url))}" target="_blank" rel="noopener noreferrer">${kacis(h.baslik)}</a>${
-        yeni ? '<span class="rozet yeni">Yeni</span>' : ""}${h.manuel ? '<span class="rozet elle">Elle eklendi</span>' : ""}</h4>
-      ${h.baslik_ozgun ? `<p class="ozgun" lang="en">Özgün başlık: ${kacis(h.baslik_ozgun)}</p>` : ""}
-      ${h.ozet ? `<p class="ozet-metin">${kacis(h.ozet)}</p>` : ""}
-      ${h.etki_notu ? `<p class="not"><b>Neden önemli (YZ):</b> ${kacis(h.etki_notu)}</p>` : ""}
-      <div class="kunye">
-        <span class="kaynak-turu">${KAYNAK_TURLERI[h.kaynakTuru] || "Kaynak"}</span>
-        <span>${kacis(h.kaynakAdi)}</span>
-        <span>${KATEGORILER[h.kategori] || ""}</span>
-        <span>${zamanMetni(h.tarih)}</span>
-        ${(h.izleme || []).map(k => `<span class="izleme-etiketi">${kacis(k)}</span>`).join("")}
+      <h3><a href="${url}" target="_blank" rel="noopener noreferrer">${kacis(h.baslik)}</a>${
+        yeni ? '<span class="rozet yeni">Yeni</span>' : ""}${h.manuel ? '<span class="rozet elle">Elle eklendi</span>' : ""}</h3>
+      ${metin}
+      <div class="etiketler">
+        ${etiketli
+          ? `<span class="yon" style="color:${yon.renk}"><i style="background:${yon.renk}" aria-hidden="true"></i>${yon.ad}</span>
+             ${h.etki ? `<span class="etki${h.etki === "yuksek" ? " yuk" : ""}">${ETKI_DUZEYLERI[h.etki]} etki</span>` : ""}`
+          : `<span class="etki yok">Etiketlenmedi</span>`}
+        <span class="konu-ad">${KATEGORILER[h.kategori] || ""}</span>
+        ${h.ai ? '<span class="yz" title="Yapay zekâ değerlendirmesi">YZ</span>' : ""}
+        ${kisa ? "" : (h.izleme || []).map(k => `<span class="izleme-etiketi">${kacis(k)}</span>`).join("")}
       </div>
-      ${benzerHtml(h)}
+      ${kisa ? "" : benzerHtml(h)}
     </div>
-    <div class="sag">
-      ${etiketliMi(h)
-        ? `<span class="yon-etiketi" style="color:${yon.renk}">${yon.ad}${h.ai ? '<span class="yz" title="Yapay zekâ değerlendirmesi">YZ</span>' : ""}</span>
-           <span class="etki ${h.etki === "yuksek" ? "etki-yuksek" : ""}">Etki: ${ETKI_DUZEYLERI[h.etki] || "—"}</span>`
-        : `<span class="etki">Etiketlenmedi</span>`}
-    </div>
+    <div class="meta"><b>${kacis(h.kaynakAdi)}</b>${zamanMetni(h.tarih)}${kisa
+      ? (benzer ? `<br><span class="ek-kaynak">+${benzer} kaynak</span>` : "")
+      : `<br>${KAYNAK_TURLERI[h.kaynakTuru] || "Kaynak"}`}</div>
   </li>`;
 }
 
@@ -251,7 +266,7 @@ function listeCiz() {
       <button type="button" class="dugme" id="hepsiniTemizle">Filtreleri temizle</button></li>`;
     $("dahaKap").hidden = true; return;
   }
-  $("haberler").innerHTML = liste.slice(0, durum.gosterilen).map(haberSatiri).join("");
+  $("haberler").innerHTML = liste.slice(0, durum.gosterilen).map(h => haberSatiri(h)).join("");
   $("dahaKap").hidden = liste.length <= durum.gosterilen;
 }
 
@@ -284,9 +299,7 @@ function kaynakCiz(k) {
       <td class="${sorun ? "sorun" : ""}">${sorun ? kacis(sorun) : (x.not ? kacis(x.not) : "Çalışıyor")}</td></tr>`;
   }).join("");
   const yz = (k && k.yz) || null;
-  // Push çalışmalarında anahtar bilerek kapalıdır, kota dolması geçicidir: yöneticiye yalnızca kalıcı ya da süren sorun gösterilir.
-  const yzKalici = yz && /^(anahtar ya da istek reddedildi|geçerli model yok|yanıt biçimi hatalı)/.test(yz.durum || "");
-  const yzSorun = yz && (yzKalici || (yz.ardisik_sorun || 0) >= 2);
+  const yzSorun = yzSorunlu(yz);
   $("yzDurum").textContent = yz ? `Yapay zekâ (çeviri ve etiketleme): ${yz.durum}. Son 7 günde etiketlenemeyen haber: ${yz.etiketsiz_7g ?? 0}.` : "";
   // Üst çubukta yalnızca okuyucuyu etkileyen ciddi durumlar gösterilir; tek kaynak sorunu yalnızca bu bölümde kalır.
   const parcalar = [];
@@ -298,7 +311,7 @@ function kaynakCiz(k) {
 
 /* ================= OLAYLAR ================= */
 document.addEventListener("click", e => {
-  const el = e.target.closest("[data-alan],[data-git-yon],[data-git-kategori],[data-kelime],[data-ozet],button,a");
+  const el = e.target.closest("[data-alan],[data-git-yon],[data-git-kategori],[data-kelime],[data-ozet],[data-gundem],[data-grafik-gun],button,a");
   if (!el) return;
   if (el.dataset.alan) {
     const alan = el.dataset.alan, deger = el.dataset.deger || null;
@@ -312,6 +325,12 @@ document.addEventListener("click", e => {
     const idler = JSON.parse($("ozetListesi").dataset.json || "[]")[Number(el.dataset.ozet)] || [];
     filtreSifirla({ idler }); return listeyeGit();
   }
+  if (el.dataset.gundem) { GUNDEM_FILTRE = el.dataset.gundem; return gundemCiz(); }
+  if (el.dataset.grafikGun) {
+    GRAFIK_GUN = Number(el.dataset.grafikGun);
+    try { localStorage.setItem("kg_grafik_gun", String(GRAFIK_GUN)); } catch (_) { /* depolama kapalı olabilir */ }
+    donemDugmeleri(); return gostergeleriCiz();
+  }
   if (el.dataset.kilitAc !== undefined) return kilitFormuCiz("gostergeKilit", gostergeleriCiz);
   switch (el.id) {
     case "hepsiniTemizle": case "hepsiniTemizle2": return filtreSifirla();
@@ -322,24 +341,36 @@ document.addEventListener("click", e => {
   }
 });
 grafikOlaylari($("anaGostergeler"));
+// Üst menüdeki arama: bu sayfada sayfayı yenilemeden Tüm haberler'e süzer; diğer sayfalardan ?q= ile gelinir.
+const ustAramaUygula = q => { $("arama").value = q; filtreSifirla({ arama: q, donem: "90" }); listeyeGit(); };
+document.querySelector(".ust .ara")?.addEventListener("submit", e => { e.preventDefault(); ustAramaUygula($("ustArama").value.trim()); });
 $("arama").addEventListener("input", e => { durum.arama = e.target.value; durum.gosterilen = SAYFA; listeyiYenile(); });
 $("izlemeFiltre").addEventListener("change", e => { durum.izleme = e.target.checked; durum.gosterilen = SAYFA; listeyiYenile(); });
 $("siralama").addEventListener("change", e => { durum.siralama = e.target.value; listeCiz(); });
 
-// gezinmede bulunulan bölümü işaretle
-if ("IntersectionObserver" in window) {
-  const linkler = [...document.querySelectorAll(".gezinme a")];
-  const gozlem = new IntersectionObserver(girdiler => girdiler.forEach(g => {
-    if (g.isIntersecting) linkler.forEach(a => a.classList.toggle("etkin", a.getAttribute("href") === "#" + g.target.id));
-  }), { rootMargin: "-40% 0px -55% 0px" });
-  ["gundem", "konular", "tum", "kaynaklar"].forEach(id => $(id) && gozlem.observe($(id)));
+// Üst menüde bulunulan bölümü işaretle (veri çizildikten sonra başlar; sayfa başında ya da hiçbir bölüm görünmezken "Gündem")
+function bolumIzle() {
+  const linkler = [...document.querySelectorAll(".sek a")];
+  const hedef = a => (a.getAttribute("href").split("#")[1] || (a.getAttribute("href") === "./" ? "gundem" : ""));
+  const gorunen = new Set();
+  const isaretle = () => {
+    const id = window.scrollY < 200 ? "gundem" : ["kaynaklar", "tum", "konular", "gundem"].find(x => gorunen.has(x)) || "gundem";
+    linkler.forEach(a => { if (hedef(a) === id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  };
+  if ("IntersectionObserver" in window) {
+    const gozlem = new IntersectionObserver(girdiler => {
+      girdiler.forEach(g => { if (g.isIntersecting) gorunen.add(g.target.id); else gorunen.delete(g.target.id); });
+      isaretle();
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    ["gundem", "konular", "tum", "kaynaklar"].forEach(id => $(id) && gozlem.observe($(id)));
+  }
+  isaretle();
 }
 
 /* ================= BAŞLAT ================= */
 (async function () {
-  const bugun = new Date();
-  $("tarih").innerHTML = `<strong>${bugun.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })}</strong>` +
-    bugun.toLocaleDateString("tr-TR", { weekday: "long" });
+  selamCiz();
+  donemDugmeleri();
   try { SON_ZIYARET = Number(localStorage.getItem("kg_son_ziyaret")) || 0; localStorage.setItem("kg_son_ziyaret", String(Date.now())); } catch (_) { /* depolama kapalı olabilir */ }
 
   const [haber, kur, ozet, kaynak, emtia, siteAyar] = await Promise.allSettled(
@@ -351,13 +382,15 @@ if ("IntersectionObserver" in window) {
   ozelZarfYukle(SAYFA_VERI.siteAyar).then(async z => { if (z) await kayitliAnahtarlaAc(); gostergeleriCiz(); });
   ozetCiz(deger(ozet));
   kaynakCiz(deger(kaynak));
+  sistemDurumuCiz(deger(kaynak), deger(kur), deger(emtia));
 
   if (!deger(haber)) {
-    $("guncellemeBilgisi").textContent = "Veriler yüklenemedi.";
-    $("manset").innerHTML = `<div class="hata-kutu"><h4>Haber verisi yüklenemedi</h4>
+    durumYaz("Veriler yüklenemedi", "Haber verisi yüklenemedi.", true);
+    $("haberGundem").innerHTML = `<li class="hata-kutu"><h4>Haber verisi yüklenemedi</h4>
       <p>Site dosyadan (çift tıklayarak) açıldıysa tarayıcı veriyi okuyamaz; siteyi GitHub Pages adresinden açın.
       Kendi bilgisayarınızda denemek için klasörde <code>python -m http.server</code> çalıştırıp <code>http://localhost:8000</code> adresine gidin.
-      İlk kurulumdaysanız GitHub'da Actions sekmesinden "Haberleri güncelle" iş akışını bir kez çalıştırın.</p></div>`;
+      İlk kurulumdaysanız GitHub'da Actions sekmesinden "Haberleri güncelle" iş akışını bir kez çalıştırın.</p></li>`;
+    bolumIzle();
     return;
   }
   HABERLER = deger(haber).haberler || [];
@@ -366,13 +399,16 @@ if ("IntersectionObserver" in window) {
   // pazartesi sabahı cuma akşamından beri geçen süre (en fazla ~62 saat) normaldir.
   const gun = new Date().getDay(), sinirSaat = (gun === 6 || gun === 0 || (gun === 1 && new Date().getHours() < 9)) ? 70 : 16;
   if (saat > sinirSaat) {
-    document.querySelector(".durum-cubugu").classList.add("bayat");
-    $("guncellemeBilgisi").textContent = `Dikkat: site ${Math.floor(saat)} saattir güncellenmedi (son güncelleme ${tarihSaat(deger(haber).guncelleme)}). Haberler eski olabilir.`;
+    durumYaz(`${Math.floor(saat)} saattir güncellenmedi`, `Dikkat: site ${Math.floor(saat)} saattir güncellenmedi (son güncelleme ${tarihSaat(deger(haber).guncelleme)}). Haberler eski olabilir.`, true);
   } else {
-    $("guncellemeBilgisi").textContent = `Son güncelleme: ${tarihSaat(deger(haber).guncelleme)}. Hafta içi her gün 07:00, 12:00 ve 17:00 civarında kendiliğinden güncellenir.`;
+    durumYaz(`Güncel · ${tarihSaat(deger(haber).guncelleme)}`, `Son güncelleme: ${tarihSaat(deger(haber).guncelleme)}. Hafta içi her gün 07:00, 12:00 ve 17:00 civarında kendiliğinden güncellenir.`);
   }
+  selamCiz();
   gundemCiz();
   kelimeCiz();
   konuCiz();
   listeyiYenile();
+  const q = new URLSearchParams(location.search).get("q");
+  if (q) { $("ustArama").value = q; ustAramaUygula(q); }
+  bolumIzle();
 })();

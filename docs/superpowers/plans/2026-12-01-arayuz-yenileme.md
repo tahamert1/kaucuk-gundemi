@@ -98,3 +98,24 @@
 - [ ] **Step 3: Implement** haftalık sayfa yeni palet/yazı ve üst menü; yazdırmada menü/düğmeler gizli, A4 düzeni korunur; README ve CLAUDE.md güncelle.
 - [ ] **Step 4: Run** tüm testler, ruff, demo; tarayıcıda yazdırma önizlemesi koyu moddayken açık çıkar.
 - [ ] **Step 5: Commit** `feat(arayüz): Haftalık özet, yazdırma, belgeler` ve gönder; GitHub çalışması yeşil, canlı sitede üç sayfa iki modda kontrol.
+
+### Task 5: Fiyatlar için grafiksel analiz (kullanıcı eki, 01.12.2026)
+
+**Files:**
+- Create: `assets/analiz.js` (kütüphanesiz SVG grafikler)
+- Modify: `fiyatlar.html` (analiz bölümleri), `assets/fiyatlar.js`, `assets/site.css`
+- Test: `tests/test_tema.py`
+
+**Interfaces:**
+- Consumes: `ortak.js` → `sayi, kacis, ayAdi, gunAdi`, `KILIT.veri`; veri: `kurlar.json`, `emtia.json`, şifreli `seriler` ve `tablolar`.
+- Produces: `analiz.js` →
+  - `buyukGrafik(seriler: {ad, renk, seri:[[t,v]]}[], secenek: {ondalik, aylik, endeks100}) -> string` (eksenli, ızgaralı, çok serili SVG; üzerine gelince dikey imleç ve serilerin değeri; `endeks100` ise her seri ilk noktası = 100),
+  - `degisimTablosu(seri, aylik) -> {son, d1, d3, d12, enDusuk, enYuksek, ort}` (yüzdeler; veri yoksa null),
+  - `cubukGrafik(satirlar: [ad, deger][], secenek: {ondalik}) -> string` (yatay, sıfır ekseni; pozitif = maliyet artışı rengi, negatif = maliyet düşüşü rengi).
+- Bölümler: `#analiz` (seri seçici: kurlar + hammaddeler + kilit açıksa lisanslılar; dönem 3/6/12 ay/tümü; "100 bazlı karşılaştır"; altında değişim tablosu), kilit açıkken `#wdkGrafik` (WDK Ø26/Ø25 % sıralı çubuk) ve `#tipGrafik` (tip fiyatları aylık çizgi, grup seçimi EPDM/NBR/CR).
+
+- [ ] **Step 1: Write the failing test** `test_analiz_yapisi`: `assets/analiz.js` var ve üç fonksiyon tanımlı; `fiyatlar.html` `#analiz`, `#wdkGrafik`, `#tipGrafik` ve `analiz.js?v=SURUM` içeriyor.
+- [ ] **Step 2: Run** → FAIL.
+- [ ] **Step 3: Implement**; lisanslı grafikler yalnızca `KILIT.veri` varken çizilir; kilitliyken kilit çağrısı.
+- [ ] **Step 4: Run** testler; tarayıcıda uydurma şifreli veriyle iki modda: seri seçimi, dönem, 100 bazlı, imleç, WDK ve tip grafikleri; konsol hatasız.
+- [ ] **Step 5: Commit** `feat(arayüz): fiyat grafik analizleri`
