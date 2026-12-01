@@ -11,8 +11,12 @@ const KATEGORILER = {
   musteri: "Müşteri sektörleri", mevzuat: "Mevzuat ve ticaret", makro: "Kur, enerji ve lojistik"
 };
 const KAYNAK_TURLERI = { haber: "Haber sitesi", web: "Kurum / şirket sitesi", linkedin: "LinkedIn" };
-const ETKI_DUZEYLERI = { yuksek: "Yüksek", orta: "Orta", dusuk: "Düşük" };
-const ETKI_SIRASI = { yuksek: 3, orta: 2, dusuk: 1 };
+// Haber kararı: puanlama.yaml'a göre 4 ölçüt (etki, ölçek, zaman, kesinlik) toplamı. "gecsiz" = Kritik ve İzle (varsayılan).
+const KARARLAR = { kritik: "Kritik", izle: "İzle", gec: "Geç" };
+const KARAR_SECENEK = { gecsiz: "Kritik ve İzle", kritik: "Kritik", izle: "İzle", gec: "Geç" };
+let SEKTORLER = {};        // site_ayar.json > sektorler {kod: ad}
+let RAKIPLER = [];         // site_ayar.json > rakipler [{firma, grup, web_sitesi}]
+const puanOf = h => (h.puan && h.puan.toplam) || 0;
 const DONEMLER = { "1": "Son 24 saat", "7": "Son 7 gün", "30": "Son 30 gün", "90": "Son 90 gün" };
 const YONLER = {
   maliyet_artis: { ad: "Maliyet artışı", renk: "var(--maliyet-artis)" },
@@ -25,7 +29,7 @@ const YON_ADLARI = Object.fromEntries(Object.entries(YONLER).map(([k, v]) => [k,
 const SAYFA = 50;
 
 /* ================= DURUM ================= */
-const durum = { arama: "", donem: "30", kategori: null, kaynakTuru: null, etki: null, yon: null,
+const durum = { arama: "", donem: "30", kategori: null, kaynakTuru: null, karar: "gecsiz", sektor: null, firma: null, yon: null,
                 izleme: false, idler: null, siralama: "yeni", gosterilen: SAYFA };
 let HABERLER = [];
 let SON_ZIYARET = 0;
@@ -71,7 +75,7 @@ let GUNDEM_FILTRE = "tumu";
 function gundemSec(filtre = "tumu") {
   const f = GUNDEM_FILTRELERI[filtre] || GUNDEM_FILTRELERI.tumu;
   return HABERLER.filter(h => yas(h) < 7 * GUN && f.uyar(h)).sort((a, b) =>
-    ((ETKI_SIRASI[b.etki] || 0) - (ETKI_SIRASI[a.etki] || 0)) || (etiketliMi(b) - etiketliMi(a)) || (yas(a) - yas(b)));
+    (puanOf(b) - puanOf(a)) || (etiketliMi(b) - etiketliMi(a)) || (yas(a) - yas(b)));
 }
 
 function gundemCiz() {
@@ -171,21 +175,50 @@ function gostergeleriCiz() {
   $("gostergeTarih").textContent = kur && kur.tcmb_tarih ? `TCMB bülteni ${gunAdi(kur.tcmb_tarih)}` : "";
 }
 
-/* ================= KONULAR ================= */
+/* ================= SEKTÖRLER ================= */
+function kisaListe(liste) {
+  return `<ul>${liste.map(h => {
+    const y = YONLER[h.yon] || YONLER.belirsiz;
+    return `<li><i style="background:${etiketliMi(h) ? y.renk : "var(--cizgi)"}" title="${etiketliMi(h) ? y.ad : "Etiketlenmedi"}"></i>
+      <a href="${kacis(guvenliUrl(h.url))}" target="_blank" rel="noopener noreferrer">${kacis(h.baslik)}</a>
+      <small>${kararRozet(h)} ${kacis(h.kaynakAdi)}, ${zamanMetni(h.tarih)}</small></li>`;
+  }).join("")}</ul>`;
+}
+
+// Son 7 günün haberleri sektöre göre; haberi olan sektörler önce (çoktan aza), içeride puana göre
 function konuCiz() {
-  const son7 = HABERLER.filter(h => yas(h) < 7 * GUN).sort((a, b) => yas(a) - yas(b));
-  $("konuIzgara").innerHTML = Object.entries(KATEGORILER).map(([k, ad]) => {
-    const liste = son7.filter(h => h.kategori === k);
-    return `<section class="konu">
-      <h3>${ad} <span>${liste.length}</span></h3>
-      ${liste.length ? `<ul>${liste.slice(0, 5).map(h => {
-        const y = YONLER[h.yon] || YONLER.belirsiz;
-        return `<li><i style="background:${etiketliMi(h) ? y.renk : "var(--cizgi)"}" title="${etiketliMi(h) ? y.ad : "Etiketlenmedi"}"></i>
-          <a href="${kacis(guvenliUrl(h.url))}" target="_blank" rel="noopener noreferrer">${kacis(h.baslik)}</a>
-          <small>${kacis(h.kaynakAdi)}, ${zamanMetni(h.tarih)}</small></li>`;
-      }).join("")}</ul>
-      ${liste.length > 5 ? `<button type="button" class="metin-dugme" data-git-kategori="${k}">Tümünü gör (${liste.length})</button>` : ""}`
+  const son7 = HABERLER.filter(h => yas(h) < 7 * GUN);
+  const sirali = Object.entries(SEKTORLER).map(([k, ad]) => [k, ad, son7.filter(h => h.sektor === k)
+    .sort((x, y) => (puanOf(y) - puanOf(x)) || (yas(x) - yas(y)))]).sort((x, y) => y[2].length - x[2].length);
+  $("konuIzgara").innerHTML = sirali.map(([k, ad, liste]) => `<section class="konu">
+      <h3>${kacis(ad)} <span>${liste.length}</span></h3>
+      ${liste.length ? kisaListe(liste.slice(0, 5)) +
+        (liste.length > 5 ? `<button type="button" class="metin-dugme" data-git-sektor="${k}">Tümünü gör (${liste.length})</button>` : "")
       : `<p class="bos-konu">Son 7 günde haber yok.</p>`}
+    </section>`).join("") || `<p class="bilgi-notu">Sektör listesi yüklenemedi.</p>`;
+}
+
+/* ================= RAKİPLER ================= */
+// kaynaklar.yaml > rakipler (ve elle eklenen haberlerdeki firma adları); son 90 günün haberleri
+function rakipCiz() {
+  const son90 = HABERLER.filter(h => h.firma && yas(h) < 90 * GUN);
+  const firmalar = [...RAKIPLER];
+  [...new Set(son90.map(h => h.firma))].forEach(f => { if (!firmalar.some(r => r.firma === f)) firmalar.push({ firma: f, grup: "", web_sitesi: "" }); });
+  if (!firmalar.length) {
+    $("rakipIzgara").innerHTML = `<div class="kart ic rakip-bos"><h3>Henüz takip edilen firma yok</h3>
+      <p>Rakip, müşteri ve tedarikçi firmalar eklendiğinde burada firma bazında son 90 günün haberleri ve haber sayıları görünecek.
+      Firmaların internet sitesi ve basın sayfası her gün kontrol edilir; LinkedIn paylaşımları elle eklenir.</p></div>`;
+    return;
+  }
+  $("rakipIzgara").innerHTML = firmalar.map(r => {
+    const liste = son90.filter(h => h.firma === r.firma).sort((x, y) => yas(x) - yas(y));
+    const site = guvenliUrl(r.web_sitesi);
+    return `<section class="konu rakip">
+      <h3>${kacis(r.firma)} <span title="Son 90 gündeki haber sayısı">${liste.length}</span></h3>
+      <p class="rakip-bilgi">${r.grup ? kacis(r.grup) : "Firma"}${site !== "#" ? ` · <a href="${kacis(site)}" target="_blank" rel="noopener noreferrer">İnternet sitesi</a>` : ""}</p>
+      ${liste.length ? kisaListe(liste.slice(0, 5)) +
+        (liste.length > 5 ? `<button type="button" class="metin-dugme" data-git-firma="${kacis(r.firma)}">Tümünü gör (${liste.length})</button>` : "")
+      : `<p class="bos-konu">Son 90 günde haber yok.</p>`}
     </section>`;
   }).join("");
 }
@@ -200,16 +233,27 @@ function filtrele(haric) {
     (!durum.izleme || (h.izleme && h.izleme.length)) &&
     (haric === "kategori"   || !durum.kategori   || h.kategori   === durum.kategori) &&
     (haric === "kaynakTuru" || !durum.kaynakTuru || h.kaynakTuru === durum.kaynakTuru) &&
-    (haric === "etki"       || !durum.etki       || h.etki       === durum.etki) &&
+    (haric === "karar"      || kararUyar(h)) &&
+    (haric === "sektor"     || !durum.sektor     || h.sektor     === durum.sektor) &&
+    (haric === "firma"      || !durum.firma      || h.firma      === durum.firma) &&
     (haric === "yon"        || !durum.yon        || (etiketliMi(h) && h.yon === durum.yon)) &&
     (!q || kucuk([h.baslik, h.baslik_ozgun, h.ozet, h.kaynakAdi, h.etki_notu, (h.izleme || []).join(" "),
                  ...(h.benzerler || []).map(b => b.baslik + " " + b.kaynakAdi)].join(" ")).includes(q))
   );
 }
 
+function kararUyar(h) {
+  const k = (h.puan && h.puan.karar) || "gec";
+  return !durum.karar || (durum.karar === "gecsiz" ? k !== "gec" : k === durum.karar);
+}
+
 function secenekCiz(kapId, alan, sozluk, sayimli = true) {
   const liste = filtrele(alan), sayilar = {};
-  liste.forEach(h => { const d = alan === "yon" && !etiketliMi(h) ? "_" : h[alan]; sayilar[d] = (sayilar[d] || 0) + 1; });
+  liste.forEach(h => {
+    const d = alan === "yon" && !etiketliMi(h) ? "_" : alan === "karar" ? (h.puan && h.puan.karar) || "gec" : h[alan];
+    sayilar[d] = (sayilar[d] || 0) + 1;
+  });
+  if (alan === "karar") sayilar.gecsiz = (sayilar.kritik || 0) + (sayilar.izle || 0);
   const satir = (deger, ad, n) =>
     `<li><button type="button" data-alan="${alan}" data-deger="${deger ?? ""}" aria-pressed="${durum[alan] === deger}">
        <span>${kacis(ad)}</span>${sayimli ? `<span class="sayi">${n}</span>` : ""}</button></li>`;
@@ -218,6 +262,13 @@ function secenekCiz(kapId, alan, sozluk, sayimli = true) {
 }
 
 // kisa = Gündem kartı (özet satır); uzun = Tüm haberler (özet, neden önemli, izleme kelimeleri, diğer kaynaklar)
+function kararRozet(h) {
+  const p = h.puan;
+  if (!p || !KARARLAR[p.karar]) return "";
+  const aciklama = `Puan ${p.toplam}/12: etki ${p.etki}, ölçek ${p.olcek}, zaman ${p.zaman}, kesinlik ${p.kesinlik}${p.kilitli ? " (elle düzeltildi)" : ""}`;
+  return `<span class="karar k-${p.karar}" title="${aciklama}">${KARARLAR[p.karar]} · ${p.toplam}<span class="gizli"> puan. ${aciklama}</span></span>`;
+}
+
 function haberSatiri(h, kisa = false) {
   const yon = YONLER[h.yon] || YONLER.belirsiz, etiketli = etiketliMi(h);
   const yeni = SON_ZIYARET && new Date(h.eklendi).getTime() > SON_ZIYARET;
@@ -228,18 +279,19 @@ function haberSatiri(h, kisa = false) {
     : `${h.baslik_ozgun ? `<p class="ozgun" lang="en">Özgün başlık: ${kacis(h.baslik_ozgun)}</p>` : ""}
        ${h.ozet ? `<p class="ozet-metin">${kacis(h.ozet)}</p>` : ""}
        ${h.etki_notu ? `<p class="not"><b>Neden önemli (YZ):</b> ${kacis(h.etki_notu)}</p>` : ""}`;
-  return `<li class="haber"${kisa ? "" : ` id="h-${kacis(h.id)}"`}>
+  return `<li class="haber${h.puan && h.puan.karar === "kritik" ? " kritik" : ""}"${kisa ? "" : ` id="h-${kacis(h.id)}"`}>
     <div class="serit" style="background:${etiketli ? yon.renk : "var(--cizgi2)"}" aria-hidden="true"></div>
     <div>
       <h3><a href="${url}" target="_blank" rel="noopener noreferrer">${kacis(h.baslik)}</a>${
         yeni ? '<span class="rozet yeni">Yeni</span>' : ""}${h.manuel ? '<span class="rozet elle">Elle eklendi</span>' : ""}</h3>
       ${metin}
       <div class="etiketler">
+        ${kararRozet(h)}
         ${etiketli
-          ? `<span class="yon" style="color:${yon.renk}"><i style="background:${yon.renk}" aria-hidden="true"></i>${yon.ad}</span>
-             ${h.etki ? `<span class="etki${h.etki === "yuksek" ? " yuk" : ""}">${ETKI_DUZEYLERI[h.etki]} etki</span>` : ""}`
-          : `<span class="etki yok">Etiketlenmedi</span>`}
-        <span class="konu-ad">${KATEGORILER[h.kategori] || ""}</span>
+          ? `<span class="yon" style="color:${yon.renk}"><i style="background:${yon.renk}" aria-hidden="true"></i>${yon.ad}</span>`
+          : `<span class="etki yok">Yönü etiketlenmedi</span>`}
+        ${h.firma ? `<span class="firma-etiketi">${kacis(h.firma)}</span>` : ""}
+        <span class="konu-ad">${kacis(SEKTORLER[h.sektor] || KATEGORILER[h.kategori] || "")}</span>
         ${h.ai ? '<span class="yz" title="Yapay zekâ değerlendirmesi">YZ</span>' : ""}
         ${kisa ? "" : (h.izleme || []).map(k => `<span class="izleme-etiketi">${kacis(k)}</span>`).join("")}
       </div>
@@ -253,11 +305,11 @@ function haberSatiri(h, kisa = false) {
 
 function listeCiz() {
   const liste = filtrele().slice().sort((a, b) =>
-    durum.siralama === "etki"
-      ? ((ETKI_SIRASI[b.etki] || 0) - (ETKI_SIRASI[a.etki] || 0)) || (yas(a) - yas(b))
+    durum.siralama === "puan"
+      ? (puanOf(b) - puanOf(a)) || (yas(a) - yas(b))
       : yas(a) - yas(b));
   $("sonucSayisi").textContent = `${liste.length} haber listeleniyor`;
-  const etkin = ["kategori", "kaynakTuru", "etki", "yon"].some(k => durum[k]) || durum.arama || durum.izleme || durum.idler || durum.donem !== "30";
+  const etkin = ["kategori", "kaynakTuru", "sektor", "firma", "yon"].some(k => durum[k]) || durum.karar !== "gecsiz" || durum.arama || durum.izleme || durum.idler || durum.donem !== "30";
   $("filtreNot").innerHTML = (durum.idler ? "Günün özetindeki bir maddeye ait haberler gösteriliyor. " : "") +
     (etkin ? `<button type="button" class="metin-dugme" id="hepsiniTemizle2">Filtreleri temizle</button>` : "");
   if (!liste.length) {
@@ -275,13 +327,17 @@ function listeyiYenile() {
   secenekCiz("filtreYon", "yon", YON_ADLARI);
   secenekCiz("filtreKategori", "kategori", KATEGORILER);
   secenekCiz("filtreKaynak", "kaynakTuru", KAYNAK_TURLERI);
-  secenekCiz("filtreEtki", "etki", ETKI_DUZEYLERI);
+  secenekCiz("filtreKarar", "karar", KARAR_SECENEK);
+  secenekCiz("filtreSektor", "sektor", SEKTORLER);
+  const firmalar = Object.fromEntries([...new Set(HABERLER.filter(h => h.firma).map(h => h.firma))].sort().map(f => [f, f]));
+  $("firmaGrup").hidden = !Object.keys(firmalar).length;
+  if (Object.keys(firmalar).length) secenekCiz("filtreFirma", "firma", firmalar);
   dengeCiz();
   listeCiz();
 }
 
 function filtreSifirla(ek = {}) {
-  Object.assign(durum, { arama: "", kategori: null, kaynakTuru: null, etki: null, yon: null, izleme: false,
+  Object.assign(durum, { arama: "", kategori: null, kaynakTuru: null, karar: "gecsiz", sektor: null, firma: null, yon: null, izleme: false,
                          idler: null, donem: "30", gosterilen: SAYFA }, ek);
   $("arama").value = durum.arama; $("izlemeFiltre").checked = durum.izleme;
   listeyiYenile();
@@ -311,19 +367,21 @@ function kaynakCiz(k) {
 
 /* ================= OLAYLAR ================= */
 document.addEventListener("click", e => {
-  const el = e.target.closest("[data-alan],[data-git-yon],[data-git-kategori],[data-kelime],[data-ozet],[data-gundem],[data-grafik-gun],button,a");
+  const el = e.target.closest("[data-alan],[data-git-yon],[data-git-kategori],[data-git-sektor],[data-git-firma],[data-kelime],[data-ozet],[data-gundem],[data-grafik-gun],button,a");
   if (!el) return;
   if (el.dataset.alan) {
     const alan = el.dataset.alan, deger = el.dataset.deger || null;
     durum[alan] = alan === "donem" ? deger : (durum[alan] === deger ? null : deger);
     durum.gosterilen = SAYFA; return listeyiYenile();
   }
-  if (el.dataset.gitYon) { filtreSifirla({ yon: el.dataset.gitYon, donem: "7" }); return listeyeGit(); }
-  if (el.dataset.gitKategori) { filtreSifirla({ kategori: el.dataset.gitKategori, donem: "7" }); return listeyeGit(); }
+  if (el.dataset.gitYon) { filtreSifirla({ yon: el.dataset.gitYon, donem: "7", karar: null }); return listeyeGit(); }
+  if (el.dataset.gitKategori) { filtreSifirla({ kategori: el.dataset.gitKategori, donem: "7", karar: null }); return listeyeGit(); }
+  if (el.dataset.gitSektor) { filtreSifirla({ sektor: el.dataset.gitSektor, donem: "7", karar: null }); return listeyeGit(); }
+  if (el.dataset.gitFirma) { filtreSifirla({ firma: el.dataset.gitFirma, donem: "90", karar: null }); return listeyeGit(); }
   if (el.dataset.kelime) { filtreSifirla({ arama: el.dataset.kelime, donem: "7" }); return listeyeGit(); }
   if (el.dataset.ozet !== undefined) {
     const idler = JSON.parse($("ozetListesi").dataset.json || "[]")[Number(el.dataset.ozet)] || [];
-    filtreSifirla({ idler }); return listeyeGit();
+    filtreSifirla({ idler, karar: null }); return listeyeGit();
   }
   if (el.dataset.gundem) { GUNDEM_FILTRE = el.dataset.gundem; return gundemCiz(); }
   if (el.dataset.grafikGun) {
@@ -354,7 +412,7 @@ function bolumIzle() {
   const hedef = a => (a.getAttribute("href").split("#")[1] || (a.getAttribute("href") === "./" ? "gundem" : ""));
   const gorunen = new Set();
   const isaretle = () => {
-    const id = window.scrollY < 200 ? "gundem" : ["kaynaklar", "tum", "konular", "gundem"].find(x => gorunen.has(x)) || "gundem";
+    const id = window.scrollY < 200 ? "gundem" : ["kaynaklar", "rakipler", "tum", "konular", "gundem"].find(x => gorunen.has(x)) || "gundem";
     linkler.forEach(a => { if (hedef(a) === id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   };
   if ("IntersectionObserver" in window) {
@@ -362,7 +420,7 @@ function bolumIzle() {
       girdiler.forEach(g => { if (g.isIntersecting) gorunen.add(g.target.id); else gorunen.delete(g.target.id); });
       isaretle();
     }, { rootMargin: "-40% 0px -55% 0px" });
-    ["gundem", "konular", "tum", "kaynaklar"].forEach(id => $(id) && gozlem.observe($(id)));
+    ["gundem", "konular", "tum", "rakipler", "kaynaklar"].forEach(id => $(id) && gozlem.observe($(id)));
   }
   isaretle();
 }
@@ -378,6 +436,8 @@ function bolumIzle() {
   const deger = s => s.status === "fulfilled" ? s.value : null;
 
   SAYFA_VERI = { siteAyar: deger(siteAyar), kur: deger(kur), emtia: deger(emtia) };
+  SEKTORLER = (SAYFA_VERI.siteAyar && SAYFA_VERI.siteAyar.sektorler) || {};
+  RAKIPLER = (SAYFA_VERI.siteAyar && SAYFA_VERI.siteAyar.rakipler) || [];
   gostergeleriCiz();
   ozelZarfYukle(SAYFA_VERI.siteAyar).then(async z => { if (z) await kayitliAnahtarlaAc(); gostergeleriCiz(); });
   ozetCiz(deger(ozet));
@@ -407,6 +467,7 @@ function bolumIzle() {
   gundemCiz();
   kelimeCiz();
   konuCiz();
+  rakipCiz();
   listeyiYenile();
   const q = new URLSearchParams(location.search).get("q");
   if (q) { $("ustArama").value = q; ustAramaUygula(q); }

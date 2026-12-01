@@ -144,6 +144,19 @@ code { background: var(--yuzey2); border: 1px solid var(--cizgi); padding: 0 5px
 .etki.yok { font-weight: 600; color: var(--soluk); }
 .konu-ad { color: var(--soluk); }
 .yz { font-weight: 700; font-size: .74rem; color: var(--soluk); border: 1px solid var(--cizgi2); border-radius: 5px; padding: 0 5px; }
+.karar { display: inline-flex; align-items: center; font-weight: 700; padding: 1px 9px; border-radius: 7px; white-space: nowrap; font-size: .84rem; }
+.karar.k-kritik { background: var(--dus-zemin); color: var(--dus); }
+.karar.k-izle { background: var(--marka-zemin); color: var(--marka-yazi); }
+.karar.k-gec { background: var(--yuzey2); color: var(--soluk); border: 1px solid var(--cizgi); }
+.haber.kritik { background: linear-gradient(90deg, var(--dus-zemin), transparent 55%); }
+.haber.kritik:hover { background: linear-gradient(90deg, var(--dus-zemin), var(--yuzey2) 55%); }
+.firma-etiketi { font-weight: 700; color: var(--t-art); border: 1px solid currentColor; border-radius: 6px; padding: 0 7px; }
+.konu li small .karar { font-size: .74rem; padding: 0 6px; margin-right: 4px; }
+.rakip-bilgi { margin: -2px 0 6px; color: var(--soluk); font-size: .88rem; }
+.rakip-bilgi a { color: var(--marka-yazi); font-weight: 600; }
+.rakip-bos { grid-column: 1 / -1; }
+.rakip-bos h3 { margin: 0 0 6px; font-family: var(--baslik); font-weight: 600; font-size: 1.1rem; }
+.rakip-bos p { margin: 0; color: var(--metin2); max-width: 90ch; }
 .izleme-etiketi { background: var(--marka-zemin); color: var(--marka-yazi); border-radius: 6px; padding: 0 7px; font-weight: 600; }
 .rozet { display: inline-block; font-size: .74rem; font-weight: 700; padding: 0 8px; border-radius: 99px; border: 1px solid currentColor; vertical-align: 2px; margin-left: 8px; }
 .rozet.yeni { color: var(--t-art); }

@@ -53,7 +53,7 @@ def test_gundem_yapisi():
     html = (KOK / "index.html").read_text(encoding="utf-8")
     kimlikler = ["anaGostergeler", "ozetKutu", "ozetListesi", "haberGundem", "gundemFiltre", "dengeDikey", "kelimeler",
                  "sistemDurumu", "konuIzgara", "tum", "filtreDonem", "filtreYon", "filtreKategori", "filtreKaynak",
-                 "filtreEtki", "arama", "izlemeFiltre", "siralama", "haberler", "dahaFazla", "kaynakDurumu", "selamBilgi"]
+                 "filtreKarar", "filtreSektor", "filtreFirma", "rakipIzgara", "rakipler", "arama", "izlemeFiltre", "siralama", "haberler", "dahaFazla", "kaynakDurumu", "selamBilgi"]
     for k in kimlikler:
         assert f'id="{k}"' in html, k
     for eski in ("manset", "ikincil", "digerKap"):

@@ -9,7 +9,7 @@ on:
   workflow_dispatch:        # Actions sekmesinden elle çalıştırmak için
   push:                     # elle ekleme ya da ayar değişince hemen güncelle
     branches: [main]
-    paths: [manuel.csv, kaynaklar.yaml, index.html, haftalik.html, fiyatlar.html, assets/**, scripts/**, kg/**, ozel/**]
+    paths: [manuel.csv, kaynaklar.yaml, puanlama.yaml, puan_duzeltme.csv, index.html, haftalik.html, fiyatlar.html, assets/**, scripts/**, kg/**, ozel/**]
 
 permissions:
   contents: write   # data/ klasörünü depoya kaydetmek için

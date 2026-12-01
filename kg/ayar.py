@@ -13,8 +13,11 @@ def ayar_oku() -> dict:
         ayar = yaml.safe_load((ortak.KOK / "kaynaklar.yaml").read_text(encoding="utf-8")) or {}
     except yaml.YAMLError as e:
         sys.exit(f"HATA: kaynaklar.yaml okunamadı. Girintileri ve tırnakları kontrol edin.\n{e}")
+    from kg.puan import rakip_kaynaklari  # döngüsel içe aktarma olmasın
+    if not isinstance(ayar.get("rakipler"), list):
+        ayar["rakipler"] = []
     gecerli_kaynaklar = []
-    for i, k in enumerate(ayar.get("kaynaklar") or [], start=1):
+    for i, k in enumerate((ayar.get("kaynaklar") or []) + rakip_kaynaklari(ayar["rakipler"]), start=1):
         eksik = [a for a in ("ad", "tur") if not isinstance(k, dict) or not k.get(a)]
         if not eksik and k["tur"] == "google_news" and not k.get("sorgu"):
             eksik = ["sorgu"]

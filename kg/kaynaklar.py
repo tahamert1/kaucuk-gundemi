@@ -282,7 +282,7 @@ def oku_manuel(url: str = "") -> list[dict]:
                 "id": "m" + kimlik(url, baslik),
                 "baslik": baslik, "baslik_ozgun": "", "url": url or "#",
                 "ozet": (s.get("ozet") or "").strip(),
-                "kaynakAdi": (s.get("kaynak") or "LinkedIn").strip(),
+                "kaynakAdi": (s.get("kaynak") or ("LinkedIn (manuel)" if "linkedin" in url.lower() or not url else "Elle eklendi")).strip(),
                 "kaynakTuru": "linkedin" if "linkedin" in url.lower() or not url else "web",
                 "dil": "tr",
                 "kategori": kat if kat in KATEGORILER else "musteri",
@@ -290,5 +290,6 @@ def oku_manuel(url: str = "") -> list[dict]:
                 "etki": etki if etki in ETKILER else "orta",
                 "etki_notu": "", "tarih": iso(tarih), "eklendi": iso(tarih),
                 "ai": False, "manuel": True,
+                "firma_elle": (s.get("firma") or "").strip(), "sektor_elle": (s.get("sektor") or "").strip(),
             })
     return sonuc

@@ -132,15 +132,44 @@ Hiçbir şey yapman gerekmez. İstersen:
 
 ### `manuel.csv` örnek satırı
 ```
-tarih,baslik,url,ozet,kaynak,kategori,yon,etki
-2026-11-27,Bir karbon siyahı üreticisi bakım duruşu duyurdu,https://www.linkedin.com/posts/...,Teslimatlarda iki haftalık gecikme olabilir.,LinkedIn - Örnek Şirket,dolgu,maliyet_artis,orta
+tarih,baslik,url,ozet,kaynak,kategori,yon,etki,firma,sektor
+2026-11-27,Bir karbon siyahı üreticisi bakım duruşu duyurdu,https://www.linkedin.com/posts/...,Teslimatlarda iki haftalık gecikme olabilir.,LinkedIn (manuel),dolgu,maliyet_artis,orta,Örnek Karbon,hammadde
 ```
+- `firma` (isteğe bağlı): haber bir rakip, müşteri ya da tedarikçiyle ilgiliyse adı; sitede **Rakipler** bölümünde görünür.
+- `sektor` (isteğe bağlı): sektör kodu ya da adı (ör. `madencilik` ya da `Madencilik`); boşsa kelimelerden bulunur.
 - `kategori`: dogal, sentetik, dolgu, musteri, mevzuat, makro
 - `yon`: maliyet_artis, maliyet_dusus, talep_artis, talep_dusus, belirsiz
 - `etki`: yuksek, orta, dusuk
 - Metinde virgül varsa o alanı tırnak içine al: `"Fiyat, iki hafta içinde artacak."`
 - Dosyayı Excel'de açıp kaydetmek yerine GitHub'da düzenle (Excel noktalı virgülle kaydedebilir; betik bunu da okur ama en güvenlisi budur).
 - **Depo herkese açık.** Bu dosyaya şirket içi yorum ya da gizli bilgi yazma; sadece haberin kendisini ekle.
+
+## Haber puanı, sektörler ve rakipler
+
+Her haber dört ölçüte göre 0-3 puan alır; toplam 0-12:
+
+| Ölçüt | 3 | 2 | 1 |
+|---|---|---|---|
+| Etki | Rakip/müşteri firma ya da ana hammadde (doğal kauçuk, TSR20, karbon siyahı, SBR, EPDM, butadien) | Sektör kelimesi | Diğer |
+| Ölçek | AB, Avrupa, global, hammadde üretici ülkeler (Tayland, Endonezya…) | Türkiye, Bakanlık, OSD… | Diğer |
+| Zaman | Oldu / şimdi (arttı, başladı, bu hafta) | Önümüzdeki aylar | Uzak vade (2028 sonrası) ya da tarih/olay bildirmeyen haber (varsayılan) |
+| Kesinlik | İmzalandı, başladı, arttı | Onaylandı, ihale açıldı, bekleniyor | Planlanıyor, değerlendiriliyor (varsayılan) |
+
+**Karar:** 9-12 **Kritik** (sitede kırmızı), 6-8 **İzle**, 0-5 **Geç**. "Tüm haberler" listesi varsayılan olarak Geç'leri göstermez
+(soldaki "Karar" filtresinden "Tümü" seçilerek görülür).
+
+| İş | Nasıl |
+|---|---|
+| Puan kurallarını değiştir | `puanlama.yaml` (kelime listeleri ve eşikler; dosyanın başında açıklama var). Bir sonraki çalışmada tüm haberler yeniden puanlanır |
+| Bir haberin puanını elle düzelt | `puan_duzeltme.csv` > yeni satır: `bağlantı,etki,ölçek,zaman,kesinlik` (ör. `https://...,3,2,3,3`). Bu puan kilitlenir, otomatik hesap ezmez |
+| Sektörleri / sektör kelimelerini değiştir | `kaynaklar.yaml` > `sektorler` (10 sektör: otomotiv, ağır ticari ve lojistik, lastik ve kaplama, hammadde, madencilik, raylı sistemler, inşaat ve iş makineleri, savunma ve havacılık, endüstriyel hortum, AB regülasyonları) |
+| Rakip / müşteri / tedarikçi ekle | `kaynaklar.yaml` > en sondaki `rakipler` (örnek kayıt orada). Her firma için Google Haberler araması, varsa RSS, yoksa basın sayfası (günde bir kez, robots.txt izin veriyorsa) kendiliğinden eklenir |
+| Firmanın LinkedIn paylaşımı | Otomatik alınmaz; `manuel.csv`'ye `firma` sütunuyla ekle |
+| Haftalık Excel | Sitede **Haftalık özet > Excel'e aktar**: son 7 günün Kritik ve İzle haberleri (tarih, sektör, firma, başlık, link, karar, puan, maliyet etkisi, aksiyon). Maliyet etkisi ve aksiyon sütunları boş gelir; Excel'de doldurursun (bu bilgiler siteye yazılmaz) |
+| Haberleri hemen çek | Actions > Haberleri güncelle > Run workflow (zaten hafta içi günde 3 kez kendiliğinden çalışır) |
+
+Puan kelime kurallarıyla hesaplanır (yapay zekâ kotası harcanmaz). Kod, ileride yapay zekâ ile puanlamaya geçilebilecek şekilde
+tek bir puanlayıcıdan geçer (`kg/puan.py`).
 
 ### LinkedIn ve forum haberleri neden elle?
 LinkedIn'in kullanım koşulları gönderilerin otomatik çekilmesine izin vermiyor; giriş gerektiren forumlar da aynı durumda.
@@ -314,11 +343,13 @@ seçmeden önce şirket kartıyla açılacak bir hesabın kimde duracağına kar
 | `ozel/fiyatlar.json` | Lisanslı fiyatlar, **şifreli** (`scripts/fiyat_guncelle.py` üretir) |
 | `scripts/fiyat_guncelle.py` | Lisanslı fiyat Excel'ini şifreleyip `ozel/`e yazar |
 | `scripts/kontrol.py` | Kontrol modülü (iş akışı her çalışmada çalıştırır) |
-| `kaynaklar.yaml` | Kaynak listesi, hammadde göstergeleri, izleme listesi, anahtar kelimeler |
-| `manuel.csv` | Elle eklenen haberler |
+| `kaynaklar.yaml` | Kaynak listesi, sektörler, rakipler, hammadde göstergeleri, izleme listesi, anahtar kelimeler |
+| `puanlama.yaml` | Haber puanı kuralları (etki, ölçek, zaman, kesinlik) ve Kritik/İzle/Geç eşikleri |
+| `puan_duzeltme.csv` | Elle düzeltilen puanlar (kilitli) |
+| `manuel.csv` | Elle eklenen haberler (LinkedIn dahil; isteğe bağlı firma ve sektör sütunları) |
 | `scripts/topla.py` | Toplayıcıyı başlatan kısa betik |
 | `kg/` | Toplayıcının kodu, modüllere bölünmüş (listesi ve görevleri: `kg/__init__.py`) |
-| `.github/workflows/guncelle.yml` | Günde iki kez çalıştırma ve yayınlama |
+| `.github/workflows/guncelle.yml` | Hafta içi günde üç kez çalıştırma ve yayınlama |
 | `data/` | Betiğin ürettiği veriler (elle düzenleme) |
 | `tests/test_*.py`, `tests/conftest.py`, `tests/yardimci.py` | Otomatik testler (her modülün kendi test dosyası var) |
 | `tests/fixtures_uret.py`, `tests/fixtures/` | İnternetsiz deneme için örnek dosyalar (tarihler çalışma anında üretilir) |

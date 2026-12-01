@@ -11,10 +11,15 @@ import requests
 
 from kg import ortak
 from kg.ortak import ETKILER, KATEGORILER, YONLER, iso, iso_oku, kelime_var, kucuk, log, metin_al
+from kg.puan import firma_bul, sektor_bul
 
 GEMINI_YONERGE = """Sen Türkiye'de kauçuk karışımı (compound) üreten bir fabrikanın maliyet analistisin.
-Müşteri sektörleri: otomotiv, lastik, havacılık, madencilik. Hammaddeler: doğal kauçuk, sentetik kauçuklar
-(SBR, NBR, EPDM vb.), karbon siyahı, silika, yağlar, kimyasallar. Enerji, kur ve navlun da maliyeti etkiler.
+Müşteri sektörleri: otomotiv (OEM ve Tier-1 yan sanayi), ağır ticari araç ve lojistik, lastik ve lastik kaplama,
+madencilik (konveyör bant), raylı sistemler, inşaat ve iş makineleri, savunma ve havacılık, endüstriyel hortum
+(enerji, tarım, kimya). Hammaddeler: doğal kauçuk, sentetik kauçuklar (SBR, NBR, EPDM vb.), karbon siyahı, silika,
+yağlar, kimyasallar. Enerji, kur, navlun ve AB regülasyonları (EUDR, REACH, CBAM, Euro 7, PFAS) da maliyeti etkiler.
+Müşteri sektörlerinde üretim, satış, sipariş, yatırım ve ihale haberleri talebi etkilediği için ilgilidir;
+kaza, suç, borsa hisse hareketi, iş ilanı ve sektörle ilgisiz yerel haberler ilgisizdir.
 
 Aşağıdaki her haber için şu alanları üret:
 - id: verilen id (değiştirme)
@@ -263,6 +268,10 @@ def zenginlestir(yeniler: list[dict], ayar: dict, yz: YZ) -> list[dict]:
             if yz_uygula(h, y):
                 sonuc.append(h)
             continue
+        if kat is None:  # kauçuk kelimesi yok: müşteri sektörü kelimesi ya da rakip firma geçiyorsa yine ilgili say
+            metin = h["ham_baslik"] + " " + h["ham_metin"]
+            if sektor_bul({"baslik": metin}, ayar.get("sektorler") or {}, {}) or firma_bul({"baslik": metin}, ayar.get("rakipler") or []):
+                kat = h["kategori"] = "musteri"
         if kat is None and (h["kaynak_tur"] != "sayfa_izle" or h.get("kaynak_listesi") in ilgi):
             continue  # YZ yok ve anahtar kelime de tutmadı: ilgisiz say (sayfa izlemede yalnızca ilgi_filtresi açıksa)
         h["baslik"] = ceviri.get(h["id"], h["ham_baslik"])
