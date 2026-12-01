@@ -1,37 +1,25 @@
 {
- "guncelleme": "2026-11-30T13:47:02Z",
+ "guncelleme": "2026-12-01T06:00:39Z",
  "maddeler": [
   {
-   "metin": "Stiren piyasası geçen hafta zayıf bir düşüş yaşarken, arz ve talep dinamiklerinin aşağı yönlü baskısı altında 1,3-butadien fiyatları Kasım ayında gerilemiştir.",
+   "metin": "Çin stoklarındaki düşüş kauçuk piyasasının yüksek kapanmasına yol açarken, 1,3-butadien fiyatları ise Kasım ayında arz ve talep dinamiklerinin aşağı yönlü baskısıyla gerilemiştir.",
    "haber_idleri": [
-    "7ac0da65945c",
+    "3ce4cea950f2",
     "70a4161e3dae"
    ]
   },
   {
-   "metin": "Ukrayna'nın düzenlediği insansız hava aracı saldırısı Rusya'nın petrokimya tesislerini hedef alırken, Rusya'nın 2026'da ham petrol üretiminde rekor düşük seviye öngörmesi maliyet artışı riski oluşturmaktadır.",
-   "haber_idleri": [
-    "fd216ec81455",
-    "6a9ae3f4b717"
-   ]
-  },
-  {
-   "metin": "Zayıf talep ve Çin rekabeti Alman kauçuk tedarikçilerini baskı altına almaktadır.",
-   "haber_idleri": [
-    "13ce36ba6a95"
-   ]
-  },
-  {
-   "metin": "AB, uygulama öncesinde EUDR bilgi sistemini güncellemiştir.",
-   "haber_idleri": [
-    "66f516539b44"
-   ]
-  },
-  {
-   "metin": "Lastik üreticileri artan maliyetler nedeniyle Aralık zammı planlarken, Çinli lastik üreticileri 1 Aralık'ta fiyat artırmıştır.",
+   "metin": "Lastik üreticileri artan maliyetler sebebiyle Aralık ayında zam planlarken, Çinli lastik üreticileri 1 Aralık itibarıyla fiyat artırmış ve Ocak ayı için yeni zam sinyali vermiştir.",
    "haber_idleri": [
     "35b38c79fbe7",
     "4e303d09bea7"
+   ]
+  },
+  {
+   "metin": "AB'nin kompozit madde girdilerine yönelik önlem uygulama ihtimalinin sektöre yıkıcı etkileri olabileceği belirtilirken, AB ayrıca uygulama öncesinde EUDR bilgi sistemini güncellemiştir.",
+   "haber_idleri": [
+    "3793e15a21ff",
+    "66f516539b44"
    ]
   }
  ]
