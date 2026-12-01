@@ -77,3 +77,15 @@ def test_fiyatlar_yapisi():
     css = (KOK / "assets" / "site.css").read_text(encoding="utf-8")
     assert re.search(r"min-width:\s*1440px\)\s*\{\s*\.piyasa-izgara\s*\{\s*grid-template-columns:\s*repeat\(4", css)
     assert re.search(r"\.kilit-formu input \{[^}]*min-height:\s*44px", css)
+
+
+def test_yazdirma_acik_palet():
+    css = (KOK / "assets" / "tema.css").read_text(encoding="utf-8")
+    yazdir = css.split("@media print", 1)[1]
+    m = re.search(r'\[data-tema(?:="koyu")?\][^{]*\{([^}]*)\}', yazdir)
+    assert m, "yazdırmada palet yeniden tanımlanmalı"
+    acik = _palet("acik")
+    blok = dict(re.findall(r"--([a-z0-9-]+)\s*:\s*(#[0-9A-Fa-f]{6})", m.group(1)))
+    assert blok["metin"] == acik["metin"] and blok["zemin"].upper() in ("#FFFFFF", acik["zemin"].upper())
+    h = (KOK / "assets" / "haftalik.css").read_text(encoding="utf-8")
+    assert "Archivo" not in h and "font-stretch" not in h and "#1D2421" not in h and "#000" not in h

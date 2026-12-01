@@ -26,7 +26,10 @@ Sahibi tek kişi, Python bilgisi orta/az. **Maliyet sıfır olmalı, bakım en a
   `ilgi_filtresi: true` (sayfa izlemede anahtar kelime filtresi), `desen` (metin ya da liste; listede hepsi geçmeli), url'de `{yil}`.
   Emtia: varsayılan FRED; `kaynak: dunya_bankasi` + `sutun` (Pink Sheet), `donusum: cent_lb | usd_kg`; `pink_sheet_url` yedek adres.
 - `manuel.csv` (+ isteğe bağlı Google E-Tablo CSV): elle eklenen haberler (LinkedIn).
-- `index.html` + `assets/site.css` + `assets/ortak.js` + `assets/site.js`: derleme adımı olmayan statik site.
+- `index.html` + `assets/tema.css` + `assets/site.css` + `assets/tema.js` + `assets/ortak.js` + `assets/site.js`: derleme adımı olmayan statik site.
+  `tema.css`: iki palet (`[data-tema="acik"|"koyu"]`, WCAG AA; `tests/test_tema.py` ölçer), yazı tipleri (Lexend, Source Sans 3, IBM Plex Mono),
+  yazı boyutu (`data-boyut` 1/2/3), üç sayfanın ortak üst menüsü. Tema `<head>` içindeki küçük betikle boyamadan önce uygulanır; seçim
+  localStorage'da (`kg_tema`, `kg_boyut`). Renk yazarken sabit hex değil değişken kullan; emoji ikon yok (satır içi SVG, ör. `KILIT_SVG`).
   Ana sayfanın üstünde `ana_gostergeler` (8 kart; lisanslılar parolayla açılır). `fiyatlar.html` + `assets/fiyatlar.js`: Fiyatlar sekmesi.
   `ortak.js` iki sayfanın ortak kodudur (yardımcılar, grafik, kartlar, WebCrypto şifre çözme); `site.js` yalnızca haberler.
   `haftalik.html` + `assets/haftalik.js` + `assets/haftalik.css`: yazdırılabilir haftalık yönetim özeti (aynı JSON'ları okur). Veriyi `data/*.json`'dan okur.
