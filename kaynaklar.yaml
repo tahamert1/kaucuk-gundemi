@@ -426,6 +426,7 @@ manuel_csv_url: ""
 # Hammadde göstergeleri. Kapatmak için: aktif: false
 #   Varsayılan kaynak FRED (St. Louis Fed, anahtarsız): seri kodunu fred.stlouisfed.org'da arayıp bulabilirsin.
 #   kaynak: dunya_bankasi -> Dünya Bankası "Pink Sheet" aylık fiyatları; sutun = dosyadaki başlığın başı.
+#   canli: true -> (yalnızca Brent) günün fiyatı haber/finans sitelerinden eklenir.
 #   donusum: cent_lb (¢/lb) ya da usd_kg ($/kg) -> sitede $/ton ve bugünkü kurla TL/kg karşılığı da gösterilir.
 emtia:
   - seri: TSR20
@@ -462,7 +463,8 @@ emtia:
     ad: Brent petrol
     birim: "$/varil"
     siklik: günlük
-    aciklama: "ABD Enerji Bilgi İdaresi (EIA). Birkaç gün gecikmeli yayımlanır."
+    canli: true      # geçmiş FRED/EIA (haftalık toplu yayımlanır); son günler BloombergHT, olmazsa Döviz.com sayfasından
+    aciklama: "Geçmiş: ABD Enerji Bilgi İdaresi (EIA). Son günler: BloombergHT / Döviz.com güncel fiyatı (gün içi değer)."
   - seri: PRUBBUSDM
     ad: Doğal kauçuk (IMF)
     birim: "¢/lb"

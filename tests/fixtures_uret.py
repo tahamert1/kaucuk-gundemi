@@ -85,6 +85,12 @@ def uret(hedef: Path) -> Path:
                 satir.append(f"{d:%Y-%m-%d}," + ("." if i % 7 == 0 else f"{taban + (i % 9) * 0.8:.2f}"))
         (hedef / f"fred-{ad}.csv").write_text("\n".join(satir) + "\n", encoding="utf-8")
     pink_sheet(hedef / "pink-sheet.xlsx", now)
+    # Güncel Brent: haber/finans sitelerinin sayfa metni (01.12.2026 canlı sayfalardan kısaltıldı)
+    (hedef / "canli-bloomberght.html").write_text(
+        f"<html><body><h1>BRENT PETROL (CO1:COM)</h1><div>91,65</div><div>%1,34</div>"
+        f"<span>Güncelleme: {now:%d/%m/%Y} 14:49:47</span></body></html>", encoding="utf-8")
+    (hedef / "canli-doviz.html").write_text(
+        "<html><body><div>Brent Petrol Son ( 14:50 ) $91,88 %1,59 ( $1,44 ) Önceki Kapanış $90,44</div></body></html>", encoding="utf-8")
     fred("DCOILBRENTEU", 100, 80)
     fred("PRUBBUSDM", 30, 95, True)
     fred("WPU07110224", 30, 240, True)
