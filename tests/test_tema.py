@@ -89,3 +89,17 @@ def test_yazdirma_acik_palet():
     assert blok["metin"] == acik["metin"] and blok["zemin"].upper() in ("#FFFFFF", acik["zemin"].upper())
     h = (KOK / "assets" / "haftalik.css").read_text(encoding="utf-8")
     assert "Archivo" not in h and "font-stretch" not in h and "#1D2421" not in h and "#000" not in h
+
+
+def test_analiz_yapisi():
+    js = (KOK / "assets" / "analiz.js").read_text(encoding="utf-8")
+    for f in ("function buyukGrafik(", "function degisimTablosu(", "function cubukGrafik(", "function analizOlaylari("):
+        assert f in js, f
+    html = (KOK / "fiyatlar.html").read_text(encoding="utf-8")
+    for k in ("analiz", "analizSeriler", "analizGrafik", "analizTablo", "analizEndeks", "wdkGrafik", "tipGrafik"):
+        assert f'id="{k}"' in html, k
+    assert html.index("assets/ortak.js?v=SURUM") < html.index("assets/analiz.js?v=SURUM") < html.index("assets/fiyatlar.js?v=SURUM")
+    for tema in ("acik", "koyu"):                       # grafik serisi renkleri yüzeyde en az 3:1 (çizgi/işaret)
+        p = _palet(tema)
+        for i in range(1, 9):
+            assert _oran(p[f"g{i}"], p["yuzey"]) >= 3, (tema, i, round(_oran(p[f"g{i}"], p["yuzey"]), 2))

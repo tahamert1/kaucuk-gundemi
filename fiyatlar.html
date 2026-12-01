@@ -43,7 +43,7 @@ h.dataset.tema=t||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)')
       <button type="button" class="dugme" id="yazdir"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>Yazdır / PDF</button>
     </div>
   </header>
-  <nav class="sayfa-ici" aria-label="Bu sayfada"><a href="#kurlar">Kurlar</a><a href="#hammaddeler">Hammaddeler</a><a href="#lisansli">Lisanslı fiyatlar</a></nav>
+  <nav class="sayfa-ici" aria-label="Bu sayfada"><a href="#analiz">Grafik analizi</a><a href="#kurlar">Kurlar</a><a href="#hammaddeler">Hammaddeler</a><a href="#lisansli">Lisanslı fiyatlar</a></nav>
 </div>
 
 <main class="sarmal" id="icerik" tabindex="-1">
@@ -54,6 +54,30 @@ h.dataset.tema=t||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)')
       <p id="gostergeTarih"></p>
     </div>
     <div class="kpi" id="anaGostergeler"></div>
+  </section>
+
+  <section class="bolum" id="analiz" aria-labelledby="analiz-baslik">
+    <div class="bolum-baslik">
+      <h2 id="analiz-baslik">Grafik analizi</h2>
+      <p>Bir ya da birkaç seri seçin; birden fazla seri ilk noktası 100 olacak şekilde karşılaştırılır.</p>
+    </div>
+    <div class="kart analiz-kart">
+      <div class="analiz-ust">
+        <div class="seri-sec" id="analizSeriler" role="group" aria-label="Grafikte gösterilecek seriler"></div>
+        <div class="analiz-arac">
+          <div class="donem-sec" id="analizDonem" role="group" aria-label="Analiz dönemi">
+            <button type="button" data-analiz-ay="3" aria-pressed="false">3 ay</button>
+            <button type="button" data-analiz-ay="6" aria-pressed="false">6 ay</button>
+            <button type="button" data-analiz-ay="12" aria-pressed="true">12 ay</button>
+            <button type="button" data-analiz-ay="0" aria-pressed="false">Tümü</button>
+          </div>
+          <label class="anahtar"><input type="checkbox" id="analizEndeks"> 100 bazlı karşılaştır</label>
+        </div>
+      </div>
+      <div class="analiz-grafik" id="analizGrafik"></div>
+      <div class="tablo-kaydir"><table class="ozel-tablo analiz-tablo" id="analizTablo"></table></div>
+      <p class="bilgi" id="analizNot"></p>
+    </div>
   </section>
 
   <section class="bolum" id="kurlar" aria-labelledby="kur-baslik">
@@ -81,6 +105,10 @@ h.dataset.tema=t||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)')
     <div class="kilit-kap" id="ozelKilit" hidden></div>
     <div id="ozelDurum"></div>
     <div class="piyasa-izgara" id="ozelIzgara"></div>
+    <div class="lisans-grafikler">
+      <section class="kart" id="wdkGrafik" aria-label="WDK endeksi değişim grafiği" hidden></section>
+      <section class="kart" id="tipGrafik" aria-label="Tip fiyatları grafiği" hidden></section>
+    </div>
     <div id="ozelTablolar"></div>
   </section>
 
@@ -89,6 +117,7 @@ h.dataset.tema=t||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)')
 
 <script src="assets/tema.js?v=SURUM"></script>
 <script src="assets/ortak.js?v=SURUM"></script>
+<script src="assets/analiz.js?v=SURUM"></script>
 <script src="assets/fiyatlar.js?v=SURUM"></script>
 </body>
 </html>
