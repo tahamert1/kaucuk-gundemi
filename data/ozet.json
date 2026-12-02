@@ -1,32 +1,39 @@
 {
- "guncelleme": "2026-12-02T07:32:58Z",
+ "guncelleme": "2026-12-02T11:08:37Z",
  "maddeler": [
   {
-   "metin": "Ham petrol fiyatlarındaki artış ve Hürmüz Boğazı'ndaki nakliye endişeleri lastik hisselerinin gerilemesine ve maliyetlerin yükselmesine yol açmıştır.",
+   "metin": "Doğal kauçuk aktörleri, 10 yıllık yasağa karşı protesto düzenledi.",
+   "haber_idleri": [
+    "84d782a3b7bf"
+   ]
+  },
+  {
+   "metin": "Otomotiv sektöründe kasım ayı satışları sert bir şekilde daraldı.",
+   "haber_idleri": [
+    "27f2ca4d13e4",
+    "5375b3064db9",
+    "07272f0028f9",
+    "cdca5dbbf048",
+    "1ec0c8d63252",
+    "7cedb49afb7d",
+    "aa707a1f6ef4",
+    "76d56f2d15d1",
+    "4979133a5738"
+   ]
+  },
+  {
+   "metin": "Hürmüz Boğazı'ndaki nakliye endişeleri ve ham petrol fiyatlarındaki artış kauçuk fiyatlarını yukarı çekti.",
    "haber_idleri": [
     "b7da79262bbb",
-    "723e695b9235"
+    "723e695b9235",
+    "86ed12262f31"
    ]
   },
   {
-   "metin": "Petrol ve yen hareketleri kauçuk fiyatlarını yukarı çekerken, Çin'deki azalan depo stokları da kauçuk vadeli işlemlerini artırmıştır.",
+   "metin": "Ford'un Köln'de üretimi durdurma kararı Alman otomotiv devlerindeki krizin büyüdüğünü gösterdi.",
    "haber_idleri": [
-    "86ed12262f31",
-    "422fcc27e001"
-   ]
-  },
-  {
-   "metin": "Avrupa Birliği'nde Euro 7 standardının resmi olarak yürürlüğe girmesi ve artan gereksinimler sektörü etkilemektedir.",
-   "haber_idleri": [
-    "9539e06ca6ed",
-    "a668cc00470b"
-   ]
-  },
-  {
-   "metin": "Ford'un Avrupa'daki EV projelerini iptal etmesi ve Köln fabrikasındaki araç üretimini durdurması talep düşüşü riskleri barındırmaktadır.",
-   "haber_idleri": [
-    "1aff48fac700",
-    "55e5703d10be"
+    "1496be76875c",
+    "043b568ca87c"
    ]
   }
  ]
