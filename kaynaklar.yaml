@@ -14,6 +14,9 @@
 # dil: tr | en | de    -> tr değilse başlık Türkçeye çevrilir
 # kaynak_turu: haber | web | linkedin
 # ozet_goster: false   -> haberin metni alınmaz, sadece başlık + bağlantı (telif)
+# sektor: otomotiv     -> bu kaynağın haberleri o sektöre atanır (kodlar: aşağıda "sektorler"). Yoksa kelimelerden bulunur.
+# haric: [kaza, borsa] -> başlığında bu kelimelerden biri geçen haber alınmaz (gürültü ayıklama)
+# siklik: gunluk       -> kaynak günde en fazla bir kez istenir (ör. rakip sitesi)
 
 kaynaklar:
   # ---------- Türkçe ----------
@@ -24,24 +27,27 @@ kaynaklar:
   # butadien, EPDM, "karbon siyahı", "lastik fiyatları", petrokimya (tek olayla siteyi dolduruyor, dolaylı ilgili).
   - ad: "Google Haberler: doğal kauçuk"
     tur: google_news
+    sektor: hammadde
     sorgu: '"doğal kauçuk"'
     dil: tr
     kaynak_turu: haber
 
   - ad: "Google Haberler: sentetik kauçuk"
     tur: google_news
+    sektor: hammadde
     sorgu: '"sentetik kauçuk"'
     dil: tr
     kaynak_turu: haber
 
   - ad: "Google Haberler: kauçuk ve lastik sektörü"
     tur: google_news
-    sorgu: '"kauçuk sektörü" OR "lastik sektörü" OR "Kauçuk Derneği" OR İKMİB'
+    sorgu: '"kauçuk sektörü" OR "lastik sektörü" OR "Kauçuk Derneği" OR İKMİB OR "lastik kaplama"'
     dil: tr
     kaynak_turu: haber
 
   - ad: "Google Haberler: otomotiv sektörü (OSD, OİB)"
     tur: google_news
+    sektor: otomotiv
     sorgu: 'otomotiv üretim OR ihracat OSD OR OİB'    # Türkiye'deki ana müşteri sektörü
     dil: tr
     kaynak_turu: haber
@@ -63,36 +69,42 @@ kaynaklar:
   # ---------- İngilizce ----------
   - ad: "Google News: natural rubber"
     tur: google_news
+    sektor: hammadde
     sorgu: '"natural rubber" OR "rubber futures" OR "rubber prices"'
     dil: en
     kaynak_turu: haber
 
   - ad: "Google News: synthetic rubber & butadiene"
     tur: google_news
+    sektor: hammadde
     sorgu: '"synthetic rubber" OR butadiene OR "styrene butadiene" OR EPDM'
     dil: en
     kaynak_turu: haber
 
   - ad: "Google News: carbon black & silica"
     tur: google_news
+    sektor: hammadde
     sorgu: '"carbon black" OR "precipitated silica" OR "rubber chemicals" OR 6PPD OR "zinc oxide" tire OR tyre OR rubber'
     dil: en
     kaynak_turu: haber
 
   - ad: "Google News: EUDR & regulation"
     tur: google_news
+    sektor: ab_regulasyon
     sorgu: 'EUDR rubber OR "deforestation regulation" rubber OR REACH rubber'
     dil: en
     kaynak_turu: haber
 
   - ad: "Google News: automotive production Europe"
     tur: google_news
+    sektor: otomotiv
     sorgu: '"car sales" OR "car production" OR "vehicle production" Europe'
     dil: en
     kaynak_turu: haber
 
   - ad: "Google News: tyre makers"
     tur: google_news
+    sektor: lastik
     sorgu: '"tyre makers" OR "tire makers" OR "tyre manufacturers" price OR costs OR demand'   # lastik zamları, maliyet
     dil: en
     kaynak_turu: haber
@@ -108,6 +120,7 @@ kaynaklar:
     ozet_goster: false
   - ad: "Argus Media (petrokimya başlıkları)"
     tur: google_news
+    sektor: hammadde
     sorgu: 'site:argusmedia.com butadiene OR styrene OR "synthetic rubber" OR cracker'
     dil: en
     kaynak_turu: haber
@@ -122,6 +135,7 @@ kaynaklar:
 
   - ad: "SunSirs (rubber)"
     tur: google_news
+    sektor: hammadde
     sorgu: 'site:sunsirs.com rubber'
     dil: en
     kaynak_turu: haber
@@ -142,12 +156,14 @@ kaynaklar:
     kaynak_turu: haber
   - ad: "Tyrepress"
     tur: rss
+    sektor: lastik
     url: "https://www.tyrepress.com/category/news/feed/"
     dil: en
     kaynak_turu: haber
     yapay_zeka: false    # robots.txt: ai-train=no. Haberleri Gemini'ye gönderilmez, anahtar kelimeyle etiketlenir
   - ad: "Tire Technology International"
     tur: rss
+    sektor: lastik
     url: "https://www.tiretechnologyinternational.com/feed"
     dil: en
     kaynak_turu: haber
@@ -159,6 +175,7 @@ kaynaklar:
     aktif: false   # robots.txt tüm otomatik erişimi yasaklıyor (Disallow: /). Açmayın.
   - ad: "Tire Review"
     tur: rss
+    sektor: lastik
     url: "https://www.tirereview.com/feed/"
     dil: en
     kaynak_turu: haber
@@ -177,18 +194,21 @@ kaynaklar:
   #   url'de {yil} -> içinde bulunulan yıl (o yılın sayfası henüz yoksa önceki yıl)
   - ad: "ANRPC duyuruları"
     tur: sayfa_izle
+    sektor: hammadde
     url: "https://www.anrpc.org/media/news-from-secretariat"
     desen: "/newsla/"
     dil: en
     kaynak_turu: web
   - ad: "ANRPC piyasa haberleri"
     tur: sayfa_izle
+    sektor: hammadde
     url: "https://www.anrpc.org/market-news"
     desen: "anrpc.org/news/"
     dil: en
     kaynak_turu: haber
   - ad: "IRSG (Uluslararası Kauçuk Çalışma Grubu)"
     tur: sayfa_izle
+    sektor: hammadde
     url: "https://www.rubberstudy.org/news"
     desen: "/content/"
     dil: en
@@ -221,6 +241,7 @@ kaynaklar:
     kaynak_turu: web
   - ad: "AB Komisyonu: EUDR haberleri"
     tur: sayfa_izle
+    sektor: ab_regulasyon
     url: "https://environment.ec.europa.eu/topics/forests/eu-deforestation-regulation-eudr_en"
     desen: ["/news/", "eudr"]   # listede hepsi bağlantıda geçmeli
     dil: en
@@ -231,6 +252,134 @@ kaynaklar:
     desen: "haberoku.asp?id="
     dil: tr
     kaynak_turu: web
+
+  # ---------- Müşteri sektörleri ve AB mevzuatı (01.12.2026 canlı denendi) ----------
+  # Gürültülü sorgularda "haric" ile kaza, borsa, iş ilanı haberleri ayıklanır. Yapay zekâ da ilgisizleri eler.
+  # Türkçe "lastik kaplama" ve "endüstriyel hortum" aramaları 7-30 günde 0-1 sonuç verdi; İngilizce sorgular kullanılıyor.
+  - ad: "Google Haberler: otomotiv yan sanayi (Tier-1)"
+    tur: google_news
+    sektor: otomotiv
+    sorgu: '"otomotiv yan sanayi" OR TAYSAD OR "otomotiv tedarik"'
+    dil: tr
+
+  - ad: "Google News: auto suppliers (Tier-1)"
+    tur: google_news
+    sektor: otomotiv
+    sorgu: '"auto supplier" OR "automotive supplier" OR "Tier 1 supplier" OR "auto parts maker"'
+    dil: en
+    gun: 3
+
+  - ad: "Google Haberler: ağır ticari araç"
+    tur: google_news
+    sektor: agir_ticari
+    sorgu: '"ağır ticari araç" OR "ticari araç pazarı" OR "kamyon pazarı" OR "kamyon üretimi" OR "otobüs üretimi"'
+    dil: tr
+    haric: [kaza, yaralandı, öldü]
+
+  - ad: "Google News: trucks & commercial vehicles"
+    tur: google_news
+    sektor: agir_ticari
+    sorgu: '"truck orders" OR "truck production" OR "commercial vehicle market" OR "heavy-duty truck"'
+    dil: en
+    gun: 3
+    haric: [crash, killed, accident]
+
+  - ad: "Google News: retread & tread rubber"
+    tur: google_news
+    sektor: lastik
+    sorgu: 'retreaded OR retreading OR "tread rubber" OR "retread plant"'
+    dil: en
+    gun: 7
+    haric: [nfl, game, season]
+
+  - ad: "Google Haberler: madencilik"
+    tur: google_news
+    sektor: madencilik
+    sorgu: '"madencilik sektörü" OR "maden ihracatı" OR "konveyör bant"'
+    dil: tr
+    haric: [borsa, bist, endeks, hisse]
+
+  - ad: "Google News: mining equipment"
+    tur: google_news
+    sektor: madencilik
+    sorgu: '"mining equipment" OR "mining output" OR "mine production" OR "mining conveyor"'
+    dil: en
+    gun: 3
+    haric: [body, killed, police]
+
+  - ad: "Google Haberler: raylı sistemler"
+    tur: google_news
+    sektor: rayli
+    sorgu: '"raylı sistem" OR "hızlı tren projesi" OR "demiryolu yatırımı" OR lokomotif OR "vagon üretimi"'
+    dil: tr
+    gun: 3
+    haric: [işçi alımı, personel alımı, kaza, bilet, sefer saatleri]
+
+  - ad: "Google News: rolling stock & rail"
+    tur: google_news
+    sektor: rayli
+    sorgu: '"rolling stock" OR "railway contract" OR "rail tender"'
+    dil: en
+    gun: 3
+
+  - ad: "Google Haberler: inşaat ve iş makineleri"
+    tur: google_news
+    sektor: insaat
+    sorgu: '"iş makinesi pazarı" OR "iş makineleri" OR İMDER OR "inşaat sektörü" OR "altyapı yatırımı"'
+    dil: tr
+    gun: 3
+    haric: [devrildi, kaza, öldü, yaralandı, hisse senedi, akaryakıt]
+
+  - ad: "Google News: construction equipment"
+    tur: google_news
+    sektor: insaat
+    sorgu: '"construction equipment" OR "construction machinery" OR earthmoving'
+    dil: en
+    gun: 3
+    haric: [killed, crash]
+
+  - ad: "Google Haberler: savunma ve havacılık"
+    tur: google_news
+    sektor: savunma
+    sorgu: '"savunma sanayii ihracatı" OR "savunma ve havacılık sanayi" OR "havacılık sanayi" OR "savunma sanayii" üretim'
+    dil: tr
+    gun: 3
+    haric: [casus, mit, hisse, borsa]
+
+  - ad: "Google News: aerospace & defence production"
+    tur: google_news
+    sektor: savunma
+    sorgu: '"aerospace supply chain" OR "defence production" OR "defense production" OR "aerospace parts"'
+    dil: en
+    gun: 3
+
+  - ad: "Google News: industrial & hydraulic hose"
+    tur: google_news
+    sektor: hortum
+    sorgu: '"industrial hose" OR "hydraulic hose" OR "rubber hose" OR "hose manufacturer"'
+    dil: en
+    gun: 14
+    haric: [cocaine, rcmp, police, zoo]
+
+  - ad: "Google News: CBAM, Euro 7, ELV"
+    tur: google_news
+    sektor: ab_regulasyon
+    sorgu: 'CBAM OR "Euro 7" OR "end-of-life vehicles"'
+    dil: en
+    gun: 3
+
+  - ad: "Google News: tyre abrasion & PFAS"
+    tur: google_news
+    sektor: ab_regulasyon
+    sorgu: '"tyre abrasion" OR "tire abrasion" OR "PFAS restriction" OR "ELV regulation"'
+    dil: en
+    gun: 7
+
+  - ad: "Google Haberler: AB mevzuatı (SKDM, Yeşil Mutabakat)"
+    tur: google_news
+    sektor: ab_regulasyon
+    sorgu: '"sınırda karbon" OR SKDM OR "Yeşil Mutabakat" OR "Euro 7" OR "AB taksonomi"'
+    dil: tr
 
 # Bu kelimelerden biri geçen haberler sitede işaretlenir ve
 # "Sadece izleme listesi" filtresiyle ayrıca görülebilir.
@@ -277,6 +426,7 @@ manuel_csv_url: ""
 # Hammadde göstergeleri. Kapatmak için: aktif: false
 #   Varsayılan kaynak FRED (St. Louis Fed, anahtarsız): seri kodunu fred.stlouisfed.org'da arayıp bulabilirsin.
 #   kaynak: dunya_bankasi -> Dünya Bankası "Pink Sheet" aylık fiyatları; sutun = dosyadaki başlığın başı.
+#   canli: true -> (yalnızca Brent) günün fiyatı haber/finans sitelerinden eklenir.
 #   donusum: cent_lb (¢/lb) ya da usd_kg ($/kg) -> sitede $/ton ve bugünkü kurla TL/kg karşılığı da gösterilir.
 emtia:
   - seri: TSR20
@@ -313,7 +463,8 @@ emtia:
     ad: Brent petrol
     birim: "$/varil"
     siklik: günlük
-    aciklama: "ABD Enerji Bilgi İdaresi (EIA). Birkaç gün gecikmeli yayımlanır."
+    canli: true      # geçmiş FRED/EIA (haftalık toplu yayımlanır); son günler BloombergHT, olmazsa Döviz.com sayfasından
+    aciklama: "Geçmiş: ABD Enerji Bilgi İdaresi (EIA). Son günler: BloombergHT / Döviz.com güncel fiyatı (gün içi değer)."
   - seri: PRUBBUSDM
     ad: Doğal kauçuk (IMF)
     birim: "¢/lb"
@@ -333,32 +484,32 @@ emtia:
 # Excel'in bir sayfasında "Tarih" başlıklı bir sütun ve bu başlıklardan en az biri olmalı.
 ozel_fiyatlar:
   - kod: SICOM
-    ad: SICOM TSR20 (aylık ort.)
+    ad: SICOM
     birim: "$/t"
     siklik: aylık
     sutun: [SICOM, SICOM (USD), SICOM TSR20]
     aciklama: "SGX/SICOM TSR20, aylık ortalama, USD/ton (şirket aboneliğinden)."
   - kod: ICIS_BDE
-    ad: ICIS Bütadien FD NWE
+    ad: ICIS BDE
     birim: "€/t"
     siklik: aylık
     sutun: [ICIS BDE, ICIS BDE (EUR) Monthly FD NWE, BDE]
     aciklama: "ICIS bütadien aylık kontrat, FD Kuzeybatı Avrupa, EUR/ton (şirket aboneliğinden)."
   - kod: ICIS_STY
-    ad: ICIS Stiren FD NWE (barge)
+    ad: ICIS STY
     birim: "€/t"
     siklik: aylık
     sutun: [ICIS STY, ICIS STY (EUR)Monthly FD NWE BARGE, STY]
     aciklama: "ICIS stiren aylık, FD Kuzeybatı Avrupa barge, EUR/ton (şirket aboneliğinden)."
   - kod: PLATTS
-    ad: Platts %1 NWE
+    ad: PLATTS
     birim: "$/t"
     siklik: aylık
     sutun: [PLATTS, PLATTS %1 NWE (USD), Platts %1 NWE]
     aciklama: "S&P Global Platts %1 NWE, aylık, USD/ton (şirket aboneliğinden)."
 
 # ---------- Ana sayfanın en üstündeki göstergeler (soldan sağa) ----------
-# Kurlar: USD/TRY, EUR/TRY, EUR/USD, GBP/TRY, CNY/TRY, 100 JPY/TRY · Hammadde: emtia > seri kodu · Lisanslı: ozel_fiyatlar > kod
+# Kurlar: USD/TRY, EUR/TRY, EUR/USD · Hammadde: emtia > seri kodu · Lisanslı: ozel_fiyatlar > kod
 ana_gostergeler: [USD/TRY, EUR/TRY, EUR/USD, DCOILBRENTEU, SICOM, ICIS_BDE, ICIS_STY, PLATTS]
 
 # ---------- Kontrol modülü: fiyat uyarıları ----------
@@ -391,3 +542,57 @@ pink_sheet_url: ""
 
 # Haberlerin sitede kaç gün tutulacağı
 arsiv_gun: 90
+
+# ---------- Sektörler ----------
+# Her haber bir sektöre atanır: önce kaynağın "sektor" alanı, yoksa bu kelimeler (en çok eşleşen).
+# Sektör kelimeleri puanlamada da kullanılır (puanlama.yaml > "@sektor": etki 2).
+# Yapay zekâ çalışmazken kauçuk kelimesi geçmeyen haber, bu kelimelerden biri geçiyorsa yine listelenir.
+sektorler:
+  otomotiv:
+    ad: Otomotiv (OEM / Tier-1)
+    kelimeler: [otomotiv, automotive, otomobil, araç üretimi, vehicle production, car sales, car production, OSD, OİB, OEM, Tier 1, auto supplier, automotive supplier, yan sanayi, TAYSAD]
+  agir_ticari:
+    ad: Ağır ticari araç ve lojistik
+    kelimeler: [ağır ticari, ticari araç, kamyon, otobüs, truck, trucks, commercial vehicle, heavy-duty, lojistik, logistics]
+  lastik:
+    ad: Lastik ve kaplama
+    kelimeler: [lastik, tire, tires, tyre, tyres, retread, retreading, retreaded, lastik kaplama, tread rubber, reifen]
+  hammadde:
+    ad: Hammadde ve petrokimya
+    kelimeler: [doğal kauçuk, doğal kauçuğ, natural rubber, sentetik kauçuk, sentetik kauçuğ, synthetic rubber, butadien, butadiene, SBR, NBR, EPDM, karbon siyahı, carbon black, silika, silica, petrokimya, petrochemical, stiren, styrene, TSR20]
+  madencilik:
+    ad: Madencilik
+    kelimeler: [madencilik, maden, mining, konveyör, conveyor]
+  rayli:
+    ad: Raylı sistemler
+    kelimeler: [raylı sistem, hızlı tren, demiryolu, lokomotif, vagon, TÜRASAŞ, railway, rolling stock, rail tender]
+  insaat:
+    ad: İnşaat, altyapı ve iş makineleri
+    kelimeler: [inşaat, iş makinesi, iş makineleri, İMDER, altyapı, construction equipment, construction machinery, earthmoving, excavator, ekskavatör]
+  savunma:
+    ad: Savunma ve havacılık
+    kelimeler: [savunma sanayi, havacılık, defence, defense, aerospace, aviation, İHA]
+  hortum:
+    ad: Endüstriyel hortum
+    kelimeler: [hortum, hose, hydraulic hose, hidrolik hortum]
+  ab_regulasyon:
+    ad: AB regülasyonları ve sürdürülebilirlik
+    kelimeler: [CBAM, SKDM, sınırda karbon, Yeşil Mutabakat, Green Deal, Euro 7, EUDR, REACH, PFAS, end-of-life vehicles, tyre abrasion, tire abrasion, deforestation regulation, ormansızlaşma]
+
+# ---------- Rakipler ----------
+# Rakip, müşteri ya da tedarikçi firmaların haberleri. Her firma için kendiliğinden:
+#   - Google Haberler araması: "arama adları" + (fabrika OR fiyat OR kapasite OR yatırım OR plant OR price OR capacity OR acquisition)
+#   - rss_url varsa sitenin RSS akışı
+#   - basin_sayfasi_url varsa haber/basın sayfası günde bir kez kontrol edilir (robots.txt izin vermezse istenmez)
+# Haberde arama adlarından biri geçerse "firma" etiketi konur, sitede "Rakipler" bölümünde görünür ve puanda etki 3 alır.
+# LinkedIn paylaşımları otomatik alınmaz: manuel.csv'ye "firma" sütunuyla elle eklenir.
+# grup: kaplama rakibi | hamur rakibi | müşteri | tedarikçi
+# Yurt içi rakipler henüz eklenmedi. Örnek kayıt (başındaki # işaretlerini kaldırıp doldurun):
+#  - firma: "Örnek Kauçuk A.Ş."
+#    grup: hamur rakibi
+#    arama_adlari: ["Örnek Kauçuk", "Ornek Rubber"]
+#    web_sitesi: "https://www.ornek.com.tr"
+#    rss_url: ""                     # varsa
+#    basin_sayfasi_url: ""           # RSS yoksa haber/basın sayfası
+#    dil: tr                         # Google araması dili: tr ya da en
+rakipler: []

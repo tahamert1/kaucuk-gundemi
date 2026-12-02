@@ -15,9 +15,12 @@ const YONLER = {
   talep_dusus:   { ad: "Talep düşüşü",   renk: "var(--talep-dusus)" },
   belirsiz:      { ad: "Yönü belirsiz",  renk: "var(--belirsiz)" }
 };
-const ETKI = { yuksek: "Yüksek", orta: "Orta", dusuk: "Düşük" };
-const ETKI_SIRA = { yuksek: 3, orta: 2, dusuk: 1 };
-const GUN = 864e5, EN_FAZLA = 10;
+const KARARLAR = { kritik: "Kritik", izle: "İzle", gec: "Geç" };
+const GUN = 864e5, EN_FAZLA = 12;
+let SEKTORLER = {};     // site_ayar.json > sektorler
+let HAFTA = [];         // son 7 günün Kritik ve İzle haberleri (Excel'e aktarılır)
+const puanOf = h => (h.puan && h.puan.toplam) || 0;
+const kararOf = h => (h.puan && h.puan.karar) || "gec";
 
 const $ = id => document.getElementById(id);
 const kacis = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -45,24 +48,43 @@ function haftalik(seri) {
   return { son, sonT, once: once[1], onceT: once[0], degisim: (son / once[1] - 1) * 100 };
 }
 
+// Son 7 günün Kritik ve İzle haberleri, puana göre (eşitse daha çok kaynakta geçen, sonra yeni olan önce)
 function gelismeler(haberler, simdi) {
-  const son7 = haberler.filter(h => simdi - new Date(h.tarih) < 7 * GUN);
-  const sirala = l => l.sort((a, b) => ((ETKI_SIRA[b.etki] || 0) - (ETKI_SIRA[a.etki] || 0)) ||
-    ((b.benzerler || []).length - (a.benzerler || []).length) || (new Date(b.tarih) - new Date(a.tarih)));
-  let secilen = sirala(son7.filter(etiketli));
-  if (secilen.length < EN_FAZLA) secilen = secilen.concat(sirala(son7.filter(h => !etiketli(h))).slice(0, EN_FAZLA - secilen.length));
-  secilen = secilen.slice(0, EN_FAZLA);
-  $("hGelismeler").innerHTML = secilen.length ? secilen.map(h => {
-    const y = YONLER[h.yon] || YONLER.belirsiz, ek = (h.benzerler || []).length;
-    return `<li style="border-left-color:${etiketli(h) ? y.renk : "var(--cizgi)"}">
-      <div class="h-etiket">${etiketli(h)
-        ? `<span style="color:${y.renk}">${y.ad}</span>${h.etki ? ` · Etki: ${ETKI[h.etki]}` : ""}${h.ai ? ' <span class="yz" title="Yapay zekâ değerlendirmesi">YZ</span>' : ""}`
-        : "Etiketlenmedi"} · ${KATEGORILER[h.kategori] || ""}</div>
+  HAFTA = haberler.filter(h => simdi - new Date(h.tarih) < 7 * GUN && kararOf(h) !== "gec")
+    .sort((a, b) => (puanOf(b) - puanOf(a)) || ((b.benzerler || []).length - (a.benzerler || []).length) || (new Date(b.tarih) - new Date(a.tarih)));
+  const kritik = HAFTA.filter(h => kararOf(h) === "kritik").length;
+  $("hGelismeNot").textContent = `Kritik ve İzle kararlı ${HAFTA.length} haber (${kritik} kritik); puanı en yüksek ${Math.min(EN_FAZLA, HAFTA.length)} tanesi aşağıda. ` +
+    "Tamamı Excel'e aktarılabilir. Puan kelime kurallarıyla, yön yapay zekâ (YZ) ile belirlenir; kararlarda kaynağı açıp okuyun.";
+  $("hGelismeler").innerHTML = HAFTA.length ? HAFTA.slice(0, EN_FAZLA).map(h => {
+    const y = YONLER[h.yon] || YONLER.belirsiz, ek = (h.benzerler || []).length, p = h.puan;
+    return `<li class="${kararOf(h) === "kritik" ? "h-kritik" : ""}" style="border-left-color:${kararOf(h) === "kritik" ? "var(--dus)" : etiketli(h) ? y.renk : "var(--cizgi)"}">
+      <div class="h-etiket"><span class="karar k-${kararOf(h)}">${KARARLAR[kararOf(h)]} · ${p ? p.toplam : 0}</span>
+        ${etiketli(h) ? `<span style="color:${y.renk}">${y.ad}</span>${h.ai ? ' <span class="yz" title="Yapay zekâ değerlendirmesi">YZ</span>' : ""}` : ""}
+        · ${kacis(SEKTORLER[h.sektor] || KATEGORILER[h.kategori] || "")}${h.firma ? ` · <b>${kacis(h.firma)}</b>` : ""}</div>
       <h3><a href="${kacis(guvenliUrl(h.url))}" target="_blank" rel="noopener noreferrer">${kacis(h.baslik)}</a></h3>
       ${h.etki_notu ? `<p class="h-neden"><b>Neden önemli (YZ):</b> ${kacis(h.etki_notu)}</p>` : h.ozet ? `<p class="h-neden">${kacis(h.ozet.slice(0, 220))}</p>` : ""}
       <p class="h-kaynak">${kacis(h.kaynakAdi)}, ${gun(h.tarih)}${ek ? ` · ${ek} kaynak daha` : ""}</p>
     </li>`;
-  }).join("") : `<li class="h-bos">Son 7 günde haber yok.</li>`;
+  }).join("") : `<li class="h-bos">Son 7 günde Kritik ya da İzle kararlı haber yok.</li>`;
+}
+
+// Excel'e aktarma: Türkçe Excel'in doğrudan açtığı CSV (UTF-8 BOM, noktalı virgül). Maliyet etkisi ve aksiyon
+// sütunları boş gelir; Excel'de doldurulur (şirket içi bilgi siteye yazılmaz).
+function hucre(v) {
+  let m = String(v ?? "");
+  if (/^[=+\-@\t\r]/.test(m)) m = "'" + m;             // Excel formül olarak çalıştırmasın
+  return `"${m.replace(/"/g, '""')}"`;
+}
+function excelAktar() {
+  const basliklar = ["Tarih", "Sektör", "Firma", "Başlık", "Link", "Karar", "Puan", "Maliyet etkisi (TL/kg)", "Aksiyon"];
+  const satirlar = HAFTA.map(h => [new Date(h.tarih).toLocaleDateString("tr-TR"), SEKTORLER[h.sektor] || KATEGORILER[h.kategori] || "",
+    h.firma || "", h.baslik, guvenliUrl(h.url), KARARLAR[kararOf(h)], puanOf(h), "", ""]);
+  const metin = "﻿" + [basliklar, ...satirlar].map(r => r.map(hucre).join(";")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([metin], { type: "text/csv;charset=utf-8" }));
+  a.download = `kaucuk-gundemi-haftalik-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
 function denge(haberler, simdi) {
@@ -109,8 +131,9 @@ function piyasa(kur, emtia) {
 async function basla() {
   const simdi = Date.now();
   $("hDonem").textContent = `${gun(simdi - 7 * GUN)} – ${gunYil(simdi)}`;
-  const [haber, kur, emtia] = await Promise.allSettled(["haberler.json", "kurlar.json", "emtia.json"].map(getir));
+  const [haber, kur, emtia, siteAyar] = await Promise.allSettled(["haberler.json", "kurlar.json", "emtia.json", "site_ayar.json"].map(getir));
   const deger = s => s.status === "fulfilled" ? s.value : null;
+  SEKTORLER = (deger(siteAyar) && deger(siteAyar).sektorler) || {};
   const hb = deger(haber);
   const durum = $("guncellemeBilgisi");
   if (!hb) { $("hBilgi").textContent = "Haber verisi yüklenemedi."; if (durum) durum.textContent = "Veriler yüklenemedi"; return; }
@@ -125,4 +148,5 @@ async function basla() {
 }
 
 $("hYazdir").addEventListener("click", () => window.print());
+$("hExcel").addEventListener("click", excelAktar);
 basla();

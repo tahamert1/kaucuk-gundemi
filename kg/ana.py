@@ -19,6 +19,7 @@ from kg.kaynaklar import arama_penceresi, oku_besleme, oku_manuel, oku_sayfa
 from kg.kurlar import kurlari_guncelle
 from kg.olay import OLAY_GUN, eslesme_coz, olay_birlestir
 from kg.ortak import iso, iso_oku, kelime_var, kimlik, kucuk, log, normal_baslik
+from kg.puan import gunluk_atla, haric_mi, puanlari_uygula, robots_izin
 from kg.yz import YZ, gunun_ozeti, yz_etiketle, yz_istemeyenler, yz_uygula, zenginlestir
 
 
@@ -41,9 +42,15 @@ def adaylari_topla(kaynaklar: list[dict], arsiv: list[dict], durum_eski: dict, g
         if k.get("aktif", True) is False:
             continue
         d = dict(durum_eski.get(k["ad"], {}))
+        if gunluk_atla(k, d, simdi):      # günde bir kez istenen kaynak (rakip sitesi) bugün zaten okundu
+            d.update({"ad": k["ad"], "tur": k["tur"], "son_yeni": 0})
+            durumlar.append(d)
+            continue
         d.update({"ad": k["ad"], "tur": k["tur"], "son_deneme": iso(simdi)})
         yedek_notu = ""
         try:
+            if k.get("robots") and not robots_izin(k["url"]):
+                raise PermissionError("robots.txt bu sayfanın otomatik okunmasına izin vermiyor; kaynak atlandı")
             if k["tur"] == "sayfa_izle":
                 sayfa_gorulen = set(gorulen_kayit.get("sayfalar", {}).get(k["ad"], []))
                 ilk_kez = k["ad"] not in gorulen_kayit.get("sayfalar", {})
@@ -66,6 +73,8 @@ def adaylari_topla(kaynaklar: list[dict], arsiv: list[dict], durum_eski: dict, g
                 if hid in mevcut_id or hid in gorulen:
                     continue
                 if h["tarih"] < simdi - timedelta(days=en_eski_gun):
+                    continue
+                if haric_mi(h["baslik_ozgun"], k.get("haric")):
                     continue
                 nb = normal_baslik(h["baslik_ozgun"])
                 if any(difflib.SequenceMatcher(None, nb, b).ratio() > 0.85 for b in son_basliklar):
@@ -159,6 +168,7 @@ def calistir():
     for h in haberler:
         h["izleme"] = izleme_eslesmeleri(h, izleme)
         h.setdefault("benzerler", [])
+    puanlari_uygula(haberler, ayar)   # sektör, firma, 4 ölçütlü puan (elle düzeltilenler kilitli)
     haberler.sort(key=lambda h: h["tarih"], reverse=True)
 
     kaynak_sagligi(durumlar, haberler)

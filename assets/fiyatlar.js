@@ -59,7 +59,7 @@ function ozelCiz() {
   }
   $("ozelDurum").innerHTML = "";
   $("ozelTarih").textContent = `Veri güncellemesi: ${tarihSaat(KILIT.veri.guncelleme)}`;
-  $("ozelIzgara").innerHTML = (KILIT.veri.seriler || []).map(ozelKarti).join("") || `<p class="bilgi-notu">Şifreli dosyada seri yok.</p>`;
+  $("ozelIzgara").innerHTML = (KILIT.veri.seriler || []).map(s => ozelKarti({ ...s, ad: ozelAd(s, tanimlar) })).join("") || `<p class="bilgi-notu">Şifreli dosyada seri yok.</p>`;
   $("ozelTablolar").innerHTML = (KILIT.veri.tablolar || []).map(ozelTabloCiz).join("");
 }
 
@@ -72,7 +72,7 @@ function analizSerileri() {
   ((kur && kur.kurlar) || []).forEach(k => liste.push({ id: "kur:" + k.kod, grup: "Kurlar", ad: k.kod, birim: "", ondalik: 4, aylik: false, seri: k.seri || [] }));
   ((emtia && emtia.kalemler) || []).forEach(e => liste.push({ id: "emtia:" + e.seri, grup: "Hammaddeler", ad: e.ad, birim: e.birim, ondalik: 2,
     aylik: e.siklik === "aylık", seri: e.seri_verisi || [] }));
-  ((KILIT.veri && KILIT.veri.seriler) || []).forEach(s => liste.push({ id: "ozel:" + s.kod, grup: "Lisanslı", ad: s.ad, birim: s.birim, ondalik: 2,
+  ((KILIT.veri && KILIT.veri.seriler) || []).forEach(s => liste.push({ id: "ozel:" + s.kod, grup: "Lisanslı", ad: ozelAd(s, V.siteAyar && V.siteAyar.ozel_fiyatlar), birim: s.birim, ondalik: 2,
     aylik: s.siklik === "aylık", seri: s.seri || [], ozel: true }));
   return liste.filter(s => s.seri.length > 1);
 }

@@ -1,0 +1,68 @@
+# =====================================================================
+# Haber puanlama kuralları (kod bilmeden düzenlenebilir)
+#
+# Her haber 4 ölçüte göre 0-3 puan alır; toplam 0-12.
+#   etki     : haber bizi hangi kanaldan etkiliyor? (rakip/müşteri firma, ana hammadde, sektör)
+#   olcek    : olay ne kadar geniş? (AB/global, Türkiye, yerel)
+#   zaman    : ne zaman etkiler? (oldu/şimdi, önümüzdeki aylar, uzak vade)
+#   kesinlik : ne kadar kesin? (imzalandı/gerçekleşti, onaylandı, planlanıyor)
+#
+# Her ölçütte kurallar YUKARIDAN AŞAĞIYA denenir; başlıkta ya da özette kelimelerden biri geçen
+# İLK kuralın puanı verilir. Hiçbiri tutmazsa "varsayilan" puan verilir.
+# Kelimeler büyük/küçük harf ve Türkçe ek fark etmeksizin eşleşir ("tayland" -> "Tayland'daki").
+# 6 harften kısa kelimeler (AB, EU, SBR) tam kelime olarak aranır.
+# Ünsüz yumuşamasına dikkat: "kauçuk" -> "kauçuğu" için kökü "kauçuğ" olarak da yazın.
+# Özel kelimeler:  "@firmalar"  -> kaynaklar.yaml > rakipler listesindeki firma adları
+#                  "@sektor"    -> kaynaklar.yaml > sektorler altındaki sektör kelimeleri
+#
+# Elle düzeltme: puan_duzeltme.csv (bağlantı + 4 puan). Oradaki puan kilitlenir, otomatik hesap ezmez.
+# Kurallar değişince tüm haberlerin puanı bir sonraki çalışmada yeniden hesaplanır.
+# =====================================================================
+
+esikler:
+  kritik: 9     # 9-12 Kritik
+  izle: 6       # 6-8 İzle, 0-5 Geç
+
+etki:
+  varsayilan: 1
+  kurallar:
+    - puan: 3
+      kelimeler: ["@firmalar"]
+    - puan: 3   # ana hammaddeler
+      kelimeler: [doğal kauçuk, doğal kauçuğ, natural rubber, TSR20, TSR 20, karbon siyahı, carbon black, SBR, EPDM, butadien, butadiene]
+    - puan: 2
+      kelimeler: ["@sektor"]
+
+olcek:
+  varsayilan: 1
+  kurallar:
+    - puan: 3   # AB / global; hammadde üretici ülkelerdeki olaylar dünya fiyatını oynatır
+      kelimeler: [AB, EU, Avrupa, Europe, European, global, küresel, dünya, world, worldwide,
+                  Tayland, Thailand, Endonezya, Indonesia, Malezya, Malaysia, Vietnam, Fildişi, Ivory Coast, Côte d'Ivoire]
+    - puan: 2   # Türkiye
+      kelimeler: [Türkiye, Turkey, Türkiye's, Turkish, yurt içi, Bakanlık, Bakanlığı, TCMB, OSD, OİB, İKMİB, TÜİK]
+
+zaman:
+  varsayilan: 1   # olay ya da tarih bildirmeyen genel haber (01.12.2026 canlı denemede 2 iken haberlerin %83'ü İzle çıkıyordu)
+  kurallar:
+    - puan: 1   # uzak vade (önce bakılır: "2030'a kadar ... başlayacak" uzak vadedir)
+      kelimeler: ["2028", "2029", "2030", "2032", "2035", "2040", "2050", uzun vadede, uzun vadeli, long term, long-term]
+    - puan: 3   # oldu ya da şimdi oluyor
+      kelimeler: [arttı, yükseldi, yükseltti, artırdı, düşürdü, düştü, geriledi, başladı, yürürlüğe girdi, imzaladı, açıkladı, bugün, bu hafta, bu ay,
+                  artıyor, yükseliyor, düşüyor, geriliyor, zam yaptı, fiyat artışı,
+                  rose, rises, fell, falls, jumped, surged, dropped, increased, decreased, started, signed, effective, today, this week,
+                  climbs, climbed, gains, gained, rallied, slumped, raises, raised, cuts, announced, announces]
+    - puan: 2   # önümüzdeki aylar
+      kelimeler: [önümüzdeki, gelecek ay, gelecek yıl, yakında, "2027", next month, next year, coming months, soon]
+
+kesinlik:
+  varsayilan: 1
+  kurallar:
+    - puan: 3   # imzalandı, başladı, gerçekleşti
+      kelimeler: [imzaladı, imzalandı, başladı, yürürlüğe girdi, arttı, yükseldi, yükseltti, artırdı, düşürdü, düştü, geriledi, zam yaptı,
+                  signed, effective, started, rose, fell, increased, decreased, jumped, surged, dropped]
+    - puan: 2   # onaylandı, ihale açıldı
+      kelimeler: [ihale açıldı, ihaleye çıktı, onaylandı, kabul edildi, artıyor, yükseliyor, düşüyor, geriliyor, approved, adopted, awarded,
+                  bekleniyor, expected, climbs, climbed, gains, gained, rallied, slumped, raises, raised, cuts, announced, announces]
+    - puan: 1   # planlanıyor, değerlendiriliyor
+      kelimeler: [planlıyor, planlanıyor, değerlendiriyor, hedefliyor, düşünüyor, olabilir, plans, planning, considering, could, may]

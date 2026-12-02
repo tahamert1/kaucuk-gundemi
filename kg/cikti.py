@@ -45,7 +45,10 @@ def site_ayari(ayar: dict) -> dict:
     return {"ana_gostergeler": [str(x) for x in ayar.get("ana_gostergeler") or []],
             "ozel_var": (ortak.KOK / "ozel" / "fiyatlar.json").exists(),   # site dosya yokken boşuna istemesin
             "ozel_fiyatlar": [{k: t.get(k, "") for k in ("kod", "ad", "birim", "siklik", "aciklama")}
-                              for t in ayar.get("ozel_fiyatlar") or [] if isinstance(t, dict) and t.get("kod")]}
+                              for t in ayar.get("ozel_fiyatlar") or [] if isinstance(t, dict) and t.get("kod")],
+            "sektorler": {k: str((v or {}).get("ad") or k) for k, v in (ayar.get("sektorler") or {}).items()},
+            "rakipler": [{a: str(r.get(a) or "") for a in ("firma", "grup", "web_sitesi")}
+                         for r in ayar.get("rakipler") or [] if isinstance(r, dict) and r.get("firma")]}
 
 
 def hepsini_yaz(haberler: list[dict], kurlar: dict, emtia: dict, ozet: dict, durumlar: list[dict], yz,

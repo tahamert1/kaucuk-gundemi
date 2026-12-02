@@ -53,7 +53,7 @@ def test_gundem_yapisi():
     html = (KOK / "index.html").read_text(encoding="utf-8")
     kimlikler = ["anaGostergeler", "ozetKutu", "ozetListesi", "haberGundem", "gundemFiltre", "dengeDikey", "kelimeler",
                  "sistemDurumu", "konuIzgara", "tum", "filtreDonem", "filtreYon", "filtreKategori", "filtreKaynak",
-                 "filtreEtki", "arama", "izlemeFiltre", "siralama", "haberler", "dahaFazla", "kaynakDurumu", "selamBilgi"]
+                 "filtreKarar", "filtreSektor", "filtreFirma", "rakipIzgara", "rakipler", "arama", "izlemeFiltre", "siralama", "haberler", "dahaFazla", "kaynakDurumu", "selamBilgi"]
     for k in kimlikler:
         assert f'id="{k}"' in html, k
     for eski in ("manset", "ikincil", "digerKap"):
@@ -123,3 +123,10 @@ def test_gozden_gecirme_duzeltmeleri():
     # 3) menü vurgusu veri çizildikten sonra başlar
     js = (KOK / "assets" / "site.js").read_text(encoding="utf-8")
     assert "function bolumIzle(" in js and js.rindex("bolumIzle();") > js.index("listeyiYenile();\n  const q")
+
+
+def test_lisansli_kartta_ad_yanina_ek_yazi_yok():
+    js = (KOK / "assets" / "ortak.js").read_text(encoding="utf-8")
+    assert "function ozelAd(" in js            # gösterilen ad site_ayar tanımından (şifreli dosyadaki eski ad değil)
+    f = (KOK / "assets" / "fiyatlar.js").read_text(encoding="utf-8")
+    assert "ozelAd(" in f

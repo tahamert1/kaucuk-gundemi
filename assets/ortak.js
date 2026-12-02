@@ -139,11 +139,11 @@ function emtiaKarti(e, usdTry) {
 function ozelKarti(s) {
   const son = (s.seri || []).at(-1) || [], aylik = s.siklik === "aylık", d = degisimHesapla(s.seri);
   return `<div class="piyasa ozel-kart${yonSinifi(d)}">
-    <div class="ad"><span>${kacis(s.ad)}</span><span>${kacis(s.siklik || "")} <span class="kilit-rozet" title="Lisanslı veri">${KILIT_SVG}<span class="gizli">Lisanslı veri</span></span></span></div>
+    <div class="ad"><span>${kacis(s.ad)} <span class="kilit-rozet" title="Lisanslı veri">${KILIT_SVG}<span class="gizli">Lisanslı veri</span></span></span></div>
     <div class="deger">${sayi(son[1], 2)}<small>${kacis(s.birim || "")}</small></div>
     <div class="degisim">${degRozet(d)} <span class="soluk-not">${aylik ? "önceki aya göre" : "önceki değere göre"}</span></div>
     ${grafik(donemSeri(s.seri, aylik), 2, aylik)}
-    <div class="alt">Son veri: ${aylik ? ayAdi(son[0]) : gunAdi(son[0])}${s.aciklama ? `<br>${kacis(s.aciklama)}` : ""}</div>
+    <div class="alt">Son veri: ${aylik ? ayAdi(son[0]) : gunAdi(son[0])}</div>
   </div>`;
 }
 
@@ -168,6 +168,12 @@ function ozelTabloCiz(t) {
 }
 
 /* ================= ANA GÖSTERGELER ================= */
+// Lisanslı serinin sitede gösterilen adı: kaynaklar.yaml > ozel_fiyatlar > ad (şifreli dosyadaki ad eski kalabilir)
+function ozelAd(s, tanimlar) {
+  const t = (tanimlar || []).find(x => x.kod === s.kod);
+  return (t && t.ad) || s.ad;
+}
+
 // Kod: kur (USD/TRY), emtia seri kodu (DCOILBRENTEU) ya da lisanslı seri kodu (ICIS_BDE). Sıra kaynaklar.yaml > ana_gostergeler.
 function gostergeBul(kod, kur, emtia, ozelVeri, ozelTanim) {
   const k = ((kur && kur.kurlar) || []).find(x => x.kod === kod);
@@ -176,9 +182,9 @@ function gostergeBul(kod, kur, emtia, ozelVeri, ozelTanim) {
   if (e) return { ad: e.ad, alt: e.siklik, deger: e.deger, ondalik: 2, birim: e.birim, degisim: e.degisim_yuzde, tarih: e.tarih, seri: e.seri_verisi, aylik: e.siklik === "aylık" };
   const tanim = (ozelTanim || []).find(x => x.kod === kod);
   const s = ((ozelVeri && ozelVeri.seriler) || []).find(x => x.kod === kod);
-  if (s) return { ad: s.ad, alt: s.siklik, deger: s.seri?.at(-1)?.[1], ondalik: 2, birim: s.birim, degisim: degisimHesapla(s.seri),
+  if (s) return { ad: ozelAd(s, ozelTanim), alt: "", deger: s.seri?.at(-1)?.[1], ondalik: 2, birim: s.birim, degisim: degisimHesapla(s.seri),
                   tarih: s.seri?.at(-1)?.[0], seri: s.seri, ozel: true, aylik: s.siklik === "aylık" };
-  if (tanim) return { ad: tanim.ad, alt: tanim.siklik, birim: tanim.birim, ozel: true, kilitli: true };
+  if (tanim) return { ad: tanim.ad, alt: "", birim: "", ozel: true, kilitli: true };   // lisanslı: adın yanına ek yazı yok
   return null;
 }
 
@@ -197,7 +203,7 @@ function anaGostergeleriCiz(kapId, siteAyar, kur, emtia, ozelVeri, zarfVar) {
   if (!kap) return;
   const kodlar = (siteAyar && siteAyar.ana_gostergeler && siteAyar.ana_gostergeler.length)
     ? siteAyar.ana_gostergeler : ["USD/TRY", "EUR/TRY", "EUR/USD", "DCOILBRENTEU"];
-  const altYazi = g => [g.birim, g.alt].filter(Boolean).join(" · ");
+  const altYazi = g => g.ozel ? "" : [g.birim, g.alt].filter(Boolean).join(" · ");
   kap.innerHTML = kodlar.map(kod => {
     const g = gostergeBul(kod, kur, emtia, ozelVeri, siteAyar && siteAyar.ozel_fiyatlar);
     if (!g) return "";
@@ -212,7 +218,7 @@ function anaGostergeleriCiz(kapId, siteAyar, kur, emtia, ozelVeri, zarfVar) {
     const yon = g.degisim > 0 ? " yukari" : g.degisim < 0 ? " asagi" : "";
     return `<div class="k${yon}${g.ozel ? " ozel" : ""}">
       <div class="ad"><span title="${kacis(g.ad)}">${kacis(g.ad)}${g.ozel ? ` <span class="kilit-rozet" title="Lisanslı veri">${KILIT_SVG}<span class="gizli">Lisanslı veri</span></span>` : ""}</span><small>${kacis(altYazi(g))}</small></div>
-      <div class="d sayi">${sayi(g.deger, g.ondalik)}</div>
+      <div class="d sayi">${sayi(g.deger, g.ondalik)}${g.ozel && g.birim ? `<small>${kacis(g.birim)}</small>` : ""}</div>
       <div class="alt">${degRozet(g.degisim)}<span>${g.tarih ? kisaTarih(g.tarih, g.aylik) : ""}</span></div>
       ${grafik(donemSeri(g.seri, !!g.aylik), g.ondalik, !!g.aylik, 200, 38)}
     </div>`;

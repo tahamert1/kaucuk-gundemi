@@ -15,7 +15,9 @@
 .h-gelismeler h3 { margin: 2px 0; font-size: 1.05rem; line-height: 1.35; }
 .h-gelismeler h3 a { text-decoration: none; }
 .h-gelismeler h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.h-etiket { font-size: .8rem; font-weight: 700; color: var(--soluk); }
+.h-etiket { font-size: .8rem; font-weight: 700; color: var(--soluk); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.h-etiket .karar { font-size: .76rem; }
+.h-kritik { background: linear-gradient(90deg, var(--dus-zemin), transparent 50%); }
 .h-neden { margin: 2px 0; font-size: .94rem; color: var(--metin2); }
 .h-kaynak { margin: 0; font-size: .8rem; color: var(--soluk); }
 .h-bos { color: var(--soluk); }
@@ -41,6 +43,7 @@
   @page { size: A4; margin: 14mm; }
   body.haftalik { background: #fff; font-size: 11px; }
   .h-dugmeler { display: none; }
+  .h-kritik { background: none; }
   .h-ust { padding-top: 0; }
   .h-bolum { border: 0; border-radius: 0; box-shadow: none; padding: 0; margin-top: 12px; }
   .h-iki { grid-template-columns: 3fr 2fr; }
