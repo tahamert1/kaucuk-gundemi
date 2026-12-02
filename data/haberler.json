@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-02T10:28:25Z",
+ "guncelleme": "2026-12-02T10:38:39Z",
  "haberler": [
   {
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNFkwLTlLbzkxamRqdnRKbjFFRkZ6eWJyclBIa1RBSndGUGJsaEc0cWlQRWRiQmVkUFVUdS1HMXdQSXZIdmRjZmIwYlJoczJCWEphclJKdUJjbjZhVjNKR1d3Nm1wNnNJckl0T3BQRkFIMWVJelJKSXgxU1JuU1ozVWJydTIxREtKbHcyRnZpUEdmMkdQVmpYWkxMQ1g?oc=5",
@@ -240,6 +240,74 @@
    }
   },
   {
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQNXhCTUlLanp2d2t4UjNEdDNKRERPdmVfUTBEMEJzVThDamV1VWNKVzVrcEw4SVRPaWVCWmFPbFRYLUNUWjdla3BScXJPWDhqMW5SaDNPa0w5ZEtKYjdLaG9Hb0x6ZUp3TFM5dHhFS0cxS01uTTYxREc1S2hkTHFQRTBFU3EzdWw0U2c?oc=5",
+   "kaynakAdi": "Finans Hattı",
+   "tarih": "2026-12-02T09:00:36Z",
+   "id": "1496be76875c",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google Haberler: otomotiv fabrika yatırım ve kapanma",
+   "ham_baslik": "Ford’un Köln Kararı: Alman Otomotiv Devlerinde Kriz Büyüyor",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "Ford’un Köln Kararı: Alman Otomotiv Devlerinde Kriz Büyüyor",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-02T10:38:39Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "otomotiv",
+   "firma": "",
+   "puan": {
+    "etki": 2,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 5,
+    "karar": "gec",
+    "kilitli": false
+   }
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNdHUwbFQwYUM2R2JEVWxYc2RXWTNWV18wTHg0dHlQbFhIX3VNQ3pzWlR3UzRBY1BPeWRKUGhFb3NoQlBMaXg3ZmhwUW40eG1NMm5MWWxwSzZKZ3pTZEpxenluUjM2NU5vQVpiVmpkdERBUmRSLXNhQ1gyRDBQanVJemt6cTlseG82bDQ4VF9fWjZYbW1XSkIw?oc=5",
+   "kaynakAdi": "Haber 7",
+   "tarih": "2026-12-02T08:48:00Z",
+   "id": "16b43a3fdaac",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google Haberler: ağır ticari araç",
+   "ham_baslik": "Listeler güncellendi, işte en ucuz sıfır otomobiller!",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "Listeler güncellendi, işte en ucuz sıfır otomobiller!",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-02T10:38:39Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "otomotiv",
+   "firma": "",
+   "puan": {
+    "etki": 2,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 5,
+    "karar": "gec",
+    "kilitli": false
+   }
+  },
+  {
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOX0R5TlpVYnZIYjBsYmRYTklRaDNsRmVhNkt5MHVuN0tWNHdhNmM4RmctWW16ZlA5eFc2b0dhVHp2c2Z1MU1xeWEwRU9Gb3lEaUJNb1JMaUMyUzZMYlBvbDBEWWp1MnA3ZWU1ZE5NY0Izd3d5YW9XaFF2TUNPYThjZlBna3F5a3VSNjQ2TG5XM3NrNUY2LTBKN1hIUFJXYTVNN2h5cEZaUmVyelpYOTg1Zw?oc=5",
    "kaynakAdi": "Vietnam.vn",
    "tarih": "2026-12-02T08:47:41Z",
@@ -264,11 +332,11 @@
    "sektor": "insaat",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 1,
     "olcek": 3,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 7,
+    "toplam": 6,
     "karar": "izle",
     "kilitli": false
    }
@@ -333,11 +401,11 @@
    "firma": "",
    "puan": {
     "etki": 1,
-    "olcek": 1,
+    "olcek": 3,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 4,
-    "karar": "gec",
+    "toplam": 6,
+    "karar": "izle",
     "kilitli": false
    }
   },
@@ -602,6 +670,40 @@
    "izleme": [],
    "benzerler": [],
    "sektor": "rayli",
+   "firma": "",
+   "puan": {
+    "etki": 2,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 5,
+    "karar": "gec",
+    "kilitli": false
+   }
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNd2dYNlBzcmlwanJVSE5zVVhaaXFlNWxicGFnY1ZFejVma1Frem1tVVZZNnpLZlVUb05uaWE3XzlCRmYwQ1dDMUhvcUVYZHRaZnpxNjNkTXU5R1pNYnBzSlk5TUEyMUg1WWx6RnZPUVY4VmtTQmNxdGdnTnlyY09JNmtJay1nMDFqVkxldmh6VWczQlZ0S2xsR0Fn?oc=5",
+   "kaynakAdi": "bursa tv",
+   "tarih": "2026-12-02T07:04:00Z",
+   "id": "02066b005f16",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google Haberler: otomotiv fabrika yatırım ve kapanma",
+   "ham_baslik": "Bursa'da otomotiv sanayisinde büyük üretim hamlesi! Hedef 30 bin araç",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "Bursa'da otomotiv sanayisinde büyük üretim hamlesi! Hedef 30 bin araç",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-02T10:38:39Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "otomotiv",
    "firma": "",
    "puan": {
     "etki": 2,
@@ -895,11 +997,11 @@
    "sektor": "otomotiv",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 2,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 6,
+    "toplam": 7,
     "karar": "izle",
     "kilitli": false
    }
@@ -1308,11 +1410,11 @@
    "sektor": "insaat",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 1,
     "olcek": 1,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 5,
+    "toplam": 4,
     "karar": "gec",
     "kilitli": false
    }
@@ -2276,6 +2378,40 @@
    }
   },
   {
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPOHlHMkV1Ny0wUC01cVFGaUI3ZXN5cW96S0FoMmVEMEtYNFo4bjBSWldyV0ktUDJxSld1c2dwcGY0X1ZFS1JqQ0NVbmJhVEZmQ3U5dXFjUWVOTmFHQ2tpRGtuakt5TnhxX1VKa2hLdTVWYUEzZDNHQlgzY1dPVDRscUhhWGdyRmF4TmJEdDdmZw?oc=5",
+   "kaynakAdi": "https://megaproject.com/",
+   "tarih": "2026-12-01T20:16:21Z",
+   "id": "9fbaa418d404",
+   "dil": "en",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google News: construction equipment",
+   "ham_baslik": "Takeuchi updates its largest excavator platform",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "Takeuchi updates its largest excavator platform",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-02T10:38:39Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "insaat",
+   "firma": "",
+   "puan": {
+    "etki": 2,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 5,
+    "karar": "gec",
+    "kilitli": false
+   }
+  },
+  {
    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOamZDMFFUR1dQVEV4Z0FHLTNjaENpbnBOWXp2OWc4UGFJSlJlQVF2UGZJbXJmTVg4c2hjUXE5SG9YUGQ5U21RMzhKTlZZTHRTb0F3WDcyMnB6eVUyNWtVWkF6YmdhZEJvSG5vUzctaEw4ZmZ0REN0dDhFd0d6Zjd5c05HTUpUbUpDdUdzME5sWkxFamVFY0xKV3ZWOVpiaU5hWFdFRw?oc=5",
    "kaynakAdi": "The Drive",
    "tarih": "2026-12-01T20:12:02Z",
@@ -2400,6 +2536,40 @@
    "izleme": [],
    "benzerler": [],
    "sektor": "agir_ticari",
+   "firma": "",
+   "puan": {
+    "etki": 2,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 5,
+    "karar": "gec",
+    "kilitli": false
+   }
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxObm1MTHhmOGlwSUFyckpXOEdNOHFGNzAyb3lsX1lTX0RlTE1BT1R4VlgzcHV4a0hsbF91eXVnbDBoUThZc250UjR6eUx4clMwd0RsQ2ZtSGdCaTk2cUEzenJiTFNaRnJsZUN5a3hObVF5ZFkxNmhiQ2hrOXR4THRrZnVUZ2MzMHNxbzBNQ1NWcV9zMUM0OXlwaXFfTFVYeU5ENGhkWFF3?oc=5",
+   "kaynakAdi": "TradingView",
+   "tarih": "2026-12-01T19:02:32Z",
+   "id": "900c92125a9d",
+   "dil": "en",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google News: mining equipment",
+   "ham_baslik": "Winklevoss Brothers Go All-In on Zcash Mining",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "Winklevoss Brothers Go All-In on Zcash Mining",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-02T10:38:39Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "madencilik",
    "firma": "",
    "puan": {
     "etki": 2,
@@ -2650,40 +2820,6 @@
    }
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZ1RFNGJVM2M5OWI0Ymg3VHpVNTJ4VHRoTmdqMy1yX1dVWWtEd3g1TUJ5eURwSEJfcG84R0dZVUlNLUpiMGVvcW9FQWQwc2RGUlJrZ0hyV2xTQU5pRHpLRUdBclJIeURyU0NMcTlxaGVHU1ZLS0VlWUZYU3M1dWI5Q0J3YVJnWUEtbGd3?oc=5",
-   "kaynakAdi": "Haberler.com",
-   "tarih": "2026-12-01T16:13:21Z",
-   "id": "0e00214bb864",
-   "dil": "en",
-   "kaynakTuru": "haber",
-   "kaynak_listesi": "Google News: automotive production Europe",
-   "ham_baslik": "Ford is stopping vehicle production at its Cologne plant! Turkey emphasis from the European president",
-   "ham_metin": "",
-   "kategori": "musteri",
-   "baslik": "Ford, Köln fabrikasındaki araç üretimini durduruyor! Avrupa başkanından Türkiye vurgusu",
-   "ozet": "",
-   "yon": "talep_dusus",
-   "etki": "yuksek",
-   "etki_notu": "Otomotiv müşterimizin üretim durdurması kauçuk talebini doğrudan düşürür.",
-   "ai": true,
-   "baslik_ozgun": "Ford is stopping vehicle production at its Cologne plant! Turkey emphasis from the European president",
-   "eklendi": "2026-12-02T05:58:42Z",
-   "manuel": false,
-   "izleme": [],
-   "benzerler": [],
-   "sektor": "otomotiv",
-   "firma": "",
-   "puan": {
-    "etki": 2,
-    "olcek": 3,
-    "zaman": 1,
-    "kesinlik": 1,
-    "toplam": 7,
-    "karar": "izle",
-    "kilitli": false
-   }
-  },
-  {
    "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBWQTNEcnFsZVh6WkduRDZEYmtjNlpMMzNrbWVNUzFSQWkwWlVHdVNLUjZVeXB2NkMwZ3cyaUE0eXMzZmJiN2NKcVNxY3RMNmxTNkRrYktfTmxteExLSlAwUTFxSTQ2ZlRyWnh4dE9vcGNLNUptWkYzU1I1ek0?oc=5",
    "kaynakAdi": "Wisevoter",
    "tarih": "2026-12-01T16:13:05Z",
@@ -2776,11 +2912,11 @@
    "sektor": "insaat",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 1,
     "olcek": 1,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 5,
+    "toplam": 4,
     "karar": "gec",
     "kilitli": false
    }
@@ -2952,6 +3088,49 @@
     "kesinlik": 1,
     "toplam": 5,
     "karar": "gec",
+    "kilitli": false
+   }
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOS2dtZjJVUFRIYmRMWHl6bHVCMjR0OGtGMXJqWHNEc3dLb04tQ09NS19FU2g1d3FnV2NyV01UeFlJSkRYWHhIOW1vYXhrUm1KQ1BySTJkUDR4Vi1tSzRnSFctalVzVUpYdndLLW81dnNfZFY0VUE1Wml5VThMZXBucXRhWjJhSnN2QkE?oc=5",
+   "kaynakAdi": "Gazete Arena",
+   "tarih": "2026-12-01T13:59:00Z",
+   "id": "a217490a4841",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google Haberler: otomotiv fabrika yatırım ve kapanma",
+   "ham_baslik": "Otomotiv sektöründe deprem! 97 yıllık fabrika kapanıyor",
+   "ham_metin": "",
+   "benzerler": [
+    {
+     "baslik": "Otomotiv devine Çin darbesi! 100 yıllık fabrika kapanıyor",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNSmhPT0pMbUM2SXVlUWpuUm5HVjB0TU5zOGFQWF9Vc0ZmUHlEazczTmg3QnpUSGNybkdtZ3JMQ0lWTlVzNE5CNmlpNFJ1eG5xMmtOWGx2NXZqR19LS0FDaGJLa0pHX2s1TWstdFVhbGh0T1l4ZEstNVNYUndSNlo3SlFQdTFhS2JmclIwYlo1U2ZmWFB4SGVza2Rn?oc=5",
+     "kaynakAdi": "Turktime",
+     "dil": "tr",
+     "tarih": "2026-12-02T06:20:00Z",
+     "kaynak_listesi": "Google Haberler: otomotiv fabrika yatırım ve kapanma"
+    }
+   ],
+   "kategori": "musteri",
+   "baslik": "Otomotiv sektöründe deprem! 97 yıllık fabrika kapanıyor",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-02T10:38:39Z",
+   "manuel": false,
+   "izleme": [],
+   "sektor": "otomotiv",
+   "firma": "",
+   "puan": {
+    "etki": 3,
+    "olcek": 1,
+    "zaman": 3,
+    "kesinlik": 2,
+    "toplam": 9,
+    "karar": "kritik",
     "kilitli": false
    }
   },
@@ -3212,6 +3391,40 @@
    }
   },
   {
+   "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOekxrbzJUQzA4SEY1TUV1UWRfZE9PU2xXLTNsQXhaXzVxSnNLZFEtRVM4T2QyQjdzcFpIN3U3cC1DUW1pLW1vXzZzazA5VVFVUG5wMW56dkptamVDWExMWnlVNmVRblZRWmpYdDJGYjFRUHM1a0FjbW9vV3p4ZnlUeW5PS2Nac25NX2RTUEtNNGVxNlg4cmZ1eVhFLVRZVmQxUFlEUklnRXVBRHdQWnM4OUd0cjI4YjZBTWFSN2xIR0JZWU9NTFp3VDJ5Zy1nS2NodWZnbEFPMG5ZdzdWVm85YkFGdFZzbUZwR1FSQ1NQNmhMVk1tQnY2VmZ2S0xBb3p3Y196V0FFaw?oc=5",
+   "kaynakAdi": "Evrensel",
+   "tarih": "2026-12-01T12:23:00Z",
+   "id": "d2963be49ab3",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google Haberler: otomotiv fabrika yatırım ve kapanma",
+   "ham_baslik": "Ford, Köln'de otomobil üretimini bitiriyor: 2 bin 300 işçi işini kaybedecek- Evrensel",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "Ford, Köln'de otomobil üretimini bitiriyor: 2 bin 300 işçi işini kaybedecek- Evrensel",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-02T10:38:39Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "otomotiv",
+   "firma": "",
+   "puan": {
+    "etki": 3,
+    "olcek": 1,
+    "zaman": 3,
+    "kesinlik": 2,
+    "toplam": 9,
+    "karar": "kritik",
+    "kilitli": false
+   }
+  },
+  {
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQcTYyT1FaV2RvRzRvTnI5QThBTUFBV1hsWG5kM0lFYzR5R2xjZUJWTUtQdTVrN2Vxa2k1TlliRThaVUliU2Z4Um1kc3JDRlhGb3hNb1UxOFM3NkNKT21JY3J6LWxOWHRJckoyMTBHcmM3WFFEYTJvZkIyaDlDcEkwaWdRcUtKRkhHbV9JelkxcVc5RFgyRlpTUTU0Wk1EYU9IMDB4M3BycDZ1Zw?oc=5",
    "kaynakAdi": "Quantum Commodity Intelligence",
    "tarih": "2026-12-01T12:18:09Z",
@@ -3440,12 +3653,12 @@
    "sektor": "insaat",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 1,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 5,
-    "karar": "gec",
+    "toplam": 6,
+    "karar": "izle",
     "kilitli": false
    }
   },
@@ -3585,12 +3798,12 @@
    "sektor": "otomotiv",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 1,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 5,
-    "karar": "gec",
+    "toplam": 6,
+    "karar": "izle",
     "kilitli": false
    }
   },
@@ -3684,6 +3897,40 @@
     "kesinlik": 1,
     "toplam": 8,
     "karar": "izle",
+    "kilitli": false
+   }
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQX05udDJHN1d1bGUxUGJZOWhjeDdpLXVYZ0lBMnAzdUhOR3gtLVVuMW0ydWJPN2R0Z29zWHVkVWRTcVhJVGZqa2RuNEdFZUNadlA5VUF6U084NFZlNENiTGRxLUlERExLMzBPS1FKakhaQlRsUWdyaUVUanFWdV9sNElhUzNNcU9abEI5RnZ6TWtLVzEtTUJWbnAxbHN6VnpaRW4xMNIBqgFBVV95cUxQNTNiRDVRSzFhMjZQUlhOMk9vbTZSOUZrWlVzY29xdVBQZ3lpYjRsQmFpZE16aE9Pby11bWFOVjJKa2hkV2pIZDRpNTVwVlhmTTZnR1QtbHVEVUNLLVEtQWtKOE1zS0EyNnB5cG1qV3EtaU9rN05fcWhvd2tnNFlHRUhJZ0lFcUIwdVhDM2tReXlDVXpwcC1CTjdXQ0Ryem1BcmV5cWZQVGVJUQ?oc=5",
+   "kaynakAdi": "Hisse.net",
+   "tarih": "2026-12-01T11:09:08Z",
+   "id": "97f481f4227b",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google Haberler: otomotiv fabrika yatırım ve kapanma",
+   "ham_baslik": "Asırlık otomotiv üretimi sona eriyor! Binlerce çalışan...",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "Asırlık otomotiv üretimi sona eriyor! Binlerce çalışan...",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-02T10:38:39Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "otomotiv",
+   "firma": "",
+   "puan": {
+    "etki": 2,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 5,
+    "karar": "gec",
     "kilitli": false
    }
   },
@@ -3824,11 +4071,11 @@
    "firma": "",
    "puan": {
     "etki": 1,
-    "olcek": 1,
+    "olcek": 3,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 4,
-    "karar": "gec",
+    "toplam": 6,
+    "karar": "izle",
     "kilitli": false
    }
   },
@@ -3970,6 +4217,14 @@
      "dil": "tr",
      "tarih": "2026-12-01T13:09:49Z",
      "kaynak_listesi": "Google Haberler: raylı sistemler"
+    },
+    {
+     "baslik": "Eskişehir’de Lokomotif Fabrikasının İnşaatı Başladı",
+     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPaHZEQ3g2c1VJRDk1djNFNWZwYUZVTUstNlpjQWhPMmJ1eHJsX2FSblZoRFA0VDNCVFgxXzNoLXl6UUIzTU85bzJ3ZXBvN0dOS0F4UEh1SmR6ZjM2Z3J2LU5KcXo1cFBBSFpaY3p5R081eXkxZzJaWnRuZmhFTEhsSE5sWQ?oc=5",
+     "kaynakAdi": "Milli İrade Gazetesi",
+     "dil": "tr",
+     "tarih": "2026-12-01T10:53:00Z",
+     "kaynak_listesi": "Google Haberler: raylı sistemler"
     }
    ],
    "kategori": "musteri",
@@ -3986,11 +4241,11 @@
    "sektor": "rayli",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 1,
     "zaman": 3,
     "kesinlik": 3,
-    "toplam": 9,
+    "toplam": 10,
     "karar": "kritik",
     "kilitli": false
    }
@@ -5581,6 +5836,40 @@
    }
   },
   {
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNNmRmM2poZDJPTXROcGpMZG9Cd3AxdTVTRmRZMVNVVVYyREZULVUzYUJxU1lIcU1qUkxVb2NGNThlMEZSd0NabHNORVlGdlFxQkp4TGxRemFSaHd2NnV1QXhmY1hqSDFvdXFhVWIweWZRc1phWVduSEQ5aFh0Q0hYXzVvLUNkem8xaUMwTHhDVXJPRUV3UXNab1BOR0JnQl9sV3c?oc=5",
+   "kaynakAdi": "Dabafinance",
+   "tarih": "2026-12-01T03:28:00Z",
+   "id": "e50a0afac427",
+   "dil": "en",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google News: mining equipment",
+   "ham_baslik": "South Africa's Economy Returns to Growth in Q3 as Mining Output Falls",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "South Africa's Economy Returns to Growth in Q3 as Mining Output Falls",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-02T10:38:39Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "madencilik",
+   "firma": "",
+   "puan": {
+    "etki": 2,
+    "olcek": 1,
+    "zaman": 3,
+    "kesinlik": 1,
+    "toplam": 7,
+    "karar": "izle",
+    "kilitli": false
+   }
+  },
+  {
    "url": "https://www.bbc.com/news/articles/cmrrgeg28qejo",
    "kaynakAdi": "BBC",
    "tarih": "2026-12-01T03:02:00Z",
@@ -5932,12 +6221,12 @@
    "sektor": "otomotiv",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 1,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 5,
-    "karar": "gec",
+    "toplam": 6,
+    "karar": "izle",
     "kilitli": false
    }
   },
@@ -6689,12 +6978,12 @@
    "sektor": "otomotiv",
    "firma": "",
    "puan": {
-    "etki": 2,
-    "olcek": 1,
-    "zaman": 1,
-    "kesinlik": 1,
-    "toplam": 5,
-    "karar": "gec",
+    "etki": 3,
+    "olcek": 3,
+    "zaman": 3,
+    "kesinlik": 2,
+    "toplam": 11,
+    "karar": "kritik",
     "kilitli": false
    }
   },
@@ -7236,12 +7525,12 @@
    "sektor": "otomotiv",
    "firma": "",
    "puan": {
-    "etki": 2,
-    "olcek": 1,
+    "etki": 3,
+    "olcek": 3,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 5,
-    "karar": "gec",
+    "toplam": 8,
+    "karar": "izle",
     "kilitli": false
    }
   },
@@ -7549,12 +7838,12 @@
    "sektor": "otomotiv",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 3,
     "zaman": 1,
-    "kesinlik": 1,
-    "toplam": 7,
-    "karar": "izle",
+    "kesinlik": 2,
+    "toplam": 9,
+    "karar": "kritik",
     "kilitli": false
    }
   },
@@ -7654,11 +7943,11 @@
    "sektor": "otomotiv",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 3,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 7,
+    "toplam": 8,
     "karar": "izle",
     "kilitli": false
    }
@@ -8037,7 +8326,16 @@
    "eklendi": "2026-11-30T13:47:02Z",
    "manuel": false,
    "izleme": [],
-   "benzerler": [],
+   "benzerler": [
+    {
+     "baslik": "BYD’den Almanya’da fiyat hamlesi: Otomobil fiyatlarını yüzde 40’a yakın düşürdü",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPaklLY2ZoUVNuRERiZmpJYmNDTnh4eHJLNUJzZ0tZUjJGaXd1SmE5V3VuWm1yajRETW12dTdIWEkycEw2UHhBX095ajNfUmVmSDlEaWRULUEyWkZyVlpJblNDNXZpaU1ELWstcTNQbVZBV2RwaVY1T2p3QnVURThyMk9qRk54VEtuUWFEcWdIRk1LVzdPc0pSczV4aVE0bGl3MTFjRGQ4V0JoT2hOVjctOA?oc=5",
+     "kaynakAdi": "İstanbul Ticaret Gazetesi",
+     "dil": "tr",
+     "tarih": "2026-11-30T15:09:18Z",
+     "kaynak_listesi": "Google Haberler: Türkiye otomotiv üreticileri"
+    }
+   ],
    "sektor": "",
    "firma": "",
    "puan": {
@@ -8313,12 +8611,12 @@
    "sektor": "madencilik",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 1,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 5,
-    "karar": "gec",
+    "toplam": 6,
+    "karar": "izle",
     "kilitli": false
    }
   },
@@ -8574,6 +8872,40 @@
     "kesinlik": 1,
     "toplam": 6,
     "karar": "izle",
+    "kilitli": false
+   }
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1nd0ZuUkZWR29yQjB5d3JRUVVwRHBPRllOa0JnTnJldXNqYzQ0WkZ3TEtCTzZFY2tqblBkbjFuTVdHa0QyOEhBdXUtRUZ6Y2RYZUhXZWdrLWx2c2FpV1plMUZCTGg3NGZRTUxUUmlpMHVYTXZjdDB0cg?oc=5",
+   "kaynakAdi": "Urban Acres",
+   "tarih": "2026-11-30T11:26:11Z",
+   "id": "2b861ce6e0e9",
+   "dil": "en",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google News: mining equipment",
+   "ham_baslik": "Vasai Sand Mining Crackdown Destroys Illegal Equipment",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "Vasai Sand Mining Crackdown Destroys Illegal Equipment",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-02T10:38:39Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "madencilik",
+   "firma": "",
+   "puan": {
+    "etki": 2,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 5,
+    "karar": "gec",
     "kilitli": false
    }
   },
@@ -9166,11 +9498,11 @@
    "sektor": "savunma",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 2,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 6,
+    "toplam": 7,
     "karar": "izle",
     "kilitli": false
    }
@@ -9302,12 +9634,12 @@
    "sektor": "lastik",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 1,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 5,
-    "karar": "gec",
+    "toplam": 6,
+    "karar": "izle",
     "kilitli": false
    }
   },
@@ -9477,15 +9809,24 @@
    "eklendi": "2026-11-30T11:12:00Z",
    "manuel": false,
    "izleme": [],
-   "benzerler": [],
+   "benzerler": [
+    {
+     "baslik": "Çinli BYD Avrupa'daki ilk fabrikasının anlaşması için nasıl zemin hazırladı?",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOV1d0a3dxUmRBZ2c3LUpEYVNtNE02bF83TDMwZEVZc0JHRDlBTGFseFhwMTZKRDdaTzlCaThvbXJRT2dITVRIbDg1bGlqYjM0OFpGVzA3T1RyOUdXekxVVlRNX19DRWpDZ0RQM0hUR3R1WndIakNKMXRFU01rSmRsOXdOdFJuVHlOOXo4cUU1ZWF4QlBzdHNXbW9odjBzcFNGalRFZ3dkRjQ5Z2N5OXpR?oc=5",
+     "kaynakAdi": "Forbes Türkiye",
+     "dil": "tr",
+     "tarih": "2026-11-30T10:25:00Z",
+     "kaynak_listesi": "Google Haberler: Türkiye otomotiv üreticileri"
+    }
+   ],
    "sektor": "otomotiv",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 3,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 7,
+    "toplam": 8,
     "karar": "izle",
     "kilitli": false
    }
@@ -9956,11 +10297,11 @@
    "firma": "",
    "puan": {
     "etki": 1,
-    "olcek": 1,
+    "olcek": 3,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 4,
-    "karar": "gec",
+    "toplam": 6,
+    "karar": "izle",
     "kilitli": false
    }
   },
@@ -10286,11 +10627,11 @@
    "sektor": "insaat",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 1,
     "olcek": 1,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 5,
+    "toplam": 4,
     "karar": "gec",
     "kilitli": false
    }
@@ -10355,10 +10696,10 @@
    "firma": "",
    "puan": {
     "etki": 1,
-    "olcek": 1,
+    "olcek": 3,
     "zaman": 3,
     "kesinlik": 1,
-    "toplam": 6,
+    "toplam": 8,
     "karar": "izle",
     "kilitli": false
    }
@@ -10388,12 +10729,12 @@
    "sektor": "lastik",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 1,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 5,
-    "karar": "gec",
+    "toplam": 6,
+    "karar": "izle",
     "kilitli": false
    }
   },
@@ -10577,11 +10918,11 @@
    "firma": "",
    "puan": {
     "etki": 2,
-    "olcek": 1,
+    "olcek": 3,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 5,
-    "karar": "gec",
+    "toplam": 7,
+    "karar": "izle",
     "kilitli": false
    }
   },
@@ -10706,6 +11047,14 @@
      "kaynakAdi": "Indian PSU",
      "dil": "en",
      "tarih": "2026-12-01T12:13:41Z",
+     "kaynak_listesi": "Google News: mining equipment"
+    },
+    {
+     "baslik": "BEML Bags ₹320 Cr Coal India Letter Of Award For 190-Tonne Mining Dumpers",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOTWVTVThaMUtVNHdVOGVRUnBfNkd2Z1JrcElXTUpvUXQ0WmNPNDZFaEpxLWE2LWlsSVFIcFBUVHFwYTl2Q0FMUHJ4SHE2T1N6Q3ZXT0I2SnhEdC1sSWNQcFVCbWhvbUVLQmRVYXQzNWxnMndINHFPaVFRTkYxeTdneWtUWUNJTVhNdEVld0FuRHBWMEdtRWxQbFM3bWVXbnVXSi0tQU1NczFvckxYSi0wSHR2YjBtVXJiakFJ?oc=5",
+     "kaynakAdi": "Trade Brains",
+     "dil": "en",
+     "tarih": "2026-11-30T10:30:37Z",
      "kaynak_listesi": "Google News: mining equipment"
     }
    ],
@@ -10834,11 +11183,11 @@
    "sektor": "insaat",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 1,
     "olcek": 1,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 5,
+    "toplam": 4,
     "karar": "gec",
     "kilitli": false
    }
@@ -10875,6 +11224,40 @@
    "manuel": false,
    "izleme": [],
    "sektor": "insaat",
+   "firma": "",
+   "puan": {
+    "etki": 2,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 5,
+    "karar": "gec",
+    "kilitli": false
+   }
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBaS19CWVJYUVUxNVFDVnIwdUlWWHdSRUoyTTNLblJmS2RKYlBhRE5KbkZEM1NkcVlpTXp3aWFjVjFQUVVMbjVJanhLUzdrWlVqRk1LN3ZaSTVhaFoweVRsaEdZalgySjUyaXRIcThoa29oc2t5dGZudjhscG0wQQ?oc=5",
+   "kaynakAdi": "Gazete Pencere",
+   "tarih": "2026-11-30T04:00:00Z",
+   "id": "05635728b22c",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google Haberler: otomotiv fabrika yatırım ve kapanma",
+   "ham_baslik": "Otomotivde en pahalı dönem!",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "Otomotivde en pahalı dönem!",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-02T10:38:39Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "otomotiv",
    "firma": "",
    "puan": {
     "etki": 2,
@@ -11052,6 +11435,40 @@
     "zaman": 3,
     "kesinlik": 3,
     "toplam": 7,
+    "karar": "izle",
+    "kilitli": false
+   }
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNUjV2aG1GR0ozOEVvQU5Fd0ZVUGZUbjN5RF9pTHRxdEdoUUw5VmIyMHBuMzQtekJZSkdpeXFWOU1WQXdsVkhZSzE2SW5nOWtHVGNCU28zYVR4TGV5SG84SGZoVHVWbVhSNWJIYlR1ajc3RjdseHhNNW05X2FZamdtbjJFWnpzQmtoTEFZdEw3U1laOVlhaUk3YnBSREQ3Ukk?oc=5",
+   "kaynakAdi": "Vietnam.vn",
+   "tarih": "2026-11-30T01:58:45Z",
+   "id": "bd69c9ff9d97",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google Haberler: otomotiv fabrika yatırım ve kapanma",
+   "ham_baslik": "Omoda & Jaecoo otomobil fabrikasının açılışını yaptı ve ek yarı iletken ve robotik projelerine yatırım yaptı.",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "Omoda & Jaecoo otomobil fabrikasının açılışını yaptı ve ek yarı iletken ve robotik projelerine yatırım yaptı.",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-02T10:38:39Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "otomotiv",
+   "firma": "",
+   "puan": {
+    "etki": 3,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 6,
     "karar": "izle",
     "kilitli": false
    }
@@ -11507,6 +11924,40 @@
    }
   },
   {
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBDZmh5bU1JMTMzZjRjQjQ2bjlVME1YVWE4TW5Mb2JvNk1TUjF1NEY1bnY0TmRPRDJRNGxkdzFRV0tGbFB3UEhka3NUenpBVzN0THpIUU8tdmF1YjhUQWFnYXlobFBtOHZzbElydXdWRGs2bUVnT1UzOVFjNA?oc=5",
+   "kaynakAdi": "Vietnam.vn",
+   "tarih": "2026-11-29T14:38:10Z",
+   "id": "c0190ac7d0c5",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google Haberler: otomotiv fabrika yatırım ve kapanma",
+   "ham_baslik": "Vietnam, yeni otomobil fabrikalarına yapılan yatırım dalgasını memnuniyetle karşılıyor.",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "Vietnam, yeni otomobil fabrikalarına yapılan yatırım dalgasını memnuniyetle karşılıyor.",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-02T10:38:39Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "otomotiv",
+   "firma": "",
+   "puan": {
+    "etki": 3,
+    "olcek": 3,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 8,
+    "karar": "izle",
+    "kilitli": false
+   }
+  },
+  {
    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPbURsSUdSRGdZQ2tlX1I0SVJOdnNOYXNyVW1kVmY5SXlVSjN6UHhIeDFhbnk3VW1PQnFIX2ZWdXBQUEJMUFkyMVFjb1EtSXd6a1ZCa3QtVWo3S0Vtd3liVDdzZG53LWZvNlkxVmI4MkxzOGRsX0ZfSWtQbFY1TmRBSHBuWXFybFhNVkI0RldR?oc=5",
    "kaynakAdi": "SlashGear",
    "tarih": "2026-11-29T14:15:00Z",
@@ -11800,6 +12251,40 @@
     "kesinlik": 1,
     "toplam": 5,
     "karar": "gec",
+    "kilitli": false
+   }
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQZElLekR5WlFRQjFfMThhLTJidl9adVY1NXd2XzMtdU1wT2k0RHdSQnJhRXJ2cVUwSUJDQklHYWVvN1lOUjl4dDBiSDBybVV6ODd2SlpzVlZwWlZmSXlublcwS0RDSjd1NGpTMGN1N2ZEZGNqQWtfS1RXQVhvTFVpNFdzcFh4LXVGTUxiR2pDSHlFVFNw?oc=5",
+   "kaynakAdi": "Vietnam.vn",
+   "tarih": "2026-11-29T08:42:53Z",
+   "id": "617118cf5bce",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google Haberler: otomotiv fabrika yatırım ve kapanma",
+   "ham_baslik": "Omoda & Jaecoo, Hung Yen'de 319 milyon dolarlık otomobil fabrikasının açılışını gerçekleştirdi.",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "Omoda & Jaecoo, Hung Yen'de 319 milyon dolarlık otomobil fabrikasının açılışını gerçekleştirdi.",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-02T10:38:39Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "otomotiv",
+   "firma": "",
+   "puan": {
+    "etki": 3,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 6,
+    "karar": "izle",
     "kilitli": false
    }
   },
@@ -12438,12 +12923,46 @@
    "sektor": "otomotiv",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 3,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 7,
+    "toplam": 8,
     "karar": "izle",
+    "kilitli": false
+   }
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBLWkVwNWJtUDBLdkQ2RzRtcURhUmVfWmhxLThxTERYT0ttbzczcVl4Ym1nZzMzaUhMMlpuWHoyN3gzWEk0d2loMk1qb0F6eWo0MGNSdGRuV1BSdzU1dFpVRFhONnFSQU45d3FWUHpR?oc=5",
+   "kaynakAdi": "bursa tv",
+   "tarih": "2026-11-28T06:11:00Z",
+   "id": "39493ebd8a6f",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google Haberler: otomotiv yan sanayi (Tier-1)",
+   "ham_baslik": "Otomotiv sektöründe bir iflas daha!",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "Otomotiv sektöründe bir iflas daha!",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-02T10:38:39Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "otomotiv",
+   "firma": "",
+   "puan": {
+    "etki": 2,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 5,
+    "karar": "gec",
     "kilitli": false
    }
   },
@@ -12642,12 +13161,12 @@
    "sektor": "lastik",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 1,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 5,
-    "karar": "gec",
+    "toplam": 6,
+    "karar": "izle",
     "kilitli": false
    }
   },
@@ -12980,12 +13499,12 @@
    "sektor": "hammadde",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 1,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 5,
-    "karar": "gec",
+    "toplam": 6,
+    "karar": "izle",
     "kilitli": false
    }
   },
@@ -13073,12 +13592,12 @@
    "sektor": "lastik",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 1,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 5,
-    "karar": "gec",
+    "toplam": 6,
+    "karar": "izle",
     "kilitli": false
    }
   },
@@ -13150,12 +13669,12 @@
    "sektor": "lastik",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 1,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 5,
-    "karar": "gec",
+    "toplam": 6,
+    "karar": "izle",
     "kilitli": false
    }
   },
@@ -13863,12 +14382,12 @@
    "sektor": "hammadde",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 1,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 5,
-    "karar": "gec",
+    "toplam": 6,
+    "karar": "izle",
     "kilitli": false
    }
   },
@@ -14143,11 +14662,11 @@
    "sektor": "otomotiv",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 3,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 7,
+    "toplam": 8,
     "karar": "izle",
     "kilitli": false
    }
@@ -14289,6 +14808,40 @@
    }
   },
   {
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOQlpFX0tvVHRsZ2xhT1h2Ti1EOGxRUnptelIzcVhUQ29nSl9TQzJzcURoNnJ5OExlaWhzUzJNWDB6d0pwUF9OMkUxZ3lOZEJwekl4TTlHaTZFRUlpRXJiYlh3bEpkYlNHZnlMMWRvU1FJLVl1bEM0cUFqOE9fQmhVUzBsZnJuSVRRZHRpVGIxRGpmd0owVk5mWXlPU2QzUl9mcGR0SEd2aHpLU2l3b29wV29lRGhpQ0VDb2c?oc=5",
+   "kaynakAdi": "Ensonhaber",
+   "tarih": "2026-11-26T15:11:55Z",
+   "id": "de07e348f62c",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google Haberler: Türkiye otomotiv üreticileri",
+   "ham_baslik": "BYD Tai 9 tanıtıldı: Direksiyonu katlanıp konsola saklanan ilk seri üretim otomobil",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "BYD Tai 9 tanıtıldı: Direksiyonu katlanıp konsola saklanan ilk seri üretim otomobil",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-02T10:38:39Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "otomotiv",
+   "firma": "",
+   "puan": {
+    "etki": 2,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 5,
+    "karar": "gec",
+    "kilitli": false
+   }
+  },
+  {
    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQSy1tekFuV21KV3R4M05vTkEtQ3ZoaEFRUHRBS3ZBdVJUdEJaS1NFWVZpX250WXZLSUYzMWtpR1ZaZXAxNHJfQ2pWbkNOUTlIQW94WDRPaXhxV3ppX1hOZmdGWXl0Y3RCVVRMRG9EWTdUdEVQZXdRSmlQNmRzYnlhLTFVX0tvVkpwb2lxQ1ZfR1JWWElFQ0xIcmtvSVlPcmlFbElYaDhXOGZtV2t3czNSUGdMR0E3SkoxanF5WmY0eWY4dw?oc=5",
    "kaynakAdi": "Environment Analyst",
    "tarih": "2026-11-26T14:57:00Z",
@@ -14319,6 +14872,40 @@
     "kesinlik": 1,
     "toplam": 7,
     "karar": "izle",
+    "kilitli": false
+   }
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxORndxalZ2bVl0dFJhalBqd3NBeEsxd1ZzOWlnNjJLRWtsbVktOTNPMDhlRG0yZzRUTHY3NHBEVHU2bXRQVTJwT05zNkpQX05DWjJwOVp2WXBydmlsdmdwcWRKRTRUaVQ4VVM0ZklNT19PQ2d0T28tR3VObVByYzdNdA?oc=5",
+   "kaynakAdi": "kayserihaber.com",
+   "tarih": "2026-11-26T14:30:00Z",
+   "id": "28c7f743f6d6",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google Haberler: otomotiv fabrika yatırım ve kapanma",
+   "ham_baslik": "İşçilere 80 maaşı aşan ödeme yapmıştı! Otomotiv devinden şaşırtan hamle",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "İşçilere 80 maaşı aşan ödeme yapmıştı! Otomotiv devinden şaşırtan hamle",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-02T10:38:39Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "otomotiv",
+   "firma": "",
+   "puan": {
+    "etki": 2,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 5,
+    "karar": "gec",
     "kilitli": false
    }
   },
@@ -14523,12 +15110,12 @@
    "sektor": "otomotiv",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 1,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 5,
-    "karar": "gec",
+    "toplam": 6,
+    "karar": "izle",
     "kilitli": false
    }
   },
@@ -14563,6 +15150,40 @@
     "kesinlik": 1,
     "toplam": 6,
     "karar": "izle",
+    "kilitli": false
+   }
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQX3hpYnJvM0NCUkhPWGJWOVVpd3dyWkdkMmdPbWZoSk5DUHVjNGxYLURnZjZSV0Q3WmNKZkZJUFI3V2YxWHhreWdIS29vRUhjWjhDczhpem00Nkh1c3ZfUmpsUkhoNmlVU3ctUFVvZFA4UEpYZGxSb0ViUldOenhXYlhydnlJdnlMWXc?oc=5",
+   "kaynakAdi": "Batman Medya Gazetesi",
+   "tarih": "2026-11-26T12:23:11Z",
+   "id": "b9ea8c8c66d4",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google Haberler: otomotiv fabrika yatırım ve kapanma",
+   "ham_baslik": "Gençler için yatırım, Petrolspor’a tesis talebi",
+   "ham_metin": "",
+   "kategori": "sentetik",
+   "baslik": "Gençler için yatırım, Petrolspor’a tesis talebi",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-02T10:38:39Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "otomotiv",
+   "firma": "",
+   "puan": {
+    "etki": 1,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 4,
+    "karar": "gec",
     "kilitli": false
    }
   },
@@ -14659,12 +15280,12 @@
    "sektor": "hammadde",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 1,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 5,
-    "karar": "gec",
+    "toplam": 6,
+    "karar": "izle",
     "kilitli": false
    }
   },
@@ -14693,12 +15314,12 @@
    "sektor": "hammadde",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 1,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 5,
-    "karar": "gec",
+    "toplam": 6,
+    "karar": "izle",
     "kilitli": false
    }
   },
@@ -14838,11 +15459,45 @@
    "sektor": "hammadde",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 2,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 6,
+    "toplam": 7,
+    "karar": "izle",
+    "kilitli": false
+   }
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOR1hzbjFLaVFSM0FwcjZiRzNaWHc4WDJDNnUyU1Fzam5FVHV6THZyMk5UN0lGR0RyYmxwVGR0OTVMVGtUSGRVRDdTVExBVlV6dEJoVWdtbDloSl9uTlZQSTRYUmRDR0U2bWd1b05tSlozei16MzQwV05MazhIMW5YTGpWWkJWVE1zX2FLb2x3RWEwMVRBOWZmbW9iSVVKdWlER1VCRElIbw?oc=5",
+   "kaynakAdi": "İzmir’de Son Dakika",
+   "tarih": "2026-11-26T10:01:00Z",
+   "id": "f08a7ff57f0b",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google Haberler: otomotiv fabrika yatırım ve kapanma",
+   "ham_baslik": "AB'nin hibrit otomobil kotası Türkiye'nin yatırım gücünü tehdit ediyor",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "AB'nin hibrit otomobil kotası Türkiye'nin yatırım gücünü tehdit ediyor",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-02T10:38:39Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "otomotiv",
+   "firma": "",
+   "puan": {
+    "etki": 3,
+    "olcek": 3,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 8,
     "karar": "izle",
     "kilitli": false
    }
@@ -14877,6 +15532,40 @@
     "zaman": 1,
     "kesinlik": 1,
     "toplam": 4,
+    "karar": "gec",
+    "kilitli": false
+   }
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQcjYxTURTVllIRTNyWWJzWnpkMHlORF9YeFN5YVdqTTBwNkZydUdMMXhzLWdFOUx6U21OOHc3VndRTzVjcm9RaHZwOEJvN1dSUzFfam95c0lGMFJKalhyb3VsVGFjZzIwV1pudTFIRnVmcGYyc0E2Z19fTWF4clplaFBmQW5OSmNsanM0dV9YTWxacGVTMk9BNDZWMHloTFJjS1lmOGxR?oc=5",
+   "kaynakAdi": "Kamudanhaber",
+   "tarih": "2026-11-26T08:41:00Z",
+   "id": "cdd50032254b",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google Haberler: otomotiv fabrika yatırım ve kapanma",
+   "ham_baslik": "Çalışanlarına 80 maaştan fazla tazminat veren otomotiv devinden yeni hamle",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "Çalışanlarına 80 maaştan fazla tazminat veren otomotiv devinden yeni hamle",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-02T10:38:39Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "otomotiv",
+   "firma": "",
+   "puan": {
+    "etki": 2,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 5,
     "karar": "gec",
     "kilitli": false
    }
@@ -14991,12 +15680,12 @@
    "sektor": "lastik",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 1,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 5,
-    "karar": "gec",
+    "toplam": 6,
+    "karar": "izle",
     "kilitli": false
    }
   },
@@ -16051,12 +16740,12 @@
    "sektor": "otomotiv",
    "firma": "",
    "puan": {
-    "etki": 2,
+    "etki": 3,
     "olcek": 1,
     "zaman": 1,
     "kesinlik": 1,
-    "toplam": 5,
-    "karar": "gec",
+    "toplam": 6,
+    "karar": "izle",
     "kilitli": false
    }
   },
