@@ -31,8 +31,9 @@ def kurallari_oku() -> dict:
         return {}
 
 
-def karar(toplam: int, esikler: dict) -> str:
-    if toplam >= int(esikler.get("kritik", 9)):
+def karar(toplam: int, esikler: dict, etki: int = 3) -> str:
+    """kritik_en_az_etki: bizi doğrudan ilgilendirmeyen (etki düşük) haber toplamı yüksek olsa da Kritik olmaz."""
+    if toplam >= int(esikler.get("kritik", 9)) and etki >= int(esikler.get("kritik_en_az_etki", 0)):
         return "kritik"
     return "izle" if toplam >= int(esikler.get("izle", 6)) else "gec"
 
@@ -72,7 +73,7 @@ class KuralPuanlayici:
         metin = _metin(haber)
         p = {o: self._olcut(o, metin) for o in OLCUTLER}
         p["toplam"] = sum(p[o] for o in OLCUTLER)
-        p["karar"] = karar(p["toplam"], self.kurallar.get("esikler") or {})
+        p["karar"] = karar(p["toplam"], self.kurallar.get("esikler") or {}, p["etki"])
         return p
 
 
@@ -98,18 +99,22 @@ def duzeltmeleri_oku() -> dict[str, dict]:
 
 
 def sektor_bul(h: dict, sektorler: dict, kaynak_sektor: dict) -> str:
-    """Önce kaynağın sektörü (kaynaklar.yaml > sektor), yoksa en çok kelimesi geçen sektör; hiçbiri yoksa ""."""
+    """Önce elle yazılan, sonra kaynağın sektörü (kaynaklar.yaml > sektor), yoksa en çok kelimesi geçen sektör.
+    Haber kaynağın sektörünü hiç anmıyor ama başka bir sektörün kelimesini içeriyorsa o sektör seçilir
+    (ör. "ağır ticari araç" aramasından gelen binek otomobil satış haberi otomotive yazılır)."""
     elle = kucuk(metin_al(h.get("sektor_elle")))
     if elle:   # manuel.csv: sektör kodu (madencilik) ya da adı (Madencilik) yazılabilir
         for k, s in (sektorler or {}).items():
             if elle in (kucuk(k), kucuk(str((s or {}).get("ad") or ""))):
                 return k
-    if kaynak_sektor.get(h.get("kaynak_listesi")) in (sektorler or {}):
-        return kaynak_sektor[h["kaynak_listesi"]]
     metin = _metin(h)
     puan = {k: sum(len(str(w)) for w in (s or {}).get("kelimeler") or [] if kelime_var(str(w), metin))
             for k, s in (sektorler or {}).items()}
-    return max(puan, key=puan.get) if puan and max(puan.values()) > 0 else ""
+    en_iyi = max(puan, key=puan.get) if puan and max(puan.values()) > 0 else ""
+    kaynak = kaynak_sektor.get(h.get("kaynak_listesi"))
+    if kaynak in (sektorler or {}) and (puan.get(kaynak, 0) > 0 or not en_iyi):
+        return kaynak
+    return en_iyi
 
 
 def firma_bul(h: dict, rakipler: list[dict]) -> str:
@@ -138,7 +143,7 @@ def puanlari_uygula(haberler: list[dict], ayar: dict, puanlayici: Puanlayici | N
         if elle:
             p = dict(elle)
             p["toplam"] = sum(p[o] for o in OLCUTLER)
-            p["karar"] = karar(p["toplam"], kurallar.get("esikler") or {})
+            p["karar"] = karar(p["toplam"], kurallar.get("esikler") or {}, p["etki"])
             p["kilitli"] = True
         else:
             p = dict(puanlayici.puanla(h))

@@ -157,6 +157,9 @@ Her haber dört ölçüte göre 0-3 puan alır; toplam 0-12:
 
 **Karar:** 9-12 **Kritik** (sitede kırmızı), 6-8 **İzle**, 0-5 **Geç**. "Tüm haberler" listesi varsayılan olarak Geç'leri göstermez
 (soldaki "Karar" filtresinden "Tümü" seçilerek görülür).
+Bizi doğrudan ilgilendirmeyen haber (etki 0-1: genel ekonomi, borsa/hisse, tüketiciye yönelik kış lastiği haberi) toplamı
+yüksek olsa da en fazla İzle olur (`puanlama.yaml > esikler > kritik_en_az_etki`). Sektör: haber, geldiği aramanın
+sektörünü hiç anmıyor ama başka bir sektörün kelimesini içeriyorsa o sektöre yazılır.
 
 | İş | Nasıl |
 |---|---|

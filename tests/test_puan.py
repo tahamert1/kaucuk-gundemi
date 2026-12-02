@@ -42,6 +42,18 @@ def test_unsuz_yumusamasi_ve_gecisli_fiil():
 def test_karar_esikleri():
     e = {"kritik": 9, "izle": 6}
     assert [karar(t, e) for t in (12, 9, 8, 6, 5, 0)] == ["kritik", "kritik", "izle", "izle", "gec", "gec"]
+    e = {"kritik": 9, "izle": 6, "kritik_en_az_etki": 2}
+    assert karar(9, e, etki=1) == "izle" and karar(9, e, etki=2) == "kritik"
+
+
+def test_bizi_dogrudan_ilgilendirmeyen_haber_kritik_olmaz():
+    # canlı örnekler (02.12.2026): banka büyüme tahmini, borsa hissesi, tüketici kış lastiği haberi
+    assert _puan("Garanti BBVA, Türkiye'nin büyüme tahminini düşürdü")["karar"] == "izle"
+    p = KuralPuanlayici(kurallari_oku(), {"lastik": {"ad": "Lastik", "kelimeler": ["lastik"]}}, [])
+    for b in ("Petrol artışıyla lastik hisseleri de geriledi", "Kar yağışıyla lastikçi esnafında yoğunluk başladı",
+              "Kış lastiğinde mesele sadece yasal zorunluluk değil"):
+        assert p.puanla({"baslik": b, "ozet": ""})["etki"] == 0, b
+    assert p.puanla({"baslik": "Lastik üreticileri fiyat artırdı", "ozet": ""})["etki"] == 2
 
 
 def test_elle_duzeltme_kilitlenir_ve_otomatik_hesap_ezmez(tmp_path, monkeypatch):
@@ -60,7 +72,11 @@ def test_elle_duzeltme_kilitlenir_ve_otomatik_hesap_ezmez(tmp_path, monkeypatch)
 
 
 def test_sektor_kaynak_varsayilani_once_sonra_kelime():
-    assert sektor_bul({"baslik": "Yeni maden sahası", "kaynak_listesi": "K"}, SEKTORLER, {"K": "rayli"}) == "rayli"
+    assert sektor_bul({"baslik": "Yeni saha açıldı", "kaynak_listesi": "K"}, SEKTORLER, {"K": "rayli"}) == "rayli"
+    assert sektor_bul({"baslik": "Demiryolu için maden", "kaynak_listesi": "K"}, SEKTORLER, {"K": "rayli"}) == "rayli"
+    # haber başka sektörün kelimesini içeriyor, kaynağın sektörünü hiç anmıyor: kelime kazanır
+    # (canlı örnek: "ağır ticari" aramasından gelen "Otomobil satışları geriledi" otomotive yazılmalı)
+    assert sektor_bul({"baslik": "Yeni maden sahası", "kaynak_listesi": "K"}, SEKTORLER, {"K": "rayli"}) == "madencilik"
     assert sektor_bul({"baslik": "Mining output rises", "kaynak_listesi": "X"}, SEKTORLER, {}) == "madencilik"
     assert sektor_bul({"baslik": "Belediye parkı", "kaynak_listesi": "X"}, SEKTORLER, {}) == ""
     assert sektor_bul({"baslik": "x", "sektor_elle": "Madencilik"}, SEKTORLER, {}) == "madencilik"   # manuel.csv adıyla

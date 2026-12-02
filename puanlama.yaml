@@ -22,12 +22,16 @@
 esikler:
   kritik: 9     # 9-12 Kritik
   izle: 6       # 6-8 İzle, 0-5 Geç
+  kritik_en_az_etki: 2   # etkisi 0-1 olan haber (genel ekonomi, borsa) toplamı yüksek olsa da en fazla İzle olur
 
 etki:
   varsayilan: 1
   kurallar:
     - puan: 3
       kelimeler: ["@firmalar"]
+    - puan: 0   # bizi doğrudan ilgilendirmeyen: borsa/hisse haberleri, tüketiciye yönelik lastik haberleri
+      kelimeler: [hisse, hisseleri, hissesi, borsa, BIST, shares, stocks, stock market, Sensex, Nifty,
+                  kış lastiği, kış lastiğ, yaz lastiği, yaz lastiğ, lastikçi, winter tyre, winter tire]
     - puan: 3   # ana hammaddeler
       kelimeler: [doğal kauçuk, doğal kauçuğ, natural rubber, TSR20, TSR 20, karbon siyahı, carbon black, SBR, EPDM, butadien, butadiene]
     - puan: 2
