@@ -13,31 +13,44 @@
  "ozel_fiyatlar": [
   {
    "kod": "SICOM",
-   "ad": "SICOM TSR20 (aylık ort.)",
+   "ad": "SICOM",
    "birim": "$/t",
    "siklik": "aylık",
    "aciklama": "SGX/SICOM TSR20, aylık ortalama, USD/ton (şirket aboneliğinden)."
   },
   {
    "kod": "ICIS_BDE",
-   "ad": "ICIS Bütadien FD NWE",
+   "ad": "ICIS BDE",
    "birim": "€/t",
    "siklik": "aylık",
    "aciklama": "ICIS bütadien aylık kontrat, FD Kuzeybatı Avrupa, EUR/ton (şirket aboneliğinden)."
   },
   {
    "kod": "ICIS_STY",
-   "ad": "ICIS Stiren FD NWE (barge)",
+   "ad": "ICIS STY",
    "birim": "€/t",
    "siklik": "aylık",
    "aciklama": "ICIS stiren aylık, FD Kuzeybatı Avrupa barge, EUR/ton (şirket aboneliğinden)."
   },
   {
    "kod": "PLATTS",
-   "ad": "Platts %1 NWE",
+   "ad": "PLATTS",
    "birim": "$/t",
    "siklik": "aylık",
    "aciklama": "S&P Global Platts %1 NWE, aylık, USD/ton (şirket aboneliğinden)."
   }
- ]
+ ],
+ "sektorler": {
+  "otomotiv": "Otomotiv (OEM / Tier-1)",
+  "agir_ticari": "Ağır ticari araç ve lojistik",
+  "lastik": "Lastik ve kaplama",
+  "hammadde": "Hammadde ve petrokimya",
+  "madencilik": "Madencilik",
+  "rayli": "Raylı sistemler",
+  "insaat": "İnşaat, altyapı ve iş makineleri",
+  "savunma": "Savunma ve havacılık",
+  "hortum": "Endüstriyel hortum",
+  "ab_regulasyon": "AB regülasyonları ve sürdürülebilirlik"
+ },
+ "rakipler": []
 }

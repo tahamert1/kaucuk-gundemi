@@ -1,28 +1,32 @@
 {
- "guncelleme": "2026-12-02T05:58:42Z",
+ "guncelleme": "2026-12-02T07:32:58Z",
  "maddeler": [
   {
-   "metin": "Hürmüz Boğazı'ndaki nakliye endişeleri ve saldırılar, ham petrol fiyatlarının artmasına yol açarak lastik hisselerinin gerilemesine ve maliyetlerin yükselmesine neden olmuştur.",
+   "metin": "Ham petrol fiyatlarındaki artış ve Hürmüz Boğazı'ndaki nakliye endişeleri lastik hisselerinin gerilemesine ve maliyetlerin yükselmesine yol açmıştır.",
    "haber_idleri": [
     "b7da79262bbb",
-    "723e695b9235",
-    "6a92d97c3ba1"
+    "723e695b9235"
    ]
   },
   {
-   "metin": "Ford'un Avrupa'daki elektrikli araç projelerini iptal etmesi ve Köln fabrikasındaki araç üretimini durdurup kapatma kararı alması, talep düşüşü yönünde önemli bir gelişmedir.",
+   "metin": "Petrol ve yen hareketleri kauçuk fiyatlarını yukarı çekerken, Çin'deki azalan depo stokları da kauçuk vadeli işlemlerini artırmıştır.",
+   "haber_idleri": [
+    "86ed12262f31",
+    "422fcc27e001"
+   ]
+  },
+  {
+   "metin": "Avrupa Birliği'nde Euro 7 standardının resmi olarak yürürlüğe girmesi ve artan gereksinimler sektörü etkilemektedir.",
+   "haber_idleri": [
+    "9539e06ca6ed",
+    "a668cc00470b"
+   ]
+  },
+  {
+   "metin": "Ford'un Avrupa'daki EV projelerini iptal etmesi ve Köln fabrikasındaki araç üretimini durdurması talep düşüşü riskleri barındırmaktadır.",
    "haber_idleri": [
     "1aff48fac700",
-    "0e00214bb864",
-    "af8adb687c19"
-   ]
-  },
-  {
-   "metin": "Çin depo stoklarının azalması kauçuk vadeli işlemlerinin toparlanmasına yol açarken, Fed faiz artırımı beklentileri ve düşen petrol fiyatları ise kauçuk fiyatlarının gerilemesine neden olmuştur.",
-   "haber_idleri": [
-    "c9c3228bff5c",
-    "422fcc27e001",
-    "ccd8a102ca7d"
+    "0e00214bb864"
    ]
   }
  ]

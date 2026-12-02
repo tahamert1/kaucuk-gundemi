@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-02T05:58:42Z",
+ "guncelleme": "2026-12-02T07:32:58Z",
  "kalemler": [
   {
    "seri": "TSR20",
@@ -450,20 +450,12 @@
    "ad": "Brent petrol",
    "birim": "$/varil",
    "siklik": "günlük",
-   "aciklama": "ABD Enerji Bilgi İdaresi (EIA). Birkaç gün gecikmeli yayımlanır.",
-   "tarih": "2026-11-24",
-   "deger": 91.8,
-   "onceki": 91.2,
-   "degisim_yuzde": 0.66,
+   "aciklama": "Geçmiş: ABD Enerji Bilgi İdaresi (EIA). Son günler: BloombergHT / Döviz.com güncel fiyatı (gün içi değer).",
+   "tarih": "2026-12-02",
+   "deger": 95.71,
+   "onceki": 94.79,
+   "degisim_yuzde": 0.97,
    "seri_verisi": [
-    [
-     "2026-07-21",
-     93.85
-    ],
-    [
-     "2026-07-22",
-     94.12
-    ],
     [
      "2026-07-23",
      105.32
@@ -815,10 +807,29 @@
     [
      "2026-11-24",
      91.8
+    ],
+    [
+     "2026-12-01",
+     94.79
+    ],
+    [
+     "2026-12-02",
+     95.71
     ]
    ],
    "hata": "",
-   "donusum": ""
+   "donusum": "",
+   "canli_veri": [
+    [
+     "2026-12-01",
+     94.79
+    ],
+    [
+     "2026-12-02",
+     95.71
+    ]
+   ],
+   "canli_kaynak": "BloombergHT"
   },
   {
    "seri": "PRUBBUSDM",
