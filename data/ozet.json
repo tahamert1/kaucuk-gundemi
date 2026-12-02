@@ -1,39 +1,29 @@
 {
- "guncelleme": "2026-12-02T11:08:37Z",
+ "guncelleme": "2026-12-02T13:14:37Z",
  "maddeler": [
   {
-   "metin": "Doğal kauçuk aktörleri, 10 yıllık yasağa karşı protesto düzenledi.",
+   "metin": "Rus sentetik kauçuk tesisine yönelik saldırılar, Çin lastik endüstrisi için arz risklerini artırmaktadır.",
+   "haber_idleri": [
+    "58f929e00ed9"
+   ]
+  },
+  {
+   "metin": "AB vergisinin 400'den fazla nihai ürüne genişletilmesi için geçici anlaşmaya varılmıştır.",
+   "haber_idleri": [
+    "be5b4bf82744",
+    "80869ef1964e"
+   ]
+  },
+  {
+   "metin": "Doğal kauçuk aktörleri koalisyonu, 10 yıllık yasağa karşı protesto düzenlemiştir.",
    "haber_idleri": [
     "84d782a3b7bf"
    ]
   },
   {
-   "metin": "Otomotiv sektöründe kasım ayı satışları sert bir şekilde daraldı.",
+   "metin": "Hürmüz Boğazı'ndaki nakliye endişeleri uluslararası ham petrol fiyatlarını artırmaktadır.",
    "haber_idleri": [
-    "27f2ca4d13e4",
-    "5375b3064db9",
-    "07272f0028f9",
-    "cdca5dbbf048",
-    "1ec0c8d63252",
-    "7cedb49afb7d",
-    "aa707a1f6ef4",
-    "76d56f2d15d1",
-    "4979133a5738"
-   ]
-  },
-  {
-   "metin": "Hürmüz Boğazı'ndaki nakliye endişeleri ve ham petrol fiyatlarındaki artış kauçuk fiyatlarını yukarı çekti.",
-   "haber_idleri": [
-    "b7da79262bbb",
-    "723e695b9235",
-    "86ed12262f31"
-   ]
-  },
-  {
-   "metin": "Ford'un Köln'de üretimi durdurma kararı Alman otomotiv devlerindeki krizin büyüdüğünü gösterdi.",
-   "haber_idleri": [
-    "1496be76875c",
-    "043b568ca87c"
+    "723e695b9235"
    ]
   }
  ]
