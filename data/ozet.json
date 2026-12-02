@@ -1,31 +1,28 @@
 {
- "guncelleme": "2026-12-01T15:59:51Z",
+ "guncelleme": "2026-12-02T05:58:42Z",
  "maddeler": [
   {
-   "metin": "Çin depo stoklarının azalması kauçuk vadeli işlemlerinin ve piyasasının toparlanarak yüksek kapanmasına neden olmuştur.",
+   "metin": "Hürmüz Boğazı'ndaki nakliye endişeleri ve saldırılar, ham petrol fiyatlarının artmasına yol açarak lastik hisselerinin gerilemesine ve maliyetlerin yükselmesine neden olmuştur.",
    "haber_idleri": [
+    "b7da79262bbb",
+    "723e695b9235",
+    "6a92d97c3ba1"
+   ]
+  },
+  {
+   "metin": "Ford'un Avrupa'daki elektrikli araç projelerini iptal etmesi ve Köln fabrikasındaki araç üretimini durdurup kapatma kararı alması, talep düşüşü yönünde önemli bir gelişmedir.",
+   "haber_idleri": [
+    "1aff48fac700",
+    "0e00214bb864",
+    "af8adb687c19"
+   ]
+  },
+  {
+   "metin": "Çin depo stoklarının azalması kauçuk vadeli işlemlerinin toparlanmasına yol açarken, Fed faiz artırımı beklentileri ve düşen petrol fiyatları ise kauçuk fiyatlarının gerilemesine neden olmuştur.",
+   "haber_idleri": [
+    "c9c3228bff5c",
     "422fcc27e001",
-    "3ce4cea950f2"
-   ]
-  },
-  {
-   "metin": "Benzin ve motorine çifte zam gelerek pompada fiyatlar değişmiştir.",
-   "haber_idleri": [
-    "5716ae26b1b6"
-   ]
-  },
-  {
-   "metin": "Ford, Almanya'nın Köln fabrikasındaki araç üretimini sonlandırmaya hazırlanarak binlerce çalışanı etkileyecek tarihi bir karar almıştır.",
-   "haber_idleri": [
-    "af8adb687c19",
-    "55e5703d10be",
-    "8f2f9669da99"
-   ]
-  },
-  {
-   "metin": "Avrupa Birliği, PET hammaddesi ve kompozit ürün ithalatına yönelik koruma önlemi soruşturmaları başlatmıştır.",
-   "haber_idleri": [
-    "2b7618ccae28"
+    "ccd8a102ca7d"
    ]
   }
  ]

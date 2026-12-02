@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-01T15:59:51Z",
+ "guncelleme": "2026-12-02T05:58:42Z",
  "kalemler": [
   {
    "seri": "TSR20",
@@ -826,15 +826,11 @@
    "birim": "¢/lb",
    "siklik": "aylık",
    "aciklama": "IMF birincil emtia fiyatları, Singapur bazlı aylık ortalama. 1-2 ay gecikmeli yayımlanır.",
-   "tarih": "2026-09-01",
-   "deger": 125.075,
-   "onceki": 124.8762879338671,
-   "degisim_yuzde": 0.16,
+   "tarih": "2026-10-01",
+   "deger": 129.276,
+   "onceki": 125.1215422819,
+   "degisim_yuzde": 3.32,
    "seri_verisi": [
-    [
-     "2024-10-01",
-     119.7859988096144
-    ],
     [
      "2024-11-01",
      105.0996370824731
@@ -925,7 +921,11 @@
     ],
     [
      "2026-09-01",
-     125.0750048275246
+     125.1215422819
+    ],
+    [
+     "2026-10-01",
+     129.2760409751
     ]
    ],
    "hata": "",
