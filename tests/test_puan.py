@@ -112,3 +112,18 @@ def test_gunluk_kaynak_gunde_bir_kez():
     assert gunluk_atla(k, {"son_basarili": "2026-12-01T04:05:00+00:00"}, simdi) is True    # bugün 07:05 TR çalıştı
     assert gunluk_atla(k, {"son_basarili": "2026-11-30T14:00:00+00:00"}, simdi) is False
     assert gunluk_atla({}, {"son_basarili": "2026-12-01T04:05:00+00:00"}, simdi) is False
+
+
+def test_musteri_sektorunde_fabrika_yatirim_kapanma_isten_cikarma_etki_3():
+    # canlı örnekler (02.12.2026): Ford Köln kapanışı İzle 7, ABD'de yan sanayi işten çıkarması Geç 5 çıkıyordu
+    sek = {"otomotiv": {"ad": "Otomotiv", "kelimeler": ["otomotiv", "otomobil", "automaker", "auto supplier"]}}
+    p = KuralPuanlayici(kurallari_oku(), sek, [])
+    for b in ("Ford, Köln'de otomobil üretimine son veriyor: 2 bin 300 işçi işini kaybedecek",
+              "Hundreds of layoffs planned as auto suppliers close Michigan sites",
+              "Otomotiv yan sanayisi Bursa'ya yeni fabrika kuruyor",
+              "Automaker to close plant in Germany"):
+        assert p.puanla({"baslik": b, "ozet": ""})["etki"] == 3, b
+    assert p.puanla({"baslik": "Otomobil satışları kasımda geriledi", "ozet": ""})["etki"] == 2
+    assert p.puanla({"baslik": "Belediye yeni fabrika açtı", "ozet": ""})["etki"] == 1   # müşteri sektörü değil
+    k = p.puanla({"baslik": "Ford, Köln'de otomobil üretimine son veriyor: 2 bin 300 işçi işini kaybedecek", "ozet": ""})
+    assert k["karar"] == "kritik"

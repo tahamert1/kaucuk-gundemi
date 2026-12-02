@@ -58,14 +58,19 @@ class KuralPuanlayici:
         self.sektor_kelimeleri = [str(w) for s in (sektorler or {}).values() for w in (s or {}).get("kelimeler") or []]
         self.firmalar = [a for r in rakipler or [] for a in _firma_adlari(r)]
 
+    def _genislet(self, liste) -> list[str]:
+        kelimeler = []
+        for w in liste or []:
+            w = str(w)
+            kelimeler += self.firmalar if w == "@firmalar" else self.sektor_kelimeleri if w == "@sektor" else [w]
+        return [w for w in kelimeler if w.strip()]
+
     def _olcut(self, ad: str, metin: str) -> int:
         tanim = self.kurallar.get(ad) or {}
         for kural in tanim.get("kurallar") or []:
-            kelimeler = []
-            for w in kural.get("kelimeler") or []:
-                w = str(w)
-                kelimeler += self.firmalar if w == "@firmalar" else self.sektor_kelimeleri if w == "@sektor" else [w]
-            if any(kelime_var(w, metin) for w in kelimeler if w.strip()):
+            # "ve": kural yalnızca bu listeden de bir kelime geçerse tutar (ör. sektör kelimesi + "fabrika")
+            if any(kelime_var(w, metin) for w in self._genislet(kural.get("kelimeler"))) and (
+                    not kural.get("ve") or any(kelime_var(w, metin) for w in self._genislet(kural["ve"]))):
                 return max(0, min(3, int(kural.get("puan", 0))))
         return max(0, min(3, int(tanim.get("varsayilan", 1))))
 

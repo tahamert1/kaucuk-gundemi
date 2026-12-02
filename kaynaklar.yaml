@@ -95,6 +95,30 @@ kaynaklar:
     dil: en
     kaynak_turu: haber
 
+  # Müşteri sektöründe yapısal gelişmeler: yeni fabrika/yatırım, kapanma, üretim durdurma, işten çıkarma (canlı denendi 02.12.2026)
+  - ad: "Google Haberler: otomotiv fabrika yatırım ve kapanma"
+    tur: google_news
+    sektor: otomotiv
+    sorgu: 'otomotiv (fabrika OR tesis) (yatırım OR kapatıyor OR kapanıyor OR "üretime ara" OR "işten çıkarma" OR "yeni fabrika")'
+    dil: tr
+    haric: [spor, servis, bayi]
+    kaynak_turu: haber
+
+  - ad: "Google Haberler: Türkiye otomotiv üreticileri"
+    tur: google_news
+    sektor: otomotiv
+    sorgu: '(Tofaş OR "Ford Otosan" OR "Oyak Renault" OR "Toyota Türkiye" OR "Hyundai Assan" OR "Mercedes-Benz Türk" OR TOGG OR BYD OR Chery) (fabrika OR yatırım OR üretim OR işçi)'
+    dil: tr
+    haric: [kampanya, indirim, "fiyat listesi"]
+    kaynak_turu: haber
+
+  - ad: "Google News: auto plant investment and closures"
+    tur: google_news
+    sektor: otomotiv
+    sorgu: '(automaker OR "auto supplier" OR carmaker OR "car plant") ("plant closure" OR layoffs OR "job cuts" OR "new plant" OR "new factory" OR "to close" OR "production halt" OR investment) (Europe OR Germany OR Turkey OR Türkiye)'
+    dil: en
+    kaynak_turu: haber
+
   - ad: "Google News: automotive production Europe"
     tur: google_news
     sektor: otomotiv
@@ -568,7 +592,7 @@ sektorler:
     kelimeler: [raylı sistem, hızlı tren, demiryolu, lokomotif, vagon, TÜRASAŞ, railway, rolling stock, rail tender]
   insaat:
     ad: İnşaat, altyapı ve iş makineleri
-    kelimeler: [inşaat, iş makinesi, iş makineleri, İMDER, altyapı, construction equipment, construction machinery, earthmoving, excavator, ekskavatör]
+    kelimeler: [inşaat, iş makinesi, iş makineleri, İMDER, construction equipment, construction machinery, earthmoving, excavator, ekskavatör]
   savunma:
     ad: Savunma ve havacılık
     kelimeler: [savunma sanayi, havacılık, defence, defense, aerospace, aviation, İHA]

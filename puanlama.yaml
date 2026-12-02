@@ -14,6 +14,7 @@
 # Ünsüz yumuşamasına dikkat: "kauçuk" -> "kauçuğu" için kökü "kauçuğ" olarak da yazın.
 # Özel kelimeler:  "@firmalar"  -> kaynaklar.yaml > rakipler listesindeki firma adları
 #                  "@sektor"    -> kaynaklar.yaml > sektorler altındaki sektör kelimeleri
+# "ve:" listesi olan kural, hem kelimelerden biri hem de "ve" listesinden biri geçerse tutar.
 #
 # Elle düzeltme: puan_duzeltme.csv (bağlantı + 4 puan). Oradaki puan kilitlenir, otomatik hesap ezmez.
 # Kurallar değişince tüm haberlerin puanı bir sonraki çalışmada yeniden hesaplanır.
@@ -34,6 +35,12 @@ etki:
                   kış lastiği, kış lastiğ, yaz lastiği, yaz lastiğ, lastikçi, winter tyre, winter tire]
     - puan: 3   # ana hammaddeler
       kelimeler: [doğal kauçuk, doğal kauçuğ, natural rubber, TSR20, TSR 20, karbon siyahı, carbon black, SBR, EPDM, butadien, butadiene]
+    - puan: 3   # müşteri sektöründe fabrika yatırımı, kapanma, üretim durdurma, işten çıkarma (talebi doğrudan değiştirir)
+      kelimeler: ["@sektor"]
+      ve: [fabrika, tesisi, tesisin, üretim tesis, yatırım, kapatıyor, kapatacak, kapattı, kapanıyor, kapanacak,
+           üretimi durdur, üretime ara, üretime son, üretimini durdur, üretimini bitir, işten çıkar, işçi çıkar, işini kaybed,
+           plant, plants, factory, factories, sites, layoff, layoffs, job cuts, cut jobs, closure, to close, shut down,
+           production halt, investment, invests]
     - puan: 2
       kelimeler: ["@sektor"]
 
@@ -42,6 +49,7 @@ olcek:
   kurallar:
     - puan: 3   # AB / global; hammadde üretici ülkelerdeki olaylar dünya fiyatını oynatır
       kelimeler: [AB, EU, Avrupa, Europe, European, global, küresel, dünya, world, worldwide,
+                  Almanya, Germany, Fransa, France, İtalya, Italy, İspanya, Spain, Polonya, Poland,
                   Tayland, Thailand, Endonezya, Indonesia, Malezya, Malaysia, Vietnam, Fildişi, Ivory Coast, Côte d'Ivoire]
     - puan: 2   # Türkiye
       kelimeler: [Türkiye, Turkey, Türkiye's, Turkish, yurt içi, Bakanlık, Bakanlığı, TCMB, OSD, OİB, İKMİB, TÜİK]
@@ -54,6 +62,7 @@ zaman:
     - puan: 3   # oldu ya da şimdi oluyor
       kelimeler: [arttı, yükseldi, yükseltti, artırdı, düşürdü, düştü, geriledi, başladı, yürürlüğe girdi, imzaladı, açıkladı, bugün, bu hafta, bu ay,
                   artıyor, yükseliyor, düşüyor, geriliyor, zam yaptı, fiyat artışı,
+                  son veriyor, durduruyor, kapatıyor, bitiriyor, kuruyor, kapanıyor,
                   rose, rises, fell, falls, jumped, surged, dropped, increased, decreased, started, signed, effective, today, this week,
                   climbs, climbed, gains, gained, rallied, slumped, raises, raised, cuts, announced, announces]
     - puan: 2   # önümüzdeki aylar
@@ -66,7 +75,7 @@ kesinlik:
       kelimeler: [imzaladı, imzalandı, başladı, yürürlüğe girdi, arttı, yükseldi, yükseltti, artırdı, düşürdü, düştü, geriledi, zam yaptı,
                   signed, effective, started, rose, fell, increased, decreased, jumped, surged, dropped]
     - puan: 2   # onaylandı, ihale açıldı
-      kelimeler: [ihale açıldı, ihaleye çıktı, onaylandı, kabul edildi, artıyor, yükseliyor, düşüyor, geriliyor, approved, adopted, awarded,
+      kelimeler: [ihale açıldı, ihaleye çıktı, onaylandı, kabul edildi, son veriyor, durduruyor, kapatıyor, bitiriyor, kuruyor, kapanıyor, artıyor, yükseliyor, düşüyor, geriliyor, approved, adopted, awarded,
                   bekleniyor, expected, climbs, climbed, gains, gained, rallied, slumped, raises, raised, cuts, announced, announces]
     - puan: 1   # planlanıyor, değerlendiriliyor
       kelimeler: [planlıyor, planlanıyor, değerlendiriyor, hedefliyor, düşünüyor, olabilir, plans, planning, considering, could, may]
