@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-02T16:05:09Z",
+ "guncelleme": "2026-12-03T06:07:07Z",
  "kalemler": [
   {
    "seri": "TSR20",
@@ -7,15 +7,11 @@
    "birim": "$/kg",
    "siklik": "aylık",
    "aciklama": "Kaynak: Dünya Bankası Pink Sheet. Singapur TSR20 aylık ortalaması; her ayın ilk günlerinde bir önceki ayın verisi eklenir.",
-   "tarih": "2026-10-01",
-   "deger": 2.55,
-   "onceki": 2.41,
-   "degisim_yuzde": 5.81,
+   "tarih": "2026-11-01",
+   "deger": 2.42,
+   "onceki": 2.55,
+   "degisim_yuzde": -5.1,
    "seri_verisi": [
-    [
-     "2024-11-01",
-     1.93
-    ],
     [
      "2024-12-01",
      1.99
@@ -107,6 +103,10 @@
     [
      "2026-10-01",
      2.55
+    ],
+    [
+     "2026-11-01",
+     2.42
     ]
    ],
    "hata": "",
@@ -118,15 +118,11 @@
    "birim": "$/kg",
    "siklik": "aylık",
    "aciklama": "Kaynak: Dünya Bankası Pink Sheet. Singapur RSS3 (füme levha) aylık ortalaması.",
-   "tarih": "2026-10-01",
-   "deger": 2.83,
-   "onceki": 2.75,
-   "degisim_yuzde": 2.91,
+   "tarih": "2026-11-01",
+   "deger": 2.68,
+   "onceki": 2.83,
+   "degisim_yuzde": -5.3,
    "seri_verisi": [
-    [
-     "2024-11-01",
-     2.29
-    ],
     [
      "2024-12-01",
      2.38
@@ -218,6 +214,10 @@
     [
      "2026-10-01",
      2.83
+    ],
+    [
+     "2026-11-01",
+     2.68
     ]
    ],
    "hata": "",
@@ -229,15 +229,11 @@
    "birim": "$/mmbtu",
    "siklik": "aylık",
    "aciklama": "Kaynak: Dünya Bankası Pink Sheet (Hollanda TTF). Karbon siyahı ve enerji maliyetinin öncü göstergesi.",
-   "tarih": "2026-10-01",
-   "deger": 28.5,
-   "onceki": 25.42,
-   "degisim_yuzde": 12.12,
+   "tarih": "2026-11-01",
+   "deger": 28.37,
+   "onceki": 28.5,
+   "degisim_yuzde": -0.46,
    "seri_verisi": [
-    [
-     "2024-11-01",
-     13.93
-    ],
     [
      "2024-12-01",
      13.86
@@ -329,6 +325,10 @@
     [
      "2026-10-01",
      28.5
+    ],
+    [
+     "2026-11-01",
+     28.37
     ]
    ],
    "hata": "",
@@ -340,15 +340,11 @@
    "birim": "$/ton",
    "siklik": "aylık",
    "aciklama": "Kaynak: Dünya Bankası Pink Sheet (LME). Çinko oksit (ZnO) maliyetinin ana girdisi.",
-   "tarih": "2026-10-01",
-   "deger": 3818.0,
-   "onceki": 4021.0,
-   "degisim_yuzde": -5.05,
+   "tarih": "2026-11-01",
+   "deger": 3735.0,
+   "onceki": 3818.0,
+   "degisim_yuzde": -2.17,
    "seri_verisi": [
-    [
-     "2024-11-01",
-     3004.0
-    ],
     [
      "2024-12-01",
      3034.0
@@ -440,6 +436,10 @@
     [
      "2026-10-01",
      3818.0
+    ],
+    [
+     "2026-11-01",
+     3735.0
     ]
    ],
    "hata": "",
@@ -451,31 +451,11 @@
    "birim": "$/varil",
    "siklik": "günlük",
    "aciklama": "Geçmiş: ABD Enerji Bilgi İdaresi (EIA). Son günler: BloombergHT / Döviz.com güncel fiyatı (gün içi değer).",
-   "tarih": "2026-12-02",
-   "deger": 95.17,
-   "onceki": 94.79,
-   "degisim_yuzde": 0.4,
+   "tarih": "2026-12-03",
+   "deger": 94.52,
+   "onceki": 95.17,
+   "degisim_yuzde": -0.68,
    "seri_verisi": [
-    [
-     "2026-07-23",
-     105.32
-    ],
-    [
-     "2026-07-24",
-     100.31
-    ],
-    [
-     "2026-07-27",
-     91.82
-    ],
-    [
-     "2026-07-28",
-     85.51
-    ],
-    [
-     "2026-07-29",
-     91.95
-    ],
     [
      "2026-07-30",
      91.91
@@ -809,12 +789,32 @@
      91.8
     ],
     [
+     "2026-11-25",
+     96.11
+    ],
+    [
+     "2026-11-26",
+     98.14
+    ],
+    [
+     "2026-11-27",
+     99.91
+    ],
+    [
+     "2026-11-30",
+     99.13
+    ],
+    [
      "2026-12-01",
-     94.79
+     98.28
     ],
     [
      "2026-12-02",
      95.17
+    ],
+    [
+     "2026-12-03",
+     94.52
     ]
    ],
    "hata": "",
@@ -827,6 +827,10 @@
     [
      "2026-12-02",
      95.17
+    ],
+    [
+     "2026-12-03",
+     94.52
     ]
    ],
    "canli_kaynak": "BloombergHT"
