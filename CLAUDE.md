@@ -13,7 +13,7 @@ Sahibi tek kişi, Python bilgisi orta/az. **Maliyet sıfır olmalı, bakım en a
     Ağ isteği için her zaman `ortak.getir(...)` (testler bunu değiştirir).
   - `kg/ayar.py` (kaynaklar.yaml okuma/doğrulama), `kg/kaynaklar.py` (Google/Bing/RSS/sayfa izleme/manuel),
     `kg/olay.py` (aynı olayı birleştirme), `kg/yz.py` (Gemini, DeepL, anahtar kelime, günün özeti),
-    `kg/kurlar.py` (TCMB), `kg/emtia.py` (FRED), `kg/cikti.py` (kaynak sağlığı, YZ durumu, JSON yazımı),
+    `kg/kurlar.py` (TCMB), `kg/enflasyon.py` (TCMB TÜFE ve Yİ-ÜFE sayfa tablosu), `kg/emtia.py` (FRED), `kg/cikti.py` (kaynak sağlığı, YZ durumu, JSON yazımı),
     `kg/ana.py` (akış ve komut satırı), `kg/ozel.py` (lisanslı fiyatlar: Excel okuma, PBKDF2+AES-GCM şifreleme),
     `kg/kontrol.py` (kontrol modülü: fiyat eşikleri, lisanslı veri eskimesi),
     `kg/puan.py` (haber puanı: `puanlama.yaml` kuralları, `puan_duzeltme.csv` elle/kilitli puan, sektör ve firma etiketi,
@@ -61,6 +61,8 @@ python -m http.server                            # site: http://localhost:8000 (
   `benzerler`: aynı olayı anlatan, bu karta birleştirilmiş diğer haberler (`olay_birlestir`). Etki dengesi yalnızca ana kartları sayar.
 - `kurlar.json`: `{guncelleme, tcmb_tarih, hata, kurlar: [{kod, ad, deger, onceki, degisim_yuzde, seri[[tarih,deger]] (son 90 bülten), ay, ay_ort, ay_bulten, onceki_ay, onceki_ay_ort, onceki_ay_bulten}], aylik_ortalamalar{USD|EUR|EURUSD: [[ay, ort, bulten]]}, gecmis{}}`
 - `emtia.json`: `{guncelleme, kalemler: [{seri, ad, birim, siklik(günlük|aylık), aciklama, donusum(""|cent_lb|usd_kg), tarih, deger, onceki, degisim_yuzde, seri_verisi, hata}]}`
+- `enflasyon.json`: `{guncelleme, kalemler: [{kod(TUFE|UFE), ad, aciklama, kaynak_url, ay, yillik, aylik, onceki_yillik, onceki_aylik, seri[[ay, yillik, aylik]] (son 60 ay), hata}]}`
+  Ana göstergelerde `ENFLASYON` kodu tam satır bir kart çizer (TÜFE + Yİ-ÜFE); değişim yüzde puandır.
 - `ozet.json`: `{guncelleme, maddeler: [{metin, haber_idleri[]}]}`
 - `kaynak_durumu.json`: `{guncelleme, kaynaklar: [{ad, tur, son_deneme, son_basarili, son_hata, son_yeni, haber_7g, uyari, not}], yz: {durum, basarili_cagri, ardisik_sorun, etiketsiz_7g}}`
 - Yayında (`_site`) `haberler.json`'dan `ham_baslik` ve `ham_metin` çıkarılır; site bu alanları kullanmamalı.

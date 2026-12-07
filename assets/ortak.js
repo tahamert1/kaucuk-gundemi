@@ -198,13 +198,41 @@ function degRozet(d) {
   return `<span class="deg ${yon}">${d > 0 ? "▲" : d < 0 ? "▼" : "■"} ${sayi(Math.abs(d), 2)}%<span class="gizli">${d > 0 ? " artış" : d < 0 ? " düşüş" : " değişmedi"}</span></span>`;
 }
 
-function anaGostergeleriCiz(kapId, siteAyar, kur, emtia, ozelVeri, zarfVar) {
+// Enflasyon (TCMB: TÜFE, Yİ-ÜFE): yıllık % büyük, değişim önceki aya göre "puan" olarak (yüzde değişim değil).
+function puanRozet(d) {
+  if (d == null) return "<span></span>";
+  const yon = d > 0 ? "yukari" : d < 0 ? "asagi" : "";
+  return `<span class="deg ${yon}">${d > 0 ? "▲" : d < 0 ? "▼" : "■"} ${sayi(Math.abs(d), 2)} puan<span class="gizli">${d > 0 ? " arttı" : d < 0 ? " azaldı" : " değişmedi"}</span></span>`;
+}
+const enfSeri = (k, alan = 1) => (k.seri || []).filter(r => r[alan] != null).map(r => [r[0] + "-01", r[alan]]);
+
+function enflasyonKarti(enf) {
+  const kalemler = ((enf && enf.kalemler) || []).filter(k => k.yillik != null);
+  if (!kalemler.length) return "";
+  const yarim = k => {
+    const d = k.onceki_yillik != null ? k.yillik - k.onceki_yillik : null;
+    return `<div class="enf-yarim${yonSinifi(d)}">
+      <div class="ad"><span>${kacis(k.ad)} <small>yıllık</small></span><small>${kacis(ayAdi(k.ay))}</small></div>
+      <div class="d sayi">%${sayi(k.yillik, 2)}</div>
+      <div class="alt">${puanRozet(d)}<span>aylık %${sayi(k.aylik, 2)}</span></div>
+      ${grafik(enfSeri(k).slice(-24), 2, true, 200, 38)}
+      ${k.hata ? `<div class="hata">Son güncelleme başarısız; önceki değer gösteriliyor.</div>` : ""}
+    </div>`;
+  };
+  return `<div class="k enf" role="group" aria-label="Enflasyon">
+    <div class="enf-baslik"><span>Enflasyon</span><small>TÜİK verisi, TCMB · değişim önceki aya göre · grafik son 24 ay</small></div>
+    <div class="enf-govde">${kalemler.map(yarim).join("")}</div>
+  </div>`;
+}
+
+function anaGostergeleriCiz(kapId, siteAyar, kur, emtia, ozelVeri, zarfVar, enf) {
   const kap = $(kapId);
   if (!kap) return;
   const kodlar = (siteAyar && siteAyar.ana_gostergeler && siteAyar.ana_gostergeler.length)
     ? siteAyar.ana_gostergeler : ["USD/TRY", "EUR/TRY", "EUR/USD", "DCOILBRENTEU"];
   const altYazi = g => g.ozel ? "" : [g.birim, g.alt].filter(Boolean).join(" · ");
   kap.innerHTML = kodlar.map(kod => {
+    if (kod === "ENFLASYON") return enflasyonKarti(enf);
     const g = gostergeBul(kod, kur, emtia, ozelVeri, siteAyar && siteAyar.ozel_fiyatlar);
     if (!g) return "";
     if (g.kilitli) {

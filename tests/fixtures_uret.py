@@ -91,10 +91,35 @@ def uret(hedef: Path) -> Path:
         f"<span>Güncelleme: {now:%d/%m/%Y} 14:49:47</span></body></html>", encoding="utf-8")
     (hedef / "canli-doviz.html").write_text(
         "<html><body><div>Brent Petrol Son ( 14:50 ) $91,88 %1,59 ( $1,44 ) Önceki Kapanış $90,44</div></body></html>", encoding="utf-8")
+    enflasyon(hedef, now)
     fred("DCOILBRENTEU", 100, 80)
     fred("PRUBBUSDM", 30, 95, True)
     fred("WPU07110224", 30, 240, True)
     return hedef
+
+
+def enflasyon(hedef: Path, now: datetime) -> None:
+    """TCMB enflasyon tabloları (07.12.2026 canlı sayfanın yapısı): son ay geçen ay, yeniden eskiye 30 ay."""
+    yil, ay = now.year, now.month
+    aylar = []
+    for _ in range(30):
+        ay -= 1
+        if ay == 0:
+            yil, ay = yil - 1, 12
+        aylar.append(f"{ay:02d}-{yil}")
+    td = '<td style="height: 20px">{}</td>'
+    tufe = "".join(f"<tr>{td.format(a)}{td.format(f'{30 + i / 10:.2f}')}{td.format(f'{1 + i / 100:.2f}')}</tr>"
+                   for i, a in enumerate(aylar))
+    (hedef / "tcmb-tufe.html").write_text(
+        "<html><body><table><tr><th>Ay-Yıl</th><th>TÜFE (Yıllık % Değişim)</th><th>TÜFE (Aylık % Değişim)</th></tr>"
+        f"{tufe}</table></body></html>", encoding="utf-8")
+    ufe = "".join(f"<tr>{td.format(a)}{td.format('&nbsp;')}{td.format(f'{28 + i / 10:.2f}')}"
+                  f"{td.format('&nbsp;')}{td.format(f'{1.5 + i / 100:.2f}')}</tr>" for i, a in enumerate(aylar))
+    (hedef / "tcmb-ufe.html").write_text(
+        "<html><body><table><tr><td>Ay-Yıl</td><td colspan=2>Yıllık Değişim</td><td colspan=2>Aylık Değişim</td></tr>"
+        "<tr><td></td><td>ÜFE</td><td>Yİ-ÜFE</td><td>ÜFE</td><td>Yİ-ÜFE</td></tr>"
+        f"{ufe}<tr>{td.format('12-2013')}{td.format('6.97')}{td.format('')}{td.format('1.11')}{td.format('')}</tr>"
+        "</table></body></html>", encoding="utf-8")
 
 
 def pink_sheet(yol: Path, now: datetime) -> None:

@@ -127,3 +127,10 @@ def test_musteri_sektorunde_fabrika_yatirim_kapanma_isten_cikarma_etki_3():
     assert p.puanla({"baslik": "Belediye yeni fabrika açtı", "ozet": ""})["etki"] == 1   # müşteri sektörü değil
     k = p.puanla({"baslik": "Ford, Köln'de otomobil üretimine son veriyor: 2 bin 300 işçi işini kaybedecek", "ozet": ""})
     assert k["karar"] == "kritik"
+
+
+def test_kaucuk_fuari_haberi_etki_2_ilgisiz_fuar_1():
+    p = KuralPuanlayici(kurallari_oku(), {}, [])
+    assert p.puanla({"baslik": "Plast Eurasia Fuarı 35'inci kez kapılarını açtı", "ozet": ""})["etki"] == 2
+    assert p.puanla({"baslik": "India Rubber Expo 2026 concludes", "ozet": ""})["etki"] == 2
+    assert p.puanla({"baslik": "Kitap fuarı başladı", "ozet": ""})["etki"] == 1

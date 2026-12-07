@@ -145,6 +145,14 @@ jobs:
               eski = not x.get("tarih") or (date.today() - datetime.strptime(x["tarih"], "%Y-%m-%d").date()).days > sinir
               if x.get("hata") and eski:
                   sorun.append(f"Hammadde '{x.get('ad')}' güncellenemiyor: {x['hata'][:150]}")
+          # Enflasyon: TÜİK ayın 3'ünde açıklar; güncelleme hata veriyor ve veri 75 günden eskiyse bakım gerekir
+          try:
+              for x in json.load(open("data/enflasyon.json", encoding="utf-8")).get("kalemler", []):
+                  eski = not x.get("ay") or (date.today() - datetime.strptime(x["ay"] + "-01", "%Y-%m-%d").date()).days > 75
+                  if x.get("hata") and eski:
+                      sorun.append(f"Enflasyon '{x.get('ad')}' güncellenemiyor: {x['hata'][:150]}")
+          except FileNotFoundError:
+              pass
           k = json.load(open("data/kurlar.json", encoding="utf-8"))
           t = k.get("tcmb_tarih")
           if not t or (date.today() - datetime.strptime(t, "%Y-%m-%d").date()).days > 7:

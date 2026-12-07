@@ -15,6 +15,7 @@ from kg import ortak
 from kg.ayar import ayar_oku
 from kg.cikti import hepsini_yaz, kaynak_sagligi, site_ayari
 from kg.emtia import emtia_guncelle
+from kg.enflasyon import enflasyon_guncelle
 from kg.kaynaklar import arama_penceresi, oku_besleme, oku_manuel, oku_sayfa
 from kg.kurlar import kurlari_guncelle
 from kg.olay import OLAY_GUN, eslesme_coz, olay_birlestir
@@ -179,6 +180,7 @@ def calistir():
         m["haber_idleri"] = list(dict.fromkeys(eslesme_coz(emilen, i) for i in m.get("haber_idleri") or []))
 
     hepsini_yaz(haberler, kurlar, emtia, ozet, durumlar, yz, gorulen_sira, gorulen_kayit.get("sayfalar", {}))
+    ortak.yaz_json("enflasyon.json", enflasyon_guncelle(ortak.oku_json("enflasyon.json", {})))   # TÜFE, Yİ-ÜFE (TCMB)
     ortak.yaz_json("site_ayar.json", site_ayari(ayar))
     log(f"Bitti: {len(islenen)} yeni haber, toplam {len(haberler)}")
 

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Tarih_Date Tarih="27.11.2026" Date="11/27/2026" Bulten_No="2026/230">
+<Tarih_Date Tarih="07.12.2026" Date="12/07/2026" Bulten_No="2026/230">
 <Currency CrossOrder="0" Kod="USD" CurrencyCode="USD"><Unit>1</Unit><Isim>ABD DOLARI</Isim><ForexBuying>50.1691</ForexBuying><ForexSelling>50.2595</ForexSelling></Currency>
 <Currency CrossOrder="9" Kod="EUR" CurrencyCode="EUR"><Unit>1</Unit><Isim>EURO</Isim><ForexBuying>56.10</ForexBuying><ForexSelling>56.2155</ForexSelling></Currency>
 <Currency CrossOrder="10" Kod="GBP" CurrencyCode="GBP"><Unit>1</Unit><Isim>INGILIZ STERLINI</Isim><ForexBuying>64.70</ForexBuying><ForexSelling>65.04</ForexSelling></Currency>

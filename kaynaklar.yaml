@@ -95,6 +95,23 @@ kaynaklar:
     dil: en
     kaynak_turu: haber
 
+  # Kauçuk, lastik ve plastik fuarları/konferansları (canlı denendi 07.12.2026). Fuar haberi seyrek: 14 günlük pencere.
+  - ad: "Google Haberler: kauçuk ve plastik fuarları"
+    tur: google_news
+    sorgu: '(kauçuk OR lastik OR elastomer OR plastik) (fuar OR fuarı OR fuarında OR kongresi)'
+    dil: tr
+    gun: 14
+    haric: [kahve, kitap, mobilya]
+    kaynak_turu: haber
+
+  - ad: "Google News: rubber and tyre trade fairs"
+    tur: google_news
+    sorgu: '("Tire Technology Expo" OR "Tyre Technology Expo" OR "Rubber Expo" OR "Deutsche Kautschuk-Tagung" OR "International Elastomer Conference" OR RubberTech OR "Tire Cologne" OR "Plast Eurasia" OR "rubber fair" OR "rubber exhibition")'
+    dil: en
+    gun: 14
+    haric: [bankruptcy, gravel, bike]
+    kaynak_turu: haber
+
   # Müşteri sektöründe yapısal gelişmeler: yeni fabrika/yatırım, kapanma, üretim durdurma, işten çıkarma (canlı denendi 02.12.2026)
   - ad: "Google Haberler: otomotiv fabrika yatırım ve kapanma"
     tur: google_news
@@ -533,8 +550,8 @@ ozel_fiyatlar:
     aciklama: "S&P Global Platts %1 NWE, aylık, USD/ton (şirket aboneliğinden)."
 
 # ---------- Ana sayfanın en üstündeki göstergeler (soldan sağa) ----------
-# Kurlar: USD/TRY, EUR/TRY, EUR/USD · Hammadde: emtia > seri kodu · Lisanslı: ozel_fiyatlar > kod
-ana_gostergeler: [USD/TRY, EUR/TRY, EUR/USD, DCOILBRENTEU, SICOM, ICIS_BDE, ICIS_STY, PLATTS]
+# Kurlar: USD/TRY, EUR/TRY, EUR/USD · Hammadde: emtia > seri kodu · ENFLASYON: TÜFE + Yİ-ÜFE (tam satır) · Lisanslı: ozel_fiyatlar > kod
+ana_gostergeler: [USD/TRY, EUR/TRY, EUR/USD, DCOILBRENTEU, ENFLASYON, SICOM, ICIS_BDE, ICIS_STY, PLATTS]
 
 # ---------- Kontrol modülü: fiyat uyarıları ----------
 # Bir gösterge son değerinde bir önceki değere göre bu yüzdeden fazla değişirse GitHub sana e-posta gönderir

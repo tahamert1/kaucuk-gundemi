@@ -4,12 +4,13 @@
    ============================================================= */
 "use strict";
 
-const V = { siteAyar: null, kur: null, emtia: null };
+const V = { siteAyar: null, kur: null, emtia: null, enf: null };
 
 function ciz() {
   GRAFIKLER.length = 0;
-  const { siteAyar, kur, emtia } = V;
-  anaGostergeleriCiz("anaGostergeler", siteAyar, kur, emtia, KILIT.veri, !!KILIT.zarf);
+  const { siteAyar, kur, emtia, enf } = V;
+  anaGostergeleriCiz("anaGostergeler", siteAyar, kur, emtia, KILIT.veri, !!KILIT.zarf, enf);
+  enflasyonTablosuCiz(enf);
   const kurlar = (kur && kur.kurlar) || [];
   const usd = kurlar.find(x => x.kod === "USD/TRY");
   $("kurIzgara").innerHTML = kurlar.map(kurKarti).join("") || `<p class="bilgi-notu">Kur verisi henüz yok.</p>`;
@@ -22,6 +23,23 @@ function ciz() {
   ozelCiz();
   analizCiz();
   lisansGrafikCiz();
+}
+
+// Son 12 ay TÜFE ve Yİ-ÜFE (yıllık ve aylık %). Kaynak TCMB enflasyon sayfaları (TÜİK verisi).
+function enflasyonTablosuCiz(enf) {
+  const kap = $("enflasyonTablo"), kalemler = (enf && enf.kalemler) || [];
+  const tufe = kalemler.find(k => k.kod === "TUFE"), ufe = kalemler.find(k => k.kod === "UFE");
+  if (!tufe || !(tufe.seri || []).length) { kap.innerHTML = `<p class="bilgi-notu">Enflasyon verisi henüz yok.</p>`; return; }
+  const ufeAy = Object.fromEntries(((ufe && ufe.seri) || []).map(r => [r[0], r]));
+  const satirlar = tufe.seri.slice(-12).reverse();
+  const h = v => v == null ? `<td class="bos">–</td>` : `<td>%${sayi(v, 2)}</td>`;
+  kap.innerHTML = `<div class="ozel-tablo-kap"><h3>Son 12 ay <small>yüzde değişim</small></h3>
+    <div class="tablo-kaydir"><table class="ozel-tablo">
+      <thead><tr><th scope="col" class="sol">Ay</th><th scope="col">TÜFE yıllık</th><th scope="col">TÜFE aylık</th><th scope="col">Yİ-ÜFE yıllık</th><th scope="col">Yİ-ÜFE aylık</th></tr></thead>
+      <tbody>${satirlar.map(r => { const u = ufeAy[r[0]] || []; return `<tr><th scope="row">${kacis(ayAdi(r[0]))}</th>${h(r[1])}${h(r[2])}${h(u[1])}${h(u[2])}</tr>`; }).join("")}</tbody>
+    </table></div>
+    <p class="bilgi">TÜFE: tüketici fiyat endeksi. Yİ-ÜFE: yurt içi üretici fiyat endeksi (hammadde ve ara malı maliyetlerine daha yakındır).
+    TÜİK her ayın 3'ü civarında açıklar; site ertesi çalışmada TCMB sayfasından alır.</p></div>`;
 }
 
 // Bu yılın aylık ortalama kurları (TCMB satış). Ay tamamlanmadıysa "ay başından" olduğu belirtilir.
@@ -177,9 +195,9 @@ $("analizEndeks").addEventListener("change", e => { ANALIZ.endeks = e.target.che
   $("tarih").innerHTML = `<strong>${bugun.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })}</strong>` +
     bugun.toLocaleDateString("tr-TR", { weekday: "long" });
   donemDugmeleri();
-  const [kur, emtia, siteAyar] = await Promise.allSettled(["kurlar.json", "emtia.json", "site_ayar.json"].map(jsonGetir));
+  const [kur, emtia, siteAyar, enf] = await Promise.allSettled(["kurlar.json", "emtia.json", "site_ayar.json", "enflasyon.json"].map(jsonGetir));
   const deger = s => s.status === "fulfilled" ? s.value : null;
-  Object.assign(V, { kur: deger(kur), emtia: deger(emtia), siteAyar: deger(siteAyar) });
+  Object.assign(V, { kur: deger(kur), emtia: deger(emtia), siteAyar: deger(siteAyar), enf: deger(enf) });
   await ozelZarfYukle(V.siteAyar);
   if (KILIT.zarf) await kayitliAnahtarlaAc();
   ciz();
@@ -189,6 +207,7 @@ $("analizEndeks").addEventListener("change", e => { ANALIZ.endeks = e.target.che
   $("piyasaNot").textContent = "Kurlar TCMB'nin gösterge niteliğindeki döviz satış kurlarıdır; değişim bir önceki bültene göredir. " +
     "EUR/USD, TCMB euro ve dolar satış kurlarından hesaplanır. Aylık ortalamalar TCMB bültenlerinden hesaplanır (eksik günler TCMB arşivinden tamamlanır). " +
     "Hammadde göstergeleri Dünya Bankası (Pink Sheet) ve FRED'den alınır ve kaynağına göre gecikmeli yayımlanır; yön göstergesi olarak kullanın. " +
+    "Enflasyon (TÜFE, Yİ-ÜFE) TÜİK verisidir; TCMB sayfasından alınır, kartta değişim önceki aya göre yüzde puandır. " +
     "TSR20 ve RSS3, SGX/SICOM en yakın vade kontratının aylık ortalamasıdır. TL/kg karşılıkları bugünkü dolar kuruyla hesaplanan yaklaşık değerlerdir. " +
     "Lisanslı fiyatlar (kilit simgeli) şirket aboneliğinden gelir, parolayla görüntülenir ve paylaşılmamalıdır.";
 })();

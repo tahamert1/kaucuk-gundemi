@@ -18,6 +18,9 @@ def test_veri_sozlesmesi_site_alanlari():
     assert {"kod", "ad", "deger", "degisim_yuzde", "seri", "ay", "ay_ort", "ay_bulten"} <= k["kurlar"][0].keys()
     e = oku(veri, "emtia.json")
     assert {"seri", "ad", "birim", "siklik", "tarih", "deger", "seri_verisi", "donusum"} <= e["kalemler"][0].keys()
+    en = oku(veri, "enflasyon.json")
+    assert [x["kod"] for x in en["kalemler"]] == ["TUFE", "UFE"]
+    assert {"kod", "ad", "aciklama", "ay", "yillik", "aylik", "onceki_yillik", "onceki_aylik", "seri", "hata"} <= en["kalemler"][0].keys()
     d = oku(veri, "kaynak_durumu.json")
     assert {"ad", "son_basarili", "uyari"} <= d["kaynaklar"][0].keys() and "durum" in d["yz"]
     sa = oku(veri, "site_ayar.json")

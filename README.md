@@ -43,6 +43,7 @@ Site kendi kendine çalışır. Senin yapacakların bunlarla sınırlı:
 | Rubber News, Argus Media (bütadien, stiren, kraker), Turkchem | Otomatik, başlıklar Google Haberler'den (siteleri bot engelli ya da içerik ücretli); yalnızca başlık + bağlantı |
 | Resmi kaynaklar: ANRPC (aylık doğal kauçuk istatistikleri, piyasa haberleri), IRSG (aylık kauçuk bülteni), İKMİB (kauçuk sektör raporları, duyurular), Kauçuk Derneği (duyurular, eğitimler, Kauçuk Dergisi sayıları), AB Komisyonu (EUDR haberleri) | Otomatik (sayfa izleme): sayfada yeni bir duyuru ya da rapor çıkınca sitede haber olarak görünür |
 | TCMB kurları ve EUR/USD paritesi | Otomatik (TCMB), aylık ortalamalarla (eksik günler TCMB arşivinden tamamlanır) |
+| Enflasyon: TÜFE ve Yİ-ÜFE (yıllık ve aylık %) | Otomatik (TCMB enflasyon sayfaları, TÜİK verisi; ayda bir değişir). Ana göstergelerde tam satır, Fiyatlar sayfasında son 12 ay tablosu |
 | Dünya, Ekonomim, SunSirs | Otomatik, yalnızca başlık + bağlantı (telif) |
 | LinkedIn, giriş gerektiren forumlar | Elle (`manuel.csv` ya da Google Form); kullanım koşulları otomatik çekmeye izin vermiyor |
 | WDK (Alman Kauçuk Sanayii Birliği) | Basın bültenleri otomatik (Almanca, Türkçeye çevrilir). Konjonktür raporları ve hammadde bilgileri yalnızca üyelere açık |

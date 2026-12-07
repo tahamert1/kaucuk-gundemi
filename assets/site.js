@@ -168,8 +168,8 @@ function sistemDurumuCiz(kaynak, kur, emtia) {
 
 /* ================= ANA GÖSTERGELER ================= */
 function gostergeleriCiz() {
-  const { siteAyar, kur, emtia } = SAYFA_VERI;
-  anaGostergeleriCiz("anaGostergeler", siteAyar, kur, emtia, KILIT.veri, !!KILIT.zarf);
+  const { siteAyar, kur, emtia, enf } = SAYFA_VERI;
+  anaGostergeleriCiz("anaGostergeler", siteAyar, kur, emtia, KILIT.veri, !!KILIT.zarf, enf);
   $("gostergeKilitKapat").hidden = !KILIT.veri;
   KUR_BAYAT = !!(kur && kur.tcmb_tarih && (Date.now() - new Date(kur.tcmb_tarih + "T15:30:00+03:00")) / GUN > 7);
   $("gostergeTarih").textContent = kur && kur.tcmb_tarih ? `TCMB bülteni ${gunAdi(kur.tcmb_tarih)}` : "";
@@ -431,11 +431,11 @@ function bolumIzle() {
   donemDugmeleri();
   try { SON_ZIYARET = Number(localStorage.getItem("kg_son_ziyaret")) || 0; localStorage.setItem("kg_son_ziyaret", String(Date.now())); } catch (_) { /* depolama kapalı olabilir */ }
 
-  const [haber, kur, ozet, kaynak, emtia, siteAyar] = await Promise.allSettled(
-    ["haberler.json", "kurlar.json", "ozet.json", "kaynak_durumu.json", "emtia.json", "site_ayar.json"].map(jsonGetir));
+  const [haber, kur, ozet, kaynak, emtia, siteAyar, enf] = await Promise.allSettled(
+    ["haberler.json", "kurlar.json", "ozet.json", "kaynak_durumu.json", "emtia.json", "site_ayar.json", "enflasyon.json"].map(jsonGetir));
   const deger = s => s.status === "fulfilled" ? s.value : null;
 
-  SAYFA_VERI = { siteAyar: deger(siteAyar), kur: deger(kur), emtia: deger(emtia) };
+  SAYFA_VERI = { siteAyar: deger(siteAyar), kur: deger(kur), emtia: deger(emtia), enf: deger(enf) };
   SEKTORLER = (SAYFA_VERI.siteAyar && SAYFA_VERI.siteAyar.sektorler) || {};
   RAKIPLER = (SAYFA_VERI.siteAyar && SAYFA_VERI.siteAyar.rakipler) || [];
   gostergeleriCiz();

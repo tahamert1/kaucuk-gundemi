@@ -85,6 +85,16 @@ code { background: var(--yuzey2); border: 1px solid var(--cizgi); padding: 0 5px
 .k.yukari .grafik { color: var(--m-art); }
 .k.asagi .grafik { color: var(--m-dus); }
 .k svg { height: 38px; }
+.k.enf { grid-column: 1 / -1; padding-bottom: 14px; }
+.enf-baslik { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; font-weight: 600; font-size: .9rem; color: var(--metin2); margin-bottom: 4px; }
+.enf-baslik small { font-weight: 500; color: var(--soluk); font-size: .8rem; }
+.enf-govde { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.enf-yarim + .enf-yarim { border-left: 1px solid var(--cizgi); padding-left: 28px; }
+.enf-yarim .ad small { font-weight: 500; color: var(--soluk); font-size: .8rem; }
+.enf-yarim .grafik { color: var(--soluk); margin-top: 8px; }
+.enf-yarim.yukari .grafik { color: var(--m-art); }
+.enf-yarim.asagi .grafik { color: var(--m-dus); }
+.enf-yarim .hata { font-size: .8rem; color: var(--m-art); margin-top: 4px; }
 .k.kil { background: var(--kilit-zemin); border-style: dashed; border-color: var(--cizgi2); box-shadow: none; }
 .k.kil .d { font-family: var(--govde); font-size: 1rem; color: var(--marka-yazi); margin: 14px 0 10px; white-space: normal; }
 .kilit-dugme { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 4px 0; min-height: 32px; color: var(--marka-yazi);
@@ -364,7 +374,8 @@ footer { padding: 24px 0 40px; margin-top: 30px; border-top: 1px solid var(--ciz
   .meta br { display: none; }
   .tarih { text-align: left; }
 }
-@media (max-width: 520px) { .kpi, .gosterge-izgara { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .kpi, .gosterge-izgara { grid-template-columns: minmax(0, 1fr); }
+  .enf-govde { grid-template-columns: minmax(0, 1fr); } .enf-yarim + .enf-yarim { border-left: 0; padding-left: 0; border-top: 1px solid var(--cizgi); padding-top: 10px; margin-top: 10px; } }
 
 /* ---------- yazdırma ---------- */
 @media print {

@@ -41,6 +41,9 @@ etki:
            üretimi durdur, üretime ara, üretime son, üretimini durdur, üretimini bitir, işten çıkar, işçi çıkar, işini kaybed,
            plant, plants, factory, factories, sites, layoff, layoffs, job cuts, cut jobs, closure, to close, shut down,
            production halt, investment, invests]
+    - puan: 2   # kauçuk/lastik/plastik fuarları ve konferansları (yeni ürün, rakip, tedarikçi görünür)
+      kelimeler: [fuar, fuarı, fuarında, fuarına, kongresi, expo, exhibition, trade fair, Kautschuk-Tagung, conference]
+      ve: [kauçuk, kauçuğ, rubber, lastik, tire, tyre, elastomer, plastik, plast, Kautschuk]
     - puan: 2
       kelimeler: ["@sektor"]
 
