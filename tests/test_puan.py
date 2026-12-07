@@ -129,8 +129,9 @@ def test_musteri_sektorunde_fabrika_yatirim_kapanma_isten_cikarma_etki_3():
     assert k["karar"] == "kritik"
 
 
-def test_kaucuk_fuari_haberi_etki_2_ilgisiz_fuar_1():
+def test_kaucuk_fuari_haberi_izle_ilgisiz_fuar_gec():
     p = KuralPuanlayici(kurallari_oku(), {}, [])
-    assert p.puanla({"baslik": "Plast Eurasia Fuarı 35'inci kez kapılarını açtı", "ozet": ""})["etki"] == 2
-    assert p.puanla({"baslik": "India Rubber Expo 2026 concludes", "ozet": ""})["etki"] == 2
+    k = p.puanla({"baslik": "Plast Eurasia Fuarı 35'inci kez kapılarını açtı", "ozet": ""})
+    assert k["etki"] == 3 and k["karar"] == "izle"
+    assert p.puanla({"baslik": "India Rubber Expo 2026 concludes", "ozet": ""})["etki"] == 3
     assert p.puanla({"baslik": "Kitap fuarı başladı", "ozet": ""})["etki"] == 1
