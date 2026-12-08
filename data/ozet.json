@@ -1,28 +1,31 @@
 {
- "guncelleme": "2026-12-08T04:57:13Z",
+ "guncelleme": "2026-12-08T14:53:36Z",
  "maddeler": [
   {
-   "metin": "Dar arz nedeniyle Japonya kauçuk vadeli işlemleri beş haftanın en yüksek seviyesine çıktı.",
+   "metin": "Artan küresel endüstriyel talebin etkisiyle petrokimyasallar piyasası büyüklüğü büyümektedir.",
    "haber_idleri": [
+    "9cd90ccc89a8"
+   ]
+  },
+  {
+   "metin": "Dar arz ve yıl sonu tüketici talebi nedeniyle kauçuk vadeli işlemleri ve fiziksel kauçuk fiyatları yükselmiştir.",
+   "haber_idleri": [
+    "951e2d7c97e1",
+    "346761b4d19d",
     "1c4277e9036c"
    ]
   },
   {
-   "metin": "Hindistan, yerli kimya endüstrisini korumak amacıyla Çin kauçuk kimyasallarına anti-damping vergileri tavsiye ediyor.",
+   "metin": "Kauçuk endüstrisi artan maliyetler ve yeşil standartlar ile düzenlemelerle ilgili zorluklarla karşı karşıyadır.",
+   "haber_idleri": [
+    "4863b8c543b7",
+    "44cbc45f3290"
+   ]
+  },
+  {
+   "metin": "Hindistan, yerli kimya endüstrisini korumak amacıyla Çin kauçuk kimyasallarına anti-damping vergileri tavsiye etmektedir.",
    "haber_idleri": [
     "eee365028ac8"
-   ]
-  },
-  {
-   "metin": "Nitril kauçukta zayıf arz-talep dinamikleri Aralık ayında hafif bir düşüşe işaret ediyor.",
-   "haber_idleri": [
-    "2ff5c10f13d8"
-   ]
-  },
-  {
-   "metin": "Kauçuk endüstrisi maliyetler ve yeşil standartlarla ilgili zorluklarla karşı karşıya bulunmaktadır.",
-   "haber_idleri": [
-    "4863b8c543b7"
    ]
   }
  ]
