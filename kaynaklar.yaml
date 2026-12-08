@@ -132,7 +132,8 @@ kaynaklar:
   - ad: "Google News: auto plant investment and closures"
     tur: google_news
     sektor: otomotiv
-    sorgu: '(automaker OR "auto supplier" OR carmaker OR "car plant") ("plant closure" OR layoffs OR "job cuts" OR "new plant" OR "new factory" OR "to close" OR "production halt" OR investment) (Europe OR Germany OR Turkey OR Türkiye)'
+    # Üç gruplu uzun sorguda Google "when:" tarih sınırını yok sayıp eski haber döndürüyordu (08.12.2026); sade tutun.
+    sorgu: '(carmaker OR automaker OR "auto supplier") (plant OR factory) (closure OR close OR layoffs OR "job cuts" OR investment OR "new plant")'
     dil: en
     kaynak_turu: haber
 
