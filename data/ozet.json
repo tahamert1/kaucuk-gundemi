@@ -1,31 +1,29 @@
 {
- "guncelleme": "2026-12-08T14:53:36Z",
+ "guncelleme": "2026-12-09T05:20:13Z",
  "maddeler": [
   {
-   "metin": "Artan küresel endüstriyel talebin etkisiyle petrokimyasallar piyasası büyüklüğü büyümektedir.",
+   "metin": "Otomotiv sanayi kur ve maliyet kıskacında bulunurken, asgari ücret zam görüşmeleri bugün başlamıştır.",
+   "haber_idleri": [
+    "7efef07e4aa7",
+    "9f7705ed3026"
+   ]
+  },
+  {
+   "metin": "Japonya'daki kauçuk vadeli işlemleri dar arz nedeniyle beş haftanın en yüksek seviyesine çıkmıştır.",
+   "haber_idleri": [
+    "1c4277e9036c"
+   ]
+  },
+  {
+   "metin": "Petrokimyasallar piyasası büyüklüğü, artan küresel endüstriyel talebin etkisiyle 2035'e kadar büyüme kaydetmeye hazırlanmaktadır.",
    "haber_idleri": [
     "9cd90ccc89a8"
    ]
   },
   {
-   "metin": "Dar arz ve yıl sonu tüketici talebi nedeniyle kauçuk vadeli işlemleri ve fiziksel kauçuk fiyatları yükselmiştir.",
+   "metin": "Almanya'da sanayi üretimi ekim ayında yüzde 2,8 düşerken otomobil üretimi yüzde 12,3 azalmıştır.",
    "haber_idleri": [
-    "951e2d7c97e1",
-    "346761b4d19d",
-    "1c4277e9036c"
-   ]
-  },
-  {
-   "metin": "Kauçuk endüstrisi artan maliyetler ve yeşil standartlar ile düzenlemelerle ilgili zorluklarla karşı karşıyadır.",
-   "haber_idleri": [
-    "4863b8c543b7",
-    "44cbc45f3290"
-   ]
-  },
-  {
-   "metin": "Hindistan, yerli kimya endüstrisini korumak amacıyla Çin kauçuk kimyasallarına anti-damping vergileri tavsiye etmektedir.",
-   "haber_idleri": [
-    "eee365028ac8"
+    "ef8787374e62"
    ]
   }
  ]
