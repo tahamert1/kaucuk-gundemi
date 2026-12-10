@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-10T05:34:11Z",
+ "guncelleme": "2026-12-10T10:40:14Z",
  "kalemler": [
   {
    "seri": "TSR20",
@@ -452,9 +452,9 @@
    "siklik": "günlük",
    "aciklama": "Geçmiş: ABD Enerji Bilgi İdaresi (EIA). Son günler: BloombergHT / Döviz.com güncel fiyatı (gün içi değer).",
    "tarih": "2026-12-10",
-   "deger": 89.74,
+   "deger": 90.25,
    "onceki": 90.84,
-   "degisim_yuzde": -1.21,
+   "degisim_yuzde": -0.65,
    "seri_verisi": [
     [
      "2026-08-06",
@@ -814,7 +814,7 @@
     ],
     [
      "2026-12-10",
-     89.74
+     90.25
     ]
    ],
    "hata": "",
@@ -850,7 +850,7 @@
     ],
     [
      "2026-12-10",
-     89.74
+     90.25
     ]
    ],
    "canli_kaynak": "BloombergHT"
