@@ -1,22 +1,36 @@
 {
- "guncelleme": "2026-12-10T10:40:14Z",
+ "guncelleme": "2026-12-10T15:32:45Z",
  "maddeler": [
   {
-   "metin": "Doğal kauçuk fiyatları son dokuz yılın en yüksek seviyesine ulaştı.",
+   "metin": "Doğal kauçuk fiyatları dokuz yılın en yüksek seviyesine ulaşmıştır.",
    "haber_idleri": [
     "a2356b6002d6"
    ]
   },
   {
-   "metin": "Audi'nin Georgia'da planladığı ilk ABD üretim tesisi yatırımı lastik üreticileri ve otomotiv kauçuk tedarikçileri için yeni iş imkanları yaratabilir.",
+   "metin": "Tofaş, Stellantis için iki yeni SUV üretecektir.",
+   "haber_idleri": [
+    "06251296a25a",
+    "e3f918aa9ffe",
+    "a6c41d1cf219"
+   ]
+  },
+  {
+   "metin": "Audi denetim kurulu, Georgia'da planlanan ilk ABD üretim tesisi yatırımını onaylamıştır.",
    "haber_idleri": [
     "9a121ab42146"
    ]
   },
   {
-   "metin": "Ekim ayında kauçuk üretimi yüzde 29 düşüş gösterdi ve eldiven ihracatı zayıfladı.",
+   "metin": "DOSM raporuna göre Ekim ayında kauçuk üretimi yüzde 29 düşmüştür.",
    "haber_idleri": [
     "5da10876bf1a"
+   ]
+  },
+  {
+   "metin": "Orion, karbon siyahı ithalatına geçişi değerlendirmektedir.",
+   "haber_idleri": [
+    "c90825cb87cd"
    ]
   }
  ]
