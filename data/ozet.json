@@ -1,34 +1,25 @@
 {
- "guncelleme": "2026-12-11T05:27:08Z",
+ "guncelleme": "2026-12-11T10:34:01Z",
  "maddeler": [
   {
-   "metin": "Bütadien maliyetlerinin artmasıyla ABD NBR fiyatları Kasım ayında yüzde 3 oranında artış göstermiştir.",
+   "metin": "Parlamento komitesinin CBAM ve ETS tekliflerini onaylaması ile PFAS kısıtlamalarının ilerlemesi maliyet artışı yönünde riskler oluşturmaktadır.",
+   "haber_idleri": [
+    "97b10a9d0f63",
+    "b419436a4279"
+   ]
+  },
+  {
+   "metin": "Bütadien maliyetlerinin artması ABD'de NBR fiyatlarının Kasım ayında artmasına yol açmıştır.",
    "haber_idleri": [
     "a7e63aa178af"
    ]
   },
   {
-   "metin": "Otomotiv ihracatındaki güçlü büyüme kasım ayında kauçuk talebi görünümünü artırmıştır.",
+   "metin": "Ticaret satış hacminin daralması ve otomotiv sektöründeki bazı kapatma ile kapasite düşüşü kararları talep düşüşü riskini beraberinde getirmektedir.",
    "haber_idleri": [
-    "593bad9a3d4a"
-   ]
-  },
-  {
-   "metin": "Tofaş, Stellantis için iki yeni SUV üretecek olup 750 milyon dolarlık yatırım yapmıştır.",
-   "haber_idleri": [
-    "06251296a25a"
-   ]
-  },
-  {
-   "metin": "Altı Avrupa ülkesi, 11 Aralık Konseyinde PFAS kısıtlaması için komisyona baskı yapacaktır.",
-   "haber_idleri": [
-    "6ab607243231"
-   ]
-  },
-  {
-   "metin": "Audi AG denetim kurulu, Georgia'da planlanan 4 milyar dolarlık ilk ABD üretim tesisi yatırımını oybirliğiyle onaylamıştır.",
-   "haber_idleri": [
-    "9a121ab42146"
+    "22d20f35181c",
+    "c46337a2e8d8",
+    "877c9d4d27f2"
    ]
   }
  ]
