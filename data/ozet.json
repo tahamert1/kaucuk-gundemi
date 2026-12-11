@@ -1,25 +1,31 @@
 {
- "guncelleme": "2026-12-11T10:34:01Z",
+ "guncelleme": "2026-12-11T15:24:16Z",
  "maddeler": [
   {
-   "metin": "Parlamento komitesinin CBAM ve ETS tekliflerini onaylaması ile PFAS kısıtlamalarının ilerlemesi maliyet artışı yönünde riskler oluşturmaktadır.",
+   "metin": "Bridgestone ve bazı diğer büyük üreticilerin fabrika kapatma kararları lastik sektörüne darbe vurmaktadır.",
    "haber_idleri": [
-    "97b10a9d0f63",
-    "b419436a4279"
+    "c6f1fd22aaa6",
+    "c46337a2e8d8",
+    "06994acc2a38",
+    "64d9008c318c"
    ]
   },
   {
-   "metin": "Bütadien maliyetlerinin artması ABD'de NBR fiyatlarının Kasım ayında artmasına yol açmıştır.",
+   "metin": "Bütadien maliyetlerinin artması ABD NBR fiyatlarının Kasım ayında artış göstermesine yol açmıştır.",
    "haber_idleri": [
     "a7e63aa178af"
    ]
   },
   {
-   "metin": "Ticaret satış hacminin daralması ve otomotiv sektöründeki bazı kapatma ile kapasite düşüşü kararları talep düşüşü riskini beraberinde getirmektedir.",
+   "metin": "Otomotiv ihracatındaki güçlü büyüme kasım ayında kauçuk talebi görünümünü artırmıştır.",
    "haber_idleri": [
-    "22d20f35181c",
-    "c46337a2e8d8",
-    "877c9d4d27f2"
+    "593bad9a3d4a"
+   ]
+  },
+  {
+   "metin": "Parlamento komitesi CBAM ve ETS tekliflerini onaylamış olup engeller devam etmektedir.",
+   "haber_idleri": [
+    "97b10a9d0f63"
    ]
   }
  ]
