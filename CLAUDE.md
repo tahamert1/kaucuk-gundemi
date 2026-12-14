@@ -16,6 +16,7 @@ Sahibi tek kişi, Python bilgisi orta/az. **Maliyet sıfır olmalı, bakım en a
     `kg/kurlar.py` (TCMB), `kg/enflasyon.py` (TCMB TÜFE ve Yİ-ÜFE sayfa tablosu), `kg/emtia.py` (FRED), `kg/cikti.py` (kaynak sağlığı, YZ durumu, JSON yazımı),
     `kg/ana.py` (akış ve komut satırı), `kg/ozel.py` (lisanslı fiyatlar: Excel okuma, PBKDF2+AES-GCM şifreleme),
     `kg/kontrol.py` (kontrol modülü: fiyat eşikleri, lisanslı veri eskimesi),
+    `kg/posta.py` (müdüre e-posta: akşam özeti + anlık uyarı, Gmail SMTP; lisanslı değerler yalnızca maile girer),
     `kg/puan.py` (haber puanı: `puanlama.yaml` kuralları, `puan_duzeltme.csv` elle/kilitli puan, sektör ve firma etiketi,
     rakip kaynaklarının üretimi, `siklik: gunluk`, robots.txt denetimi). Puanlama tek arayüzden geçer (`Puanlayici.puanla`);
     yapay zekâ puanlamasına geçmek için yeni puanlayıcı yazmak yeter.
@@ -23,6 +24,8 @@ Sahibi tek kişi, Python bilgisi orta/az. **Maliyet sıfır olmalı, bakım en a
   parola macOS Anahtar Zinciri'nden ya da `KG_FIYAT_PAROLA`'dan; parolayı asla sohbete/loga/koda yazma). Excel depoya girmez.
 - `scripts/kontrol.py`: iş akışında topla.py'den sonra çalışır; uyarı varsa iş akışı GitHub issue açar (sahibe e-posta).
   Issue ve loglar herkese açık: lisanslı değerleri ASLA yazdırma (yalnızca yön/eşik).
+- `scripts/posta.py`: kontrolden sonra çalışır (push çalışmalarında değil). Ayarlar `kaynaklar.yaml` > `posta`; Secrets
+  `KG_POSTA_KULLANICI`, `KG_POSTA_SIFRE`, `KG_POSTA_ALICI` (adresler depoya yazılmaz). Mail içeriği loga yazılmaz.
 - `kaynaklar.yaml`: kaynaklar, emtia serileri, izleme listesi, anahtar kelimeler. Kod bilmeyen kullanıcı düzenler.
   Kaynak seçenekleri: `tur` (google_news | rss | sayfa_izle), `dil` (tr | en | de), `gun` (Google arama penceresi; varsayılan TR 7, diğer 2),
   `ozet_goster: false` (telif/abonelik: yalnızca başlık), `yapay_zeka: false` (Gemini'ye gönderme; ör. robots ai-train=no),
@@ -40,7 +43,7 @@ Sahibi tek kişi, Python bilgisi orta/az. **Maliyet sıfır olmalı, bakım en a
   `ortak.js` iki sayfanın ortak kodudur (yardımcılar, grafik, kartlar, WebCrypto şifre çözme); `site.js` yalnızca haberler.
   `haftalik.html` + `assets/haftalik.js` + `assets/haftalik.css`: yazdırılabilir haftalık yönetim özeti (aynı JSON'ları okur). Veriyi `data/*.json`'dan okur.
 - `.github/workflows/guncelle.yml`: hafta içi 07:00, 12:00, 17:00 TR (04:00, 09:00, 14:00 UTC) + elle + push tetikleyicisi;
-  test → demo → topla → kontrol modülü → data commit → Pages yayını → uyarıları bildir (issue) → sorun kontrolü.
+  test → demo → topla → kontrol modülü → müdüre e-posta → data commit → Pages yayını → uyarıları bildir (issue) → sorun kontrolü.
   Hafta sonu çalışma yok: pazartesi Google arama penceresi +2 gün, RSS yaş sınırı 5 gün.
 - `tests/test_<modül>.py` + `tests/conftest.py` + `tests/yardimci.py` + `tests/fixtures_uret.py`: internetsiz pytest testleri. Örnek dosyalar her test çalışmasında şimdiki
   zamana göre üretilir (sabit tarihli fixture yazma; testler birkaç gün sonra kırılır).
@@ -71,7 +74,7 @@ python -m http.server                            # site: http://localhost:8000 (
 - Haftalık Excel (CSV, tarayıcıda üretilir): maliyet etkisi (TL/kg) ve aksiyon sütunları boş gelir; şirket içi bilgi siteye/depoya yazılmaz.
 - `ozel/fiyatlar.json` (data/ dışında, elle güncellenir): şifreli zarf `{surum, kdf, tur, tuz, iv, veri, guncelleme}`.
   Çözülünce `{guncelleme, seriler: [{kod, ad, birim, siklik, aciklama, seri[[tarih,deger]]}]}`. Biçim `kg/ozel.py` ile `assets/ortak.js` arasında aynı kalmalı.
-- `gorulen.json`, `uyari_durumu.json`: iç kullanım, yayınlanmaz.
+- `gorulen.json`, `uyari_durumu.json`, `posta_durumu.json` (yalnızca anahtar/tarih): iç kullanım, yayınlanmaz.
 
 ## Kurallar
 - Ücretli servis, kredi kartı isteyen hesap ya da sürekli çalışan sunucu önerme. Sıfır maliyet ana kriter.

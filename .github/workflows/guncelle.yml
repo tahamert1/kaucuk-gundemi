@@ -60,6 +60,17 @@ jobs:
           KG_FIYAT_PAROLA: ${{ secrets.KG_FIYAT_PAROLA }}   # lisanslı fiyatları kontrol için çözer; değerler loga yazılmaz
         run: python scripts/kontrol.py --cikti /tmp/uyarilar.md || echo "Kontrol modülü hata verdi"
 
+      # Müdüre e-posta: akşam özeti (17:00 çalışması) ve anlık uyarı (kaynaklar.yaml > posta). Push çalışmalarında
+      # gönderilmez (Gemini kapalı, özet eksik olur). Secrets yoksa hiçbir şey gönderilmez; içerik loga yazılmaz.
+      - name: Müdüre e-posta
+        if: github.event_name != 'push'
+        env:
+          KG_FIYAT_PAROLA: ${{ secrets.KG_FIYAT_PAROLA }}
+          KG_POSTA_KULLANICI: ${{ secrets.KG_POSTA_KULLANICI }}
+          KG_POSTA_SIFRE: ${{ secrets.KG_POSTA_SIFRE }}
+          KG_POSTA_ALICI: ${{ secrets.KG_POSTA_ALICI }}
+        run: python scripts/posta.py || echo "Posta modülü hata verdi"
+
       - name: Veriyi depoya kaydet
         run: |
           git config user.name "kaucuk-gundemi-bot"
@@ -82,7 +93,7 @@ jobs:
           cp -r assets _site/
           cp -r data _site/
           mkdir -p _site/ozel && cp ozel/fiyatlar.json _site/ozel/ 2>/dev/null || true   # lisanslı fiyatlar: yalnızca şifreli
-          rm -f _site/data/gorulen.json _site/data/uyari_durumu.json
+          rm -f _site/data/gorulen.json _site/data/uyari_durumu.json _site/data/posta_durumu.json
           # yayında gerekmeyen ham alanları çıkar (dosya küçülür)
           python - <<'PY'
           import json
@@ -151,6 +162,13 @@ jobs:
                   eski = not x.get("ay") or (date.today() - datetime.strptime(x["ay"] + "-01", "%Y-%m-%d").date()).days > 75
                   if x.get("hata") and eski:
                       sorun.append(f"Enflasyon '{x.get('ad')}' güncellenemiyor: {x['hata'][:150]}")
+          except FileNotFoundError:
+              pass
+          # Posta: üst üste 2 gönderim hatası (ör. Gmail uygulama şifresi iptal) bakım gerektirir
+          try:
+              pd = json.load(open("data/posta_durumu.json", encoding="utf-8"))
+              if pd.get("ardisik_hata", 0) >= 2:
+                  sorun.append("Müdüre e-posta gönderilemiyor: " + pd.get("son_hata", "")[:150])
           except FileNotFoundError:
               pass
           k = json.load(open("data/kurlar.json", encoding="utf-8"))

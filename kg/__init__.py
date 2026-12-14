@@ -10,4 +10,6 @@ Modüller (veri akışı sırasıyla):
   emtia.py     FRED hammadde serileri
   cikti.py     kaynak sağlığı, YZ durumu, data/*.json yazımı
   ana.py       akış: hepsini sırayla çalıştırır (scripts/topla.py buradan başlar)
+  kontrol.py   fiyat eşikleri ve lisanslı veri eskimesi (scripts/kontrol.py)
+  posta.py     müdüre e-posta: akşam özeti ve anlık uyarı (scripts/posta.py)
 """

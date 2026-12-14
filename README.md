@@ -10,7 +10,7 @@ e-posta gönderen site.
 
 **İçindekiler:** [Yapılacaklar tablosu](#yapılacaklar-tablosu) · [Kaynaklar](#kaynaklar-neyi-karşılıyor) ·
 [Günlük kullanım](#günlük-kullanım) · [Lisanslı fiyatlar](#lisanslı-fiyatlar-icis-platts-sicom) ·
-[Kontrol modülü](#kontrol-modülü-fiyat-uyarıları) · [Sorun giderme](#sorun-giderme) · [Açık riskler](#açık-riskler-ve-sonraki-adımlar) ·
+[Kontrol modülü](#kontrol-modülü-fiyat-uyarıları) · [Müdüre e-posta](#müdüre-e-posta-akşam-özeti-ve-anlık-uyarı) · [Sorun giderme](#sorun-giderme) · [Açık riskler](#açık-riskler-ve-sonraki-adımlar) ·
 [Bilinmesi gerekenler](#bilinmesi-gerekenler) · [Sıfırdan kurulum](#sıfırdan-kurulum-başka-bir-hesaba-taşırken) · [Dosyalar](#dosyalar)
 
 ---
@@ -238,6 +238,31 @@ ve sana **e-posta** gelir. Örnek: USD/TRY bir bültende %1,5'ten fazla değişt
 
 ---
 
+## Müdüre e-posta (akşam özeti ve anlık uyarı)
+
+İki tür mail gider (ayarlar `kaynaklar.yaml` > `posta`):
+
+- **Akşam özeti:** hafta içi 17:00 çalışmasından sonra (GitHub gecikmesiyle ~17:15–18:00) günde bir kez. Günün özeti (YZ),
+  son 24 saatin Kritik haberleri (en fazla 10), kurlar ve Brent (%1'i aşan değişim kalın), yeni gelen aylık hammadde ve
+  **lisanslı fiyatlar** (değeriyle; %1'i aşarsa) ve yeni ay enflasyonu.
+- **Anlık uyarı:** 07:00 ve 12:00 çalışmalarında kur ±%3, Brent ±%5 ya da 12/12 puanlı haber çıkarsa ayrı mail. Normal günlerde gelmez.
+- Aynı madde iki kez gönderilmez. Kod değişikliğiyle (push) tetiklenen çalışmalar mail göndermez.
+- Lisanslı değerler yalnızca maile girer; loglara, issue'lara ve `data/`'ya yazılmaz.
+
+**Kurulum (bir kez, 5 dakika):**
+1. Gönderen Gmail hesabında iki adımlı doğrulama açık olmalı. https://myaccount.google.com/apppasswords sayfasında
+   "Kaucuk Gundemi" adıyla bir **uygulama şifresi** oluştur (16 harf; boşluklarla görünür, olduğu gibi yapıştırabilirsin).
+2. Depo > **Settings > Secrets and variables > Actions > New repository secret** ile üç kayıt ekle:
+   `KG_POSTA_KULLANICI` (gönderen Gmail adresi), `KG_POSTA_SIFRE` (uygulama şifresi), `KG_POSTA_ALICI` (müdürün adresi;
+   birden fazlaysa virgülle). Adresler depoya yazılmaz.
+3. İlk akşam maili müdürün gereksiz (spam) klasörüne düşebilir; "spam değil" işaretlenmeli.
+4. Göndermeden görünümü denemek için: `python scripts/posta.py --onizle /tmp/ozet.html` (dosyayı tarayıcıda aç).
+
+Durdurmak için `kaynaklar.yaml` > `posta` > `aktif: false`. Uygulama şifresi iptal edilirse iki başarısız denemeden sonra
+"Sorun kontrolü" kırmızı biter.
+
+---
+
 ## Sorun giderme
 
 | Belirti | Çözüm |
@@ -349,6 +374,7 @@ seçmeden önce şirket kartıyla açılacak bir hesabın kimde duracağına kar
 | `ozel/fiyatlar.json` | Lisanslı fiyatlar, **şifreli** (`scripts/fiyat_guncelle.py` üretir) |
 | `scripts/fiyat_guncelle.py` | Lisanslı fiyat Excel'ini şifreleyip `ozel/`e yazar |
 | `scripts/kontrol.py` | Kontrol modülü (iş akışı her çalışmada çalıştırır) |
+| `scripts/posta.py` | Müdüre e-posta: akşam özeti ve anlık uyarı |
 | `kaynaklar.yaml` | Kaynak listesi, sektörler, rakipler, hammadde göstergeleri, izleme listesi, anahtar kelimeler |
 | `puanlama.yaml` | Haber puanı kuralları (etki, ölçek, zaman, kesinlik) ve Kritik/İzle/Geç eşikleri |
 | `puan_duzeltme.csv` | Elle düzeltilen puanlar (kilitli) |
