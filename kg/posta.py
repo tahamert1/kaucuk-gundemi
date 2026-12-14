@@ -258,6 +258,14 @@ def posta_ayari() -> tuple[str, str, list[str]] | None:
     return (k, s, alici) if k and s and alici else None
 
 
+def _giris(s, kullanici: str, sifre: str) -> None:
+    """Gmail, smtplib'in varsayılan tek adımlı AUTH PLAIN girişinde bağlantıyı kesiyor (14.12.2026 denendi);
+    adım adım AUTH LOGIN normal yanıt veriyor."""
+    s.ehlo_or_helo_if_needed()
+    s.user, s.password = kullanici, sifre
+    s.auth("LOGIN", s.auth_login, initial_response_ok=False)
+
+
 def gonder(konu: str, metin: str, html_govde: str, ayar: tuple[str, str, list[str]]) -> None:
     kullanici, sifre, alici = ayar
     msg = EmailMessage()
@@ -279,7 +287,7 @@ def gonder(konu: str, metin: str, html_govde: str, ayar: tuple[str, str, list[st
                     s.starttls(context=ssl.create_default_context())
                     s.ehlo()
                 asama = "giriş"
-                s.login(kullanici, sifre)
+                _giris(s, kullanici, sifre)
                 asama = "gönderim"
                 s.send_message(msg)
             return

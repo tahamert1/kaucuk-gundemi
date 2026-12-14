@@ -185,7 +185,14 @@ class _SahteSMTP:
     def starttls(self, context=None):
         _SahteSMTP.olaylar.append(("starttls", self.port))
 
-    def login(self, k, s):
+    def ehlo_or_helo_if_needed(self):
+        pass
+
+    def auth_login(self, challenge=None):
+        return ""
+
+    def auth(self, yontem, nesne, initial_response_ok=True):
+        assert yontem == "LOGIN" and not initial_response_ok
         if self.port == 465:
             raise posta.smtplib.SMTPServerDisconnected("Connection unexpectedly closed")
         _SahteSMTP.olaylar.append(("login", self.port))
@@ -203,7 +210,7 @@ def test_gonder_465_koparsa_587_starttls_dener():
 
 def test_gonder_hata_asamayi_soyler_sifreyi_soylemez():
     class Hep(_SahteSMTP):
-        def login(self, k, s):
+        def auth(self, yontem, nesne, initial_response_ok=True):
             raise posta.smtplib.SMTPAuthenticationError(535, b"Username and Password not accepted")
     with mock.patch.object(posta.smtplib, "SMTP_SSL", Hep), mock.patch.object(posta.smtplib, "SMTP", Hep):
         try:
