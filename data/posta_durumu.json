@@ -1,5 +1,23 @@
 {
- "ardisik_hata": 1,
- "son_hata": "RuntimeError: 465 giriş: SMTPServerDisconnected: Connection unexpectedly closed; 587 giriş: SMTPServerDisconnected: Connection unexpectedly closed",
- "guncelleme": "2026-12-14T10:59:29Z"
+ "ardisik_hata": 0,
+ "son_hata": "",
+ "guncelleme": "2026-12-14T15:53:13Z",
+ "gonderilen": {
+  "ozet:ICIS_STY:2026-10-01": "2026-12-14T15:53:13Z",
+  "ozet:PLATTS:2026-10-01": "2026-12-14T15:53:13Z",
+  "ozet:ENF:TUFE:2026-11": "2026-12-14T15:53:13Z",
+  "anlik:haber:e8f401ecd19a": "2026-12-14T15:53:13Z",
+  "ozet:PRUBBUSDM:2026-10-01": "2026-12-14T15:53:13Z",
+  "anlik:haber:82b0f98829eb": "2026-12-14T15:53:13Z",
+  "ozet:ENF:UFE:2026-11": "2026-12-14T15:53:13Z",
+  "ozet:CINKO:2026-11-01": "2026-12-14T15:53:13Z",
+  "ozet:WPU07110224:2026-10-01": "2026-12-14T15:53:13Z",
+  "ozet:RSS3:2026-11-01": "2026-12-14T15:53:13Z",
+  "ozet:SICOM:2026-10-01": "2026-12-14T15:53:13Z",
+  "ozet:TSR20:2026-11-01": "2026-12-14T15:53:13Z",
+  "ozet:ICIS_BDE:2026-11-01": "2026-12-14T15:53:13Z",
+  "anlik:haber:911bbd44ac7f": "2026-12-14T15:53:13Z"
+ },
+ "son_gonderim": "2026-12-14T15:53:13Z",
+ "son_ozet": "2026-12-14"
 }

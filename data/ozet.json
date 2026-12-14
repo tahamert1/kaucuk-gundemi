@@ -1,32 +1,31 @@
 {
- "guncelleme": "2026-12-14T11:54:50Z",
+ "guncelleme": "2026-12-14T15:45:01Z",
  "maddeler": [
   {
-   "metin": "Otomotiv sektöründe ocak-kasım döneminde üretim ve ihracat adette gerilemiş, yurt içi satışlar ile otomobil pazarı daralmıştır.",
+   "metin": "Voronezh'deki kimyasal tesise drone saldırısı düzenlenmiş ve büyük yangın çıkmıştır.",
    "haber_idleri": [
-    "5e237ab6bfa4",
-    "7acdbb5cd503",
-    "cc54e6c1b26b",
-    "d7581d9903d8"
-   ]
-  },
-  {
-   "metin": "Malezya'nın doğal kauçuk üretimi ekim ayında aylık ve yıllık bazda düşüş göstermiştir.",
-   "haber_idleri": [
-    "911bbd44ac7f"
-   ]
-  },
-  {
-   "metin": "Ukrayna kuvvetleri tarafından Rusya'daki Voronezhsintezkauchuk kimya fabrikasına İHA saldırısı düzenlenmiştir.",
-   "haber_idleri": [
+    "a456ef93c557",
     "f5baba508947",
     "ccad8002a45a"
    ]
   },
   {
-   "metin": "Hükümetin kauçuk ihracat yasağı hakkında tüccarlara danışılmadığı belirtilmiştir.",
+   "metin": "Malezya'nın doğal kauçuk üretimi ekim ayında aylık ve yıllık bazda gerilemiştir.",
    "haber_idleri": [
-    "7ab6e08ea976"
+    "911bbd44ac7f"
+   ]
+  },
+  {
+   "metin": "Otomotiv üretimi ve ihracatı ocak-kasım döneminde adette gerilemiştir.",
+   "haber_idleri": [
+    "5e237ab6bfa4",
+    "7acdbb5cd503"
+   ]
+  },
+  {
+   "metin": "Türkiye'de otomobil pazarı ocak-kasım döneminde daralarak gerilemiştir.",
+   "haber_idleri": [
+    "cc54e6c1b26b"
    ]
   }
  ]
