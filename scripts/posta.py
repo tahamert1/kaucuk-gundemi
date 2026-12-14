@@ -4,6 +4,7 @@
 Kullanım:
   python scripts/posta.py                       # iş akışı bunu çalıştırır (Secrets: KG_POSTA_KULLANICI, KG_POSTA_SIFRE, KG_POSTA_ALICI)
   python scripts/posta.py --onizle /tmp/o.html  # göndermeden akşam özetinin görünümünü dosyaya yazar (yerelde deneme)
+  python scripts/posta.py --deneme              # akşam özetini "[Deneme]" konusuyla hemen gönderir (Actions > Run workflow)
 Mail içeriği loga yazılmaz (lisanslı değerler içerebilir).
 """
 import argparse
@@ -19,6 +20,7 @@ if __name__ == "__main__":
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--veri", help="veri klasörü (varsayılan: data/)")
     a.add_argument("--onizle", help="göndermeden akşam özetini bu HTML dosyasına yaz")
+    a.add_argument("--deneme", action="store_true", help="akşam özetini saat beklemeden [Deneme] olarak gönder")
     x = a.parse_args()
     if x.veri:
         ortak.VERI = Path(x.veri).resolve()
@@ -32,5 +34,7 @@ if __name__ == "__main__":
         hazir = posta.ozet_hazirla(p, veri, ozel_veri, {})
         Path(x.onizle).write_text(hazir[2] if hazir else "İçerik yok", encoding="utf-8")
         print(f"Önizleme yazıldı: {x.onizle}")
+    elif x.deneme:
+        posta.deneme_gonder()
     else:
         posta.calistir()

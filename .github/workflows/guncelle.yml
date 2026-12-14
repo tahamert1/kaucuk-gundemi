@@ -7,6 +7,11 @@ on:
     - cron: "0 9 * * 1-5"   # 12:00 TR
     - cron: "0 14 * * 1-5"  # 17:00 TR (TCMB kurları 15:30'da yayımlanır; bu çalışma günün kurunu alır)
   workflow_dispatch:        # Actions sekmesinden elle çalıştırmak için
+    inputs:
+      deneme_maili:
+        description: "Akşam özetini hemen [Deneme] olarak gönder (posta ayarlarını denemek için)"
+        type: boolean
+        default: false
   push:                     # elle ekleme ya da ayar değişince hemen güncelle
     branches: [main]
     paths: [manuel.csv, kaynaklar.yaml, puanlama.yaml, puan_duzeltme.csv, index.html, haftalik.html, fiyatlar.html, assets/**, scripts/**, kg/**, ozel/**]
@@ -69,7 +74,7 @@ jobs:
           KG_POSTA_KULLANICI: ${{ secrets.KG_POSTA_KULLANICI }}
           KG_POSTA_SIFRE: ${{ secrets.KG_POSTA_SIFRE }}
           KG_POSTA_ALICI: ${{ secrets.KG_POSTA_ALICI }}
-        run: python scripts/posta.py || echo "Posta modülü hata verdi"
+        run: python scripts/posta.py ${{ inputs.deneme_maili && '--deneme' || '' }} || echo "Posta modülü hata verdi"
 
       - name: Veriyi depoya kaydet
         run: |

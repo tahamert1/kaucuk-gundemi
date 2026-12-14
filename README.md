@@ -257,6 +257,7 @@ ve sana **e-posta** gelir. Örnek: USD/TRY bir bültende %1,5'ten fazla değişt
    birden fazlaysa virgülle). Adresler depoya yazılmaz.
 3. İlk akşam maili müdürün gereksiz (spam) klasörüne düşebilir; "spam değil" işaretlenmeli.
 4. Göndermeden görünümü denemek için: `python scripts/posta.py --onizle /tmp/ozet.html` (dosyayı tarayıcıda aç).
+5. Gerçek gönderimi denemek için: GitHub > **Actions > Haberleri güncelle > Run workflow** > "Akşam özetini hemen [Deneme] olarak gönder" kutusunu işaretle.
 
 Durdurmak için `kaynaklar.yaml` > `posta` > `aktif: false`. Uygulama şifresi iptal edilirse iki başarısız denemeden sonra
 "Sorun kontrolü" kırmızı biter.

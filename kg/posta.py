@@ -272,6 +272,35 @@ def aksam_zamani(p: dict, durum: dict) -> bool:
             and (durum or {}).get("son_ozet") != yerel.date().isoformat())
 
 
+def deneme_gonder(gonderici=gonder) -> bool:
+    """Saat ve "gönderildi" kaydına bakmadan akşam özetini "[Deneme]" konusuyla hemen gönderir; durumu değiştirmez."""
+    from kg import ozel
+    from kg.ayar import ayar_oku
+    try:
+        p = ayarlar(ayar_oku())
+        hesap = posta_ayari()
+        if not hesap:
+            log("Posta denemesi: KG_POSTA_KULLANICI / KG_POSTA_SIFRE / KG_POSTA_ALICI ayarlı değil")
+            return False
+        veri = {ad: ortak.oku_json(f"{ad}.json", {}) for ad in ("haberler", "kurlar", "emtia", "enflasyon", "ozet")}
+        try:
+            ozel_veri = ozel.oku_sifreli(ozel.parola_bul())
+        except Exception as e:
+            log(f"UYARI: lisanslı fiyatlar çözülemedi ({type(e).__name__}); denemeye girmedi")
+            ozel_veri = None
+        hazir = ozet_hazirla(p, veri, ozel_veri, {})
+        if not hazir:
+            log("Posta denemesi: içerik yok")
+            return False
+        konu, metin, govde, _ = hazir
+        gonderici("[Deneme] " + konu, metin, govde, hesap)
+        log("Posta denemesi gönderildi")
+        return True
+    except Exception as e:
+        log(f"UYARI: posta denemesi gönderilemedi ({type(e).__name__}: {str(e)[:150]})")
+        return False
+
+
 def calistir(gonderici=gonder) -> str:
     """Dönüş: 'ozet' | 'anlik' | '' (gönderilmedi). Hiçbir koşulda hata fırlatmaz."""
     from kg import ozel

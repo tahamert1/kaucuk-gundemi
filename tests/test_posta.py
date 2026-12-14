@@ -142,3 +142,18 @@ def test_lisansli_deger_loga_ve_duruma_yazilmaz(capsys):
     durum = (veri / "posta_durumu.json").read_text()
     for metin in (cikti.out, cikti.err, durum):
         assert "175" not in metin and "mudur@" not in metin
+
+
+def test_deneme_maili_saat_ve_durumdan_bagimsiz():
+    veri = Path(tempfile.mkdtemp())
+    _kur(veri, _veri())
+    (veri / "posta_durumu.json").write_text(json.dumps({"son_ozet": "2026-12-15"}))
+    giden = []
+    with mock.patch.object(ortak, "VERI", veri), mock.patch("kg.ayar.ayar_oku", lambda: AYAR), \
+         mock.patch("kg.ozel.parola_bul", lambda sor=False: ""), mock.patch.object(ortak, "SIMDI", SABAH):
+        with mock.patch.dict("os.environ", {}, clear=True):
+            assert posta.deneme_gonder(lambda *a: giden.append(a)) is False
+        with mock.patch.dict("os.environ", HESAP_ENV, clear=True):
+            assert posta.deneme_gonder(lambda *a: giden.append(a)) is True
+    assert len(giden) == 1 and giden[0][0].startswith("[Deneme] Kauçuk Gündemi")
+    assert json.loads((veri / "posta_durumu.json").read_text()) == {"son_ozet": "2026-12-15"}   # durum değişmez
