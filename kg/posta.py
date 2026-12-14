@@ -252,6 +252,9 @@ def anlik_hazirla(p: dict, fiyatlar: list[str], haberler: list[dict]) -> tuple[s
 def posta_ayari() -> tuple[str, str, list[str]] | None:
     k, s = os.getenv("KG_POSTA_KULLANICI", "").strip(), os.getenv("KG_POSTA_SIFRE", "").replace(" ", "").strip()
     alici = [a.strip() for a in os.getenv("KG_POSTA_ALICI", "").replace(";", ",").split(",") if a.strip()]
+    if s and not s.isascii():
+        log("UYARI: KG_POSTA_SIFRE içinde İngilizce harf olmayan karakter var (Google uygulama şifresi yalnızca a-z "
+            "harflerinden oluşur); şifreyi yeniden girin")
     return (k, s, alici) if k and s and alici else None
 
 

@@ -157,3 +157,10 @@ def test_deneme_maili_saat_ve_durumdan_bagimsiz():
             assert posta.deneme_gonder(lambda *a: giden.append(a)) is True
     assert len(giden) == 1 and giden[0][0].startswith("[Deneme] Kauçuk Gündemi")
     assert json.loads((veri / "posta_durumu.json").read_text()) == {"son_ozet": "2026-12-15"}   # durum değişmez
+
+
+def test_ascii_olmayan_sifre_uyarisi(capsys):
+    with mock.patch.dict("os.environ", {**HESAP_ENV, "KG_POSTA_SIFRE": "abcdefghijklmnoą"}, clear=True):
+        assert posta.posta_ayari() is not None
+    cikti = capsys.readouterr()
+    assert "İngilizce harf olmayan" in cikti.out + cikti.err and "abcdefgh" not in cikti.out + cikti.err
