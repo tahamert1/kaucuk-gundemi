@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-14T10:47:06Z",
+ "guncelleme": "2026-12-14T11:00:04Z",
  "haberler": [
   {
    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE8yc0x3UFF5WWFHVF92cDlfSVhTdUk4OTFEekRvaWVlZWRTcHdEMnQyNnR3eVJ3bGVOaXBETVlMQjk3OTFKb1dpdEhnRHhSTm9uVmpaOWZfR2_SAWZBVV95cUxObmNNaFFITnRPVVRJeVh1Mk81N2hlc1d2bFVIUk5oZkV2N1RVdWtJZW1EOGFDZ1dTeWVFMWkxUUpPb2dZaFRkVnlUS3FzQzlzR0hZMnF2azZrWFdpcFg1MjcwUzF0Ymc?oc=5",
@@ -32,6 +32,74 @@
     "kesinlik": 1,
     "toplam": 7,
     "karar": "izle",
+    "kilitli": false
+   }
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOeGNzNFFZZmFvVXd2WTg3WmMwaWFfSzRCX2p2OE5nTDdZTGJnQ2NFd0lHN0JBQVJmYnBuWlNldEliS3RtOVViZjVMa013UmtLc1pZSWw2blRjZlVGM2RGbEJCMEJuX0IxVTlpbTliVUNRSnhvS0VnRzF4VGRHZlVYUXQ1cEUwTnNseV84NEQ2aGkwMHpEaFhwcEhjLW9pMnU5VkFSZ1FoR0paemp4N0JvaGFFanJiZjAyYkZv?oc=5",
+   "kaynakAdi": "RayHaber",
+   "tarih": "2026-12-14T10:33:04Z",
+   "id": "844db109689c",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google Haberler: raylı sistemler",
+   "ham_baslik": "İzmir’in Raylı Sistem Ağı Kaç Kilometre? Metro, Tramvay ve İZBAN Hangi Mahallelerden Geçiyor?",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "İzmir’in Raylı Sistem Ağı Kaç Kilometre? Metro, Tramvay ve İZBAN Hangi Mahallelerden Geçiyor?",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-14T11:00:04Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "rayli",
+   "firma": "",
+   "puan": {
+    "etki": 2,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 5,
+    "karar": "gec",
+    "kilitli": false
+   }
+  },
+  {
+   "url": "https://www.tiretechnologyinternational.com/news/new-tires-news/jk-tyre-launches-three-new-otr-tires-for-mining.html",
+   "kaynakAdi": "Tire Technology International",
+   "tarih": "2026-12-14T10:30:43Z",
+   "id": "1bf8fd26626a",
+   "dil": "en",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Tire Technology International",
+   "ham_baslik": "JK Tyre launches three new OTR tires for mining",
+   "ham_metin": "JK Tyre & Industries has launched three advanced off-the-road (OTR) tires designed for surface and underground mining applications. The new additions to JK Tyre’s mining portfolio combine bias and radial technologies. The new tires cater to a diverse range of machines and applications, including rigid dump trucks, low profile dump trucks, wheel loaders and dozers, across coal and iron ore mining and underground mining. Built for enhanced equipment uptime and optimum performance in extreme working conditions, they address the industry’s increasing need for robust and cost-efficient tire solutio",
+   "kategori": "musteri",
+   "baslik": "JK Tyre launches three new OTR tires for mining",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-14T11:00:04Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "lastik",
+   "firma": "",
+   "puan": {
+    "etki": 2,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 5,
+    "karar": "gec",
     "kilitli": false
    }
   },
@@ -124,7 +192,16 @@
    "eklendi": "2026-12-14T10:26:45Z",
    "manuel": false,
    "izleme": [],
-   "benzerler": [],
+   "benzerler": [
+    {
+     "baslik": "Otomotiv İhracatta Lider, İç Pazar 11 Ayda Yüzde 17 Daraldı",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNWWMwRjlkWjZZWS1YWVJZXzFhc0xOdTFDVFo5NDNXdTVRcVdPZXl6SkNNNVBVRi1tcHNGYWhqaktWRFJqdUpsQkNlNzFIcjlqTTVxbV9MdVJxOXZUNFlOU3BhTGEtSGFxYkk4ZEFvVjhQNllKcmFRVUJUU3R6RmkteXVmX3Fhak5raEpfaU1tNThHdjI1Wi1zX0h3?oc=5",
+     "kaynakAdi": "Haber Ege",
+     "dil": "tr",
+     "tarih": "2026-12-14T10:53:00Z",
+     "kaynak_listesi": "Google Haberler: otomotiv sektörü (OSD, OİB)"
+    }
+   ],
    "sektor": "otomotiv",
    "firma": "",
    "puan": {
@@ -2385,6 +2462,40 @@
    }
   },
   {
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNb2liZXpjVGtwUlh1QWtpNTI0MWNLaG1oamFpb19pQkNtR1FsZEw1bjNacnUyRDVQT24xWmxfSjF3clVVY21hVG05elRad3VIVlNqSlJIbUxlNkhPQXRObFAxVzQyLVZnWnhqMTdJMEtPRlVwZkpURF8za25ZTlJWVDVZN1c4QmtfTjJHUE53SW5yZkZCQUxEOGZtbDV5LXF6UUhfX2s5aEdncFJYd0dnazdMZEQzZmsxTkNmZ01Jam1TeXM5MEdJY3RBTDhCemxNSDZLamFXY3lPRTk4aUUzLWc3ak9tM1Q4OFE?oc=5",
+   "kaynakAdi": "Ekonomim",
+   "tarih": "2026-12-13T19:07:14Z",
+   "id": "f54ac86725dc",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Ekonomim",
+   "ham_baslik": "Otomotivde yıl sonu fırsatları: 26 markadan sıfır faizli araç kredisi! 12 bin 500 TL’den başlıyor...",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "Otomotivde yıl sonu fırsatları: 26 markadan sıfır faizli araç kredisi! 12 bin 500 TL’den başlıyor...",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-14T11:00:04Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "otomotiv",
+   "firma": "",
+   "puan": {
+    "etki": 2,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 5,
+    "karar": "gec",
+    "kilitli": false
+   }
+  },
+  {
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQR1J2QmphVHVkXzY4Yks3UWdjV2EyRmF5eWpWbHFpM1M3VXUyMnRXWEZWN29iTi1JT0I0WHJNNWtWZkljdW1vVUVmMjhEdFl2ZU1TUV9RUjZFNk56YjVuaXhjbXFGMGhWdTFUdnlqLXhaTTJBbWJ3alpBYVlGRXBDMkIxMmdoeEo4cWRLTjc4OF81UTVCUFFaOW1INjVtRlpxWWc?oc=5",
    "kaynakAdi": "Automotive News",
    "tarih": "2026-12-13T18:36:00Z",
@@ -2994,7 +3105,24 @@
    "eklendi": "2026-12-14T07:42:42Z",
    "manuel": false,
    "izleme": [],
-   "benzerler": [],
+   "benzerler": [
+    {
+     "baslik": "Dev markaların üretim üssü Türkiye: 750 milyon doalrlık yatırım",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPUkQ5ZWNRX0ZDTm1fSElVWlZBUEFsUWlyZ2J6UklrN3Nxa0tQVXlqSG1RLUNnWlF6bm5wM0lfZUMtTHF1YVhFWFZUYlRVUDlUQ3d0c3VtallYd2NtZUUteHA0NWEzbmFhQUoteURlOUx2NFpTalhJYXk4amoyaWZsVF9oSWpXdms0WVlEOTR1WW1wSEk2OHNqbkZFeHZMM1ItUXRvcm9SRHhMZGd3aVVZVw?oc=5",
+     "kaynakAdi": "Odatv",
+     "dil": "tr",
+     "tarih": "2026-12-14T07:44:37Z",
+     "kaynak_listesi": "Google Haberler: Türkiye otomotiv üreticileri"
+    },
+    {
+     "baslik": "Tofaş'tan 750 Milyon Dolarlık Suv Yatırımı",
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPWWpVX2kxbEo1R3RKNnlwSlZrVm91TVg2TjZ0YjZES1R0SWJnQzFSNzNpY1p0cUowTWlaX0Q4elk1ZmdxMFdlYzI3ajF6TkNGM295ckpPc1Z3UkxTUGptMUg3c1ZENXpUN2tTYS1IZWNMSUxReVI1RENYQUJQRVVoVlVHUFF4N3hlcG5r?oc=5",
+     "kaynakAdi": "Analiz Gazetesi",
+     "dil": "tr",
+     "tarih": "2026-12-14T09:24:16Z",
+     "kaynak_listesi": "Google Haberler: Türkiye otomotiv üreticileri"
+    }
+   ],
    "sektor": "otomotiv",
    "firma": "",
    "puan": {
@@ -6487,6 +6615,40 @@
     "kesinlik": 1,
     "toplam": 5,
     "karar": "gec",
+    "kilitli": false
+   }
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPdEFEaFFzRkR6bzhrYXZCbEEwSm9pSFJOSGptWUVIaGdZaU9RUHZLVWtOSVhWdEtQUWxHNEdSbmRUTnU3VkhCZXhmUFNqMHd6dnkxQnhLOHdKc0NIcE8xTzdpazJaZWlnbEM4QjBjcU93QmJhRVYtM0RoSzlEdUs3eEVyY3FPeEJJOVRSX3U4QTRnSDY4NkVQWDZ3?oc=5",
+   "kaynakAdi": "İşte Kocaeli",
+   "tarih": "2026-12-11T09:57:57Z",
+   "id": "dff125b7f3e7",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google Haberler: raylı sistemler",
+   "ham_baslik": "Dünya İnsan Hakları Günü’nde Lokomotif’te Kültür ve Nesil Buluşması",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "Dünya İnsan Hakları Günü’nde Lokomotif’te Kültür ve Nesil Buluşması",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-14T11:00:04Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "rayli",
+   "firma": "",
+   "puan": {
+    "etki": 2,
+    "olcek": 3,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 7,
+    "karar": "izle",
     "kilitli": false
    }
   },
