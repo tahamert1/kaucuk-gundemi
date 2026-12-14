@@ -164,3 +164,50 @@ def test_ascii_olmayan_sifre_uyarisi(capsys):
         assert posta.posta_ayari() is not None
     cikti = capsys.readouterr()
     assert "İngilizce harf olmayan" in cikti.out + cikti.err and "abcdefgh" not in cikti.out + cikti.err
+
+
+class _SahteSMTP:
+    """smtplib yerine: 465 bağlantısı login'de kopar, 587 STARTTLS çalışır."""
+    olaylar: list = []
+
+    def __init__(self, sunucu, port, **_):
+        self.port = port
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def ehlo(self):
+        pass
+
+    def starttls(self, context=None):
+        _SahteSMTP.olaylar.append(("starttls", self.port))
+
+    def login(self, k, s):
+        if self.port == 465:
+            raise posta.smtplib.SMTPServerDisconnected("Connection unexpectedly closed")
+        _SahteSMTP.olaylar.append(("login", self.port))
+
+    def send_message(self, msg):
+        _SahteSMTP.olaylar.append(("gonder", self.port))
+
+
+def test_gonder_465_koparsa_587_starttls_dener():
+    _SahteSMTP.olaylar = []
+    with mock.patch.object(posta.smtplib, "SMTP_SSL", _SahteSMTP), mock.patch.object(posta.smtplib, "SMTP", _SahteSMTP):
+        posta.gonder("Konu", "metin", "<p>x</p>", ("a@ornek.test", "abcdefghabcdefgh", ["b@ornek.test"]))
+    assert _SahteSMTP.olaylar == [("starttls", 587), ("login", 587), ("gonder", 587)]
+
+
+def test_gonder_hata_asamayi_soyler_sifreyi_soylemez():
+    class Hep(_SahteSMTP):
+        def login(self, k, s):
+            raise posta.smtplib.SMTPAuthenticationError(535, b"Username and Password not accepted")
+    with mock.patch.object(posta.smtplib, "SMTP_SSL", Hep), mock.patch.object(posta.smtplib, "SMTP", Hep):
+        try:
+            posta.gonder("Konu", "metin", "<p>x</p>", ("a@ornek.test", "gizligizligizlig", ["b@ornek.test"]))
+            raise AssertionError("hata bekleniyordu")
+        except RuntimeError as e:
+            assert "giriş" in str(e) and "gizligizligizlig" not in str(e)

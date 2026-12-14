@@ -264,9 +264,30 @@ def gonder(konu: str, metin: str, html_govde: str, ayar: tuple[str, str, list[st
     msg["Subject"], msg["From"], msg["To"] = konu, f"Kauçuk Gündemi <{kullanici}>", ", ".join(alici)
     msg.set_content(metin)
     msg.add_alternative(html_govde, subtype="html")
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context(), timeout=30) as s:
-        s.login(kullanici, sifre)
-        s.send_message(msg)
+    # Önce 465 (SSL); bağlantı koparsa 587 (STARTTLS). Hata mesajı aşamayı söyler, şifreyi asla içermez.
+    hatalar = []
+    for port in (465, 587):
+        asama = "bağlantı"
+        try:
+            if port == 465:
+                sunucu = smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context(), timeout=30)
+            else:
+                sunucu = smtplib.SMTP("smtp.gmail.com", 587, timeout=30)
+            with sunucu as s:
+                if port == 587:
+                    s.ehlo()
+                    s.starttls(context=ssl.create_default_context())
+                    s.ehlo()
+                asama = "giriş"
+                s.login(kullanici, sifre)
+                asama = "gönderim"
+                s.send_message(msg)
+            return
+        except smtplib.SMTPAuthenticationError as e:
+            raise RuntimeError(f"{port} {asama}: Gmail kullanıcı/uygulama şifresini kabul etmedi ({e.smtp_code})") from None
+        except (smtplib.SMTPException, OSError) as e:
+            hatalar.append(f"{port} {asama}: {type(e).__name__}: {str(e)[:80]}")
+    raise RuntimeError("; ".join(hatalar))
 
 
 def aksam_zamani(p: dict, durum: dict) -> bool:
