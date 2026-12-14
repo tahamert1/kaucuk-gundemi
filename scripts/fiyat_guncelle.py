@@ -9,6 +9,7 @@ Kullanım:
   python scripts/fiyat_guncelle.py --parola-degistir        # geçmişi koruyarak parolayı değiştir
   python scripts/fiyat_guncelle.py --json veri.json         # elle hazırlanmış veri (seriler + tablolar) ile güncelle
   python scripts/fiyat_guncelle.py --mudur-parolasi         # müdüre ayrı parola üret (Anahtar Zinciri + GitHub KG_MUDUR_PAROLA)
+  python scripts/fiyat_guncelle.py --mudur-parolasi --kendim # müdür parolasını kendiniz yazın (ekranda görünmez)
   python scripts/fiyat_guncelle.py --mudur-kaldir           # müdürün parolasını (ve maildeki hızlı girişi) iptal et
 
 Sonra: git add ozel/fiyatlar.json && git commit -m "Fiyat verisi" && git push
@@ -34,11 +35,12 @@ def main():
     p.add_argument("--parola-degistir", action="store_true", help="geçmişi koruyarak parolayı değiştir")
     p.add_argument("--json", help="elle hazırlanmış veri dosyası (seriler + tablolar); iş bitince silin")
     p.add_argument("--mudur-parolasi", action="store_true", help="müdüre ayrı, rastgele parola üret ve kaydet")
+    p.add_argument("--kendim", action="store_true", help="--mudur-parolasi ile: parolayı rastgele üretme, kendim yazayım")
     p.add_argument("--mudur-kaldir", action="store_true", help="müdürün parolasını iptal et")
     a = p.parse_args()
 
     if a.mudur_parolasi or a.mudur_kaldir:
-        return mudur(a.mudur_kaldir)
+        return mudur(a.mudur_kaldir, a.kendim)
 
     if a.parola_kaydet:
         print("Şifreli dosya herkese açık depoda duracak. Tahmin edilemeyen bir parola seçin: büyük/küçük harf, rakam ve "
@@ -95,7 +97,7 @@ GH = str(Path.home() / ".local/bin/gh")
 DEPO = "tahamert1/kaucuk-gundemi"
 
 
-def mudur(kaldir: bool) -> None:
+def mudur(kaldir: bool, kendim: bool = False) -> None:
     """Müdür parolası rastgele üretilir ve ekrana yazılmaz: bu Mac'in Anahtar Zinciri'ne (kaucuk-gundemi-mudur) ve
     GitHub Secrets'a (KG_MUDUR_PAROLA, maildeki hızlı giriş bağlantısı için) kaydedilir."""
     import secrets
@@ -106,7 +108,18 @@ def mudur(kaldir: bool) -> None:
         subprocess.run([GH, "secret", "delete", "KG_MUDUR_PAROLA", "--repo", DEPO], check=False)
         print("Müdür parolası iptal edildi. Şimdi ozel/fiyatlar.json'u gönderin (git push).")
         return
-    yeni = secrets.token_urlsafe(18)
+    if kendim:
+        print("Şifreli dosya herkese açık depoda duruyor: kısa ya da sözlükte geçen parola (ör. isim + rakam) bilgisayarla "
+              "deneme-yanılmayla kırılabilir. En az 12 karakter, birkaç kelime + rakam + işaret önerilir. Parola ekranda görünmez.")
+        yeni = getpass.getpass(f"Müdür parolası (en az {ozel.EN_KISA_PAROLA} karakter): ").strip()
+        if yeni != getpass.getpass("Tekrar: ").strip():
+            sys.exit("Parolalar uyuşmuyor; hiçbir şey değişmedi.")
+        if len(yeni) < ozel.EN_KISA_PAROLA:
+            sys.exit(f"Parola {ozel.EN_KISA_PAROLA} karakterden kısa; hiçbir şey değişmedi.")
+        if len(yeni) < 12:
+            print("UYARI: parola 12 karakterden kısa; yine de kaydediliyor.")
+    else:
+        yeni = secrets.token_urlsafe(18)
     ozel.parola_ekle(sahip, yeni, "mudur")
     subprocess.run(["security", "add-generic-password", "-U", "-a", "kaucuk-gundemi", "-s", MUDUR_SERVIS, "-w", yeni], check=True)
     r = subprocess.run([GH, "secret", "set", "KG_MUDUR_PAROLA", "--repo", DEPO], input=yeni, text=True)
