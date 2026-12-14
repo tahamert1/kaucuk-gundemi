@@ -1,6 +1,40 @@
 {
- "guncelleme": "2026-12-14T07:21:23Z",
+ "guncelleme": "2026-12-14T07:36:26Z",
  "haberler": [
+  {
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQcEhCU3VKb0NhMTNUZWtJaFNMc0h6eS1hdFFhbkpYWWE5OTBYRkgwTHFwSDVaQ1dIeFkzMk81WXBuTWxrbzFFcTdYY2w1VXJDbEtZYTJGVU50V0dxWUFlcGVQM3N5RTBadlhHWC1qck9PU0NLV291R0FkM095N1Q0ejIyeDdCdExJNzM5b29fNkh1MlE5aFJ2YTVSZzdjajdqUnQ4QUdwNUdXdDlV?oc=5",
+   "kaynakAdi": "Kocaeli TV",
+   "tarih": "2026-12-14T07:19:00Z",
+   "id": "05a3f9caa504",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google Haberler: raylı sistemler",
+   "ham_baslik": "Marmaray’ın Ulaşım Ağı Genişliyor! Ispartakule’den Gebze’ye Raylı Sistem Bağlantısı",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "Marmaray’ın Ulaşım Ağı Genişliyor! Ispartakule’den Gebze’ye Raylı Sistem Bağlantısı",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-14T07:36:26Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "rayli",
+   "firma": "",
+   "puan": {
+    "etki": 2,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 5,
+    "karar": "gec",
+    "kilitli": false
+   }
+  },
   {
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQdTkxX0lUS2pMUWdiMFVicmZRZXBLS3c4dm1GV1JSaUtxTHN6Tzc1V2tZRG95ZkI4cWEySlRiMHdNd3lwemItVzRLdkpBMXNFTl91NHVyOUxlNlk1SGd4U2JKdERIT1lQY2FYSFBWeFhUX1JXdUplRGJnXy1qay1qMWdMUDRpa29jS203RDNiUDZhT3ZLM2laM1oxWThiU2FaTElQSnIxOHF2TGZmeXVKdDUwWEpIR08talpsUEh3?oc=5",
    "kaynakAdi": "European Rubber Journal",
@@ -68,6 +102,40 @@
     "kesinlik": 1,
     "toplam": 5,
     "karar": "gec",
+    "kilitli": false
+   }
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNamNNWkZzd0x4cDhOcExrcHc3eXdCaG9tLUUtS2tSeU5aMTFOM1pGdHpjMGNaY0lGdzA2bGItN2JBSTRuNThYeXNGY2s4XzVnQXpiUm50WkI2Z21vWFFhQWtkVElFMFpNXzR5TEdaeWNVZzZhNmFCaC16dEtLeXRFQ2VqVFkzVHdLVVZFVU8xZ280WnBtY0V2RFphdVBzbENwRUZlaUwyTmlpcFNqNDhISWlfd2NPY1NrLWJJ0gHLAUFVX3lxTE84aHFtUGtzSV9XREU3bk03ZkltNENKTm52MHpNN2x5UlNIRThEbTNiWmx3SDZQYUM0VkhJeGRWbmFiUjlva3JuOHhrWi1hdmtkZHFxVm1SSl85bXhyV1p1a3ByWHpfUGVvYjdvWDFXRm5xZVpTMk1aTmdQN0JsXzVKbDFRemtwRjlNUDJZbnlLbnlmdkJEendXNFFBMVN0bHBvUFlBS3R3eGJ4YldRVEdWNzVQOW1uVTBibEk2Z2s4dzFnWjRWNjNZempJ?oc=5",
+   "kaynakAdi": "N Gazete",
+   "tarih": "2026-12-14T06:40:48Z",
+   "id": "5e237ab6bfa4",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google Haberler: otomotiv sektörü (OSD, OİB)",
+   "ham_baslik": "OSD Ocak-Kasım Verileri: Otomotiv Üretimi ve İhracatı Adette Geriledi, İhracat Geliri 38,6 Milyar Dolar Oldu",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "OSD Ocak-Kasım Verileri: Otomotiv Üretimi ve İhracatı Adette Geriledi, İhracat Geliri 38,6 Milyar Dolar Oldu",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-14T07:36:26Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "otomotiv",
+   "firma": "",
+   "puan": {
+    "etki": 2,
+    "olcek": 2,
+    "zaman": 3,
+    "kesinlik": 3,
+    "toplam": 10,
+    "karar": "kritik",
     "kilitli": false
    }
   },
@@ -312,6 +380,40 @@
    }
   },
   {
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1mMlBPdmhObmlWQzZTWElzMGtCaU9HNzBfRkRpRnUxRnVING9lb1ZmUEZCNG5MSXlXNVVFbkE4X3dqNW1ENlJzM2gxNXg0cmR4bWRUMGFUNHd2d1NETTNobmRhTkZKTFN5V1V2U0Z1dk4?oc=5",
+   "kaynakAdi": "Finans Hattı",
+   "tarih": "2026-12-14T05:16:00Z",
+   "id": "61450668e83a",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google Haberler: otomotiv sektörü (OSD, OİB)",
+   "ham_baslik": "Otomotiv Üretimi Kasım'da Düştü: Rakamlar Ve Analiz",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "Otomotiv Üretimi Kasım'da Düştü: Rakamlar Ve Analiz",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-14T07:36:26Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "otomotiv",
+   "firma": "",
+   "puan": {
+    "etki": 2,
+    "olcek": 1,
+    "zaman": 3,
+    "kesinlik": 3,
+    "toplam": 9,
+    "karar": "kritik",
+    "kilitli": false
+   }
+  },
+  {
    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNM2RxMC1uRzVzYmhXbjdwTGgxRkQ5ZGQ5aWcwVHFza2dnTE1JU05aalB5RzVybV83cWZESVhzakpWakhaSERJUG1ieFVvbFV6d2NWNkNHSFJzNlo2dkY1LVJLUGxBSXVMdTFZSnNub0VmQTdvdldwNUN5U0s0bWZZM3VTQ09IZw?oc=5",
    "kaynakAdi": "hibya.com",
    "tarih": "2026-12-14T05:02:58Z",
@@ -436,6 +538,38 @@
      "dil": "tr",
      "tarih": "2026-12-14T07:17:49Z",
      "kaynak_listesi": "Google Haberler: otomotiv sektörü (OSD, OİB)"
+    },
+    {
+     "baslik": "Otomotiv ihracatı ocak-kasımda 856 bin 68 adede ulaştı",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOQjFaWkU1ODNWU0Z2U3pwMVFQakxzRDZPVnlIN2RtN2ZTODh1M21Oc0tJWERJMWxQdzNjQjBQYlBFbXV5YjYwdGp6M3E5aUEyblJsVEwzLWY1ai1wOXFQWmktcGhVN1ZVcFB1RFNYZ2lvdmdpMVdzUE9IZE9MbWQ2UmdNdmdSU29fcXQzZ0hwSUttb1E?oc=5",
+     "kaynakAdi": "Canlı Gaste",
+     "dil": "tr",
+     "tarih": "2026-12-14T04:00:25Z",
+     "kaynak_listesi": "Google Haberler: ağır ticari araç"
+    },
+    {
+     "baslik": "Türkiye'de bir zamanların gözbebeği eriyor mu? Yüzde 28'lik daralma...",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPdE1Ca2RScjJnWXNJdVFOWGxCYWxOLWxCZFg3T2MxMVBfLVFnSUpuLXdnM1c1aWEzUzhua005S3ZYUEhmYmkzR1gwUFE2cTQyQ2Q0Nzc3OWpOWGhiWGhfSTcxWEtRWVJIaXpSb09ZX0tXN1h2NU9PVDdWWndOZkN2dV9yT3lUdU02WnhSMDY5UGhjOVVjRjd4Yy1EdkFGZGllemVQVFR6OHhrYUtCT2pXWldoSC3SAbcBQVVfeXFMTXBTdExtNE8tNElpNDctT3Rqb1ktR0FaWGRjX19FM2xBRkl3aWdBR282S0x4NU13TTg3WHAxR1lzdVgxak1uRlVNOUlTM3JQQWczU1NLenBuMXQ3aGdSUFNvVXdmczFvVmVMQkFPTzl5R29zbDFvaDBpWjRad0swMGNWcEdPY1JJZTZvX2hDNWhnZ1lUSV8zMktXakMxOHhxazhya2VGNjFFakg3aGRGQ1J4WTlMNjUw?oc=5",
+     "kaynakAdi": "Bursada Bugün",
+     "dil": "tr",
+     "tarih": "2026-12-12T07:10:00Z",
+     "kaynak_listesi": "Google Haberler: ağır ticari araç"
+    },
+    {
+     "baslik": "Türkiye otomotiv üretiminde yüzde 7 düşüş: 11 aylık ihracat 856 bin adede geriledi",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQN3pNbWtuS2JJWFhoQjhiM3RUNVpydFpONml3OXpQMTNVU2VyeF8zMEVlQURNSEZyNWZZaTVlMFFJUEl4aVBsQjV3dDU2UHNnUDVsY3U1c3A4NXlmUWdJeDE5T2MwaFd6UFF2M0xsUDBQUG85c2dmN0ltbFA0Y05LN0hiRFpMeVlVZUI3MTVmcG5qN25tLUZMaUNWeUJJYjNwdTFmaUJfVVhLN3dRVXo0VV8tN3BlVGdsdmZxa3VB?oc=5",
+     "kaynakAdi": "CNN Türk",
+     "dil": "tr",
+     "tarih": "2026-12-14T06:44:34Z",
+     "kaynak_listesi": "Google Haberler: ağır ticari araç"
+    },
+    {
+     "baslik": "Otomotiv pazarı kasımda yüzde 28,7 daraldı, üretim ve ihracat geriledi",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNejlxUm1tZzhWYldSRTNfaF9XbTJHNUctNEdSODIwSzJJRy1PRXFuZ1NOMnR4RVhPXzEzdk1yRU1FTnR5SVZtMUJQREFFUFpqc2RHeFRTNGFMQ3ZyNlNhRVRwanpaMng1X0dpX0s0V0FtYkZNSzRiRVZPem52ajZPT3RjNkh1SlJya0h6VWdlV2pmU0dvMl8tcUgwX3ZieGIxMjg2R09R?oc=5",
+     "kaynakAdi": "Forbes Türkiye",
+     "dil": "tr",
+     "tarih": "2026-12-14T07:28:00Z",
+     "kaynak_listesi": "Google Haberler: otomotiv sektörü (OSD, OİB)"
     }
    ],
    "sektor": "otomotiv",
@@ -515,40 +649,6 @@
     "kesinlik": 1,
     "toplam": 7,
     "karar": "izle",
-    "kilitli": false
-   }
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOQjFaWkU1ODNWU0Z2U3pwMVFQakxzRDZPVnlIN2RtN2ZTODh1M21Oc0tJWERJMWxQdzNjQjBQYlBFbXV5YjYwdGp6M3E5aUEyblJsVEwzLWY1ai1wOXFQWmktcGhVN1ZVcFB1RFNYZ2lvdmdpMVdzUE9IZE9MbWQ2UmdNdmdSU29fcXQzZ0hwSUttb1E?oc=5",
-   "kaynakAdi": "Canlı Gaste",
-   "tarih": "2026-12-14T04:00:25Z",
-   "id": "1e6d4f77175c",
-   "dil": "tr",
-   "kaynakTuru": "haber",
-   "kaynak_listesi": "Google Haberler: ağır ticari araç",
-   "ham_baslik": "Otomotiv ihracatı ocak-kasımda 856 bin 68 adede ulaştı",
-   "ham_metin": "",
-   "kategori": "musteri",
-   "baslik": "Otomotiv ihracatı ocak-kasımda 856 bin 68 adede ulaştı",
-   "ozet": "",
-   "yon": "belirsiz",
-   "etki": "orta",
-   "etki_notu": "Otomotiv ihracat adetleri ana sanayi kauçuk bileşen tüketimini doğrudan yansıtır.",
-   "ai": true,
-   "baslik_ozgun": "",
-   "eklendi": "2026-12-14T05:37:17Z",
-   "manuel": false,
-   "izleme": [],
-   "benzerler": [],
-   "sektor": "otomotiv",
-   "firma": "",
-   "puan": {
-    "etki": 2,
-    "olcek": 1,
-    "zaman": 1,
-    "kesinlik": 1,
-    "toplam": 5,
-    "karar": "gec",
     "kilitli": false
    }
   },
@@ -938,6 +1038,42 @@
    }
   },
   {
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB3THlLeW5xM3pSNEVOd25Ga2ZEVHJfbldWaWd3U1plOXRPZDBXN1VUZWdOejdXTkd2NVVTaXFrXzRURWRBd0N5VWxxUEp1SHpHVXc2RzJqLVVoNzlB0gFcQVVfeXFMUHdMeUt5bnEzelI0RU53bkZrZkRUcl9uV1ZpZ3dTWmU5dE9kMFc3VVRlZ056N1dOR3Y1VVNpcWtfNFRFZEF3Q3lVbHFQSnVIekdVdzZHMmotVWg3OUE?oc=5",
+   "kaynakAdi": "Modern Ghana",
+   "tarih": "2026-12-13T21:50:00Z",
+   "id": "2215a265ce2c",
+   "dil": "en",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google News: natural rubber",
+   "ham_baslik": "Ghana's natural rubber export ban: There is a big gap in terms of raw materials for production.",
+   "ham_metin": "",
+   "kategori": "dogal",
+   "baslik": "Ghana's natural rubber export ban: There is a big gap in terms of raw materials for production.",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-14T07:36:26Z",
+   "manuel": false,
+   "izleme": [
+    "natural rubber"
+   ],
+   "benzerler": [],
+   "sektor": "hammadde",
+   "firma": "",
+   "puan": {
+    "etki": 3,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 6,
+    "karar": "izle",
+    "kilitli": false
+   }
+  },
+  {
    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOTDdPTnJKMGRLdV9oMzhLdGdhUXlLTHBUQ0dQZnJmLWc4NmI4cG5RdGh0ckxXQU14OXFfWmhtN0JQbm5mZjQxSkE1TFVVTndDTVpKTXRYdmRYeVd1dFNPNjRSOUJ6Wm5fZWhKWHQzeTNnNmdXY1RzV0wzdy1XZEp1NUJ3?oc=5",
    "kaynakAdi": "MyJoyOnline",
    "tarih": "2026-12-13T21:29:26Z",
@@ -1110,6 +1246,14 @@
      "dil": "en",
      "tarih": "2026-12-14T06:14:00Z",
      "kaynak_listesi": "Google News: synthetic rubber & butadiene"
+    },
+    {
+     "baslik": "Rusya'nın Voronej kentinde İHA saldırısı sırasında sanayi tesisinde yangın çıktı",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOVHpIR1YzdkhiMUJMVkl2TmFUd3ZRMGdXWU84NkhJd2hLRlZvbmx0cnY2bVBra090b1JPM1hvRHEyRnpqbzZET1pDaWZ0Z0kzb1NORUN0bUlaTk85ZHVJeUxYZTNCZVgzbzNyQWpjTlpUTmo0MkpyNmhMT1lIU1JYbmtOUnU1bE5rSURBdnIxbnh1Y18xQ2xYaWFBSFRpOS1haVEydlpoeHJoVWM5Sm5kSkVuT1dMaWZUdTRWYU5DcEdXQQ?oc=5",
+     "kaynakAdi": "ŞehirMedya",
+     "dil": "tr",
+     "tarih": "2026-12-14T06:31:13Z",
+     "kaynak_listesi": "Google Haberler: sentetik kauçuk"
     }
    ],
    "kategori": "sentetik",
@@ -2414,6 +2558,49 @@
    }
   },
   {
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOaDBrRGN0TC15QXRIaEVXVkF2N19BalF1bENhajJmMGh6MUlkTHhqS3Q3amRsUE9tYzZNVHhmQllGakZvVVEtQ3V1MXBuamJRdG52dFNMRTdBczJCVUZlcmxTOFVuU3RJSDFzMGhGeXc1RUlGenhGRHV2UFJVMWNMejRXZmM3VmI4NGxhOE9vU2FrdlIzdEtnbnFpNlNtc0FBVnExeDZnTThfVE8x?oc=5",
+   "kaynakAdi": "FlipItMoney",
+   "tarih": "2026-12-12T17:52:14Z",
+   "id": "e656d9da246c",
+   "dil": "en",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google News: aerospace & defence production",
+   "ham_baslik": "India delivers fully indigenous AK-203 rifle; first unit given to Defence Minister",
+   "ham_metin": "",
+   "benzerler": [
+    {
+     "baslik": "India Hands Over First Fully Indigenous AK-203 Assault Rifle ‘SHER’ to Rajnath Singh in Amethi",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOdVhUS2Vqa2NnUWUtYkZEaWpFOUc3QU02WjJ0ZXJ1M0EyTDN4VHVWLW42UnVzd3BFUUkyOU96X1MwZTlGNzI3NVhKNEJGYXdVaTVnZjVIMmpYendNOTFKOVNnVnU4MFNncWotWU9UcWZWZnZWX196U1AxVENLNzF1NGVPODgzUExSdm5kQUJpekxxdGp6ZC1BRnRoYklpZHc1U3U0aG82bjVjY3JKOUk2R3lTd0t6SHNHVjFPVXlDTlRFaDA0Z0hfRTFR?oc=5",
+     "kaynakAdi": "SSBCrack",
+     "dil": "en",
+     "tarih": "2026-12-13T04:53:24Z",
+     "kaynak_listesi": "Google News: aerospace & defence production"
+    }
+   ],
+   "kategori": "musteri",
+   "baslik": "India delivers fully indigenous AK-203 rifle; first unit given to Defence Minister",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-14T07:36:26Z",
+   "manuel": false,
+   "izleme": [],
+   "sektor": "savunma",
+   "firma": "",
+   "puan": {
+    "etki": 2,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 5,
+    "karar": "gec",
+    "kilitli": false
+   }
+  },
+  {
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNME9vTFpPWGpUcUNMcUNfVHFNZ0NKdHkzWTYyQWxpSFF3dFJDWlFrX3cxeGsxYktuLTMtVDlNSm1kS2pCa0x6d2tFR0gtY3phOVhPeUR2VjhtMzZNaXA2a3lkYlFvZFZxYWt6RXVDR2JQbzM5aE1nWVlPZE1ZZXByVGFtRjVfdDEtSDNmNnR6cGxpQ0haaXVaRFdiNnZ5cV9vWERFcFdEMHdYbWdadW9KR2t3?oc=5",
    "kaynakAdi": "MotorBiscuit",
    "tarih": "2026-12-12T17:07:53Z",
@@ -2706,7 +2893,16 @@
    "eklendi": "2026-12-14T05:37:17Z",
    "manuel": false,
    "izleme": [],
-   "benzerler": [],
+   "benzerler": [
+    {
+     "baslik": "India targets global defence manufacturing hub status, invites investors",
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1iUVpXcU5aaDZYa1ZwS29UbzVtTkZ0TkcxVmFiVDZaU0hMNk4xS2J4bEJTV2Y0UGhJVjQzUFRjVzV3Qmtvd2tkVUd6Qy1fRDZaaGJMeWo0NVIwU1hKc05fSmlTc2tYU1k1cFJ0S2lacVZrZTFpaWtYZ1R3?oc=5",
+     "kaynakAdi": "Manufacturing Today India",
+     "dil": "en",
+     "tarih": "2026-12-14T07:24:05Z",
+     "kaynak_listesi": "Google News: aerospace & defence production"
+    }
+   ],
    "sektor": "savunma",
    "firma": "",
    "puan": {
@@ -5477,6 +5673,40 @@
    }
   },
   {
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNWDJRZXpMQ0duX0JUVjM3SUpweXZmdjg3Q2RvQWpaQkFJS0RzdGg3TVlkWTZfaUtqT0dQeWc4Qi1sSnA0SDVxTGp2Q183a2NjdDB2UHp6WU91aU5fbkRXd3MzZHRDVlhpMmxTMVU1dGFQZXh4TFJWZndCY3o0QjNoWWRfY3hWVHprRWxLRjM4S0lLLUxSeEpPaTluTnN3bWlJdE1uZnBQQjlmdzEtZUtsbEVWU2hhMTV4MFJVUGljam5JS0tuaEstaExMX3dCeU1Tb2lnOTZxa3ljZnFsMUFzLTZnVDVmQjhrNnfSAe8BQVVfeXFMTUNnRmYxYXdrZWJ0Ri1MaXMwampMSkhtMXRCcnlyeUEzVFJST0tFdVNWbEdIWEYtcktfOFBMekMzblVZZHdZWHFrM2dvVzRmNF9uY1BFTGpicjVYWlNxSTBvNU1GQjIxS3p6d1Q5M0JXYVVvSF9ISFdfQk0yallFUTdPOFdTT2tRUEdZcUVOR1ZfNEF5ZFFaQzV4YWJNVVA4Z2NwNHMtUWRwbC1FUnFtN1ZCSFE4MHBHLWhvNXVhLUh4Y1ZwSURhSG5lSS1rMlI1Y0dudklhY19KcGtXQWJSeEJRUUtCdkFoQkNfUDZ3U2c?oc=5",
+   "kaynakAdi": "Özgür Kocaeli",
+   "tarih": "2026-12-11T08:19:00Z",
+   "id": "5b6991282f8b",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google Haberler: inşaat ve iş makineleri",
+   "ham_baslik": "2 bin 36 yeni işletme açıldı; 627 işletme kapandı! Kocaeli’de inşaat sektörü açılışta, sağlık kapanışta zirvede!",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "2 bin 36 yeni işletme açıldı; 627 işletme kapandı! Kocaeli’de inşaat sektörü açılışta, sağlık kapanışta zirvede!",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-14T07:36:26Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "insaat",
+   "firma": "",
+   "puan": {
+    "etki": 2,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 5,
+    "karar": "gec",
+    "kilitli": false
+   }
+  },
+  {
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQdGlabEcxVVpRcjkxMHZ0Wm1fckkydzNkSTRlOC1ZbXRGYWxKeW9pNzVMekJDeTROclZBemxHQ2ZXbFRiUWRnenU0Tzc3SldGal8tVEpaN1QxdlByU2NmcldnWXdiVjdCekdETERid1dZUjFud0xtejRMUUp5dkVFYnRNMU0wWVVIQUkyTUlOX0daWnZ2MXFnS3hNMG1QeVpsd21XbUNSdFE?oc=5",
    "kaynakAdi": "Nefes Gazetesi",
    "tarih": "2026-12-11T08:15:00Z",
@@ -6044,6 +6274,14 @@
      "kaynakAdi": "Yahoo Finance Australia",
      "dil": "en",
      "tarih": "2026-12-11T15:07:41Z",
+     "kaynak_listesi": "Google News: construction equipment"
+    },
+    {
+     "baslik": "AB Volvo (publ) (VLVLY) Stock Price, News, Quote & History",
+     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1fNEtQM1FFRWRVeWNEbkVBOEZGdXAyajRidEdWMDBSckprU29vZWx5eWo5Qm0yTExrNU96VmQ1VFpqQ2sxMFBZdU55UlZpaUJmeVVV?oc=5",
+     "kaynakAdi": "Yahoo! Finance Canada",
+     "dil": "en",
+     "tarih": "2026-12-12T06:43:37Z",
      "kaynak_listesi": "Google News: construction equipment"
     }
    ],
