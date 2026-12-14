@@ -1,34 +1,32 @@
 {
- "guncelleme": "2026-12-14T11:34:59Z",
+ "guncelleme": "2026-12-14T11:54:50Z",
  "maddeler": [
   {
-   "metin": "Otomotiv sektöründe yılın ilk 11 ayında üretimin gerilemesi ve kasım ayında iç satışlar ile ihracatın düşmesi kauçuk talebini olumsuz etkilemektedir.",
+   "metin": "Otomotiv sektöründe ocak-kasım döneminde üretim ve ihracat adette gerilemiş, yurt içi satışlar ile otomobil pazarı daralmıştır.",
    "haber_idleri": [
     "5e237ab6bfa4",
     "7acdbb5cd503",
+    "cc54e6c1b26b",
     "d7581d9903d8"
    ]
   },
   {
-   "metin": "Rusya'daki Voronezhsintezkauchuk kimya fabrikasının İHA saldırısına uğraması hammadde tedariği ve maliyetleri açısından risk oluşturmaktadır.",
+   "metin": "Malezya'nın doğal kauçuk üretimi ekim ayında aylık ve yıllık bazda düşüş göstermiştir.",
    "haber_idleri": [
-    "ccad8002a45a",
-    "acb58d036bef"
+    "911bbd44ac7f"
    ]
   },
   {
-   "metin": "Malezya'nın ekim ayındaki doğal kauçuk üretiminin gerilemesi ve Gana'nın kauçuk ihracat yasağı tartışmaları hammadde maliyet artış baskısını güçlendirmektedir.",
+   "metin": "Ukrayna kuvvetleri tarafından Rusya'daki Voronezhsintezkauchuk kimya fabrikasına İHA saldırısı düzenlenmiştir.",
    "haber_idleri": [
-    "911bbd44ac7f",
-    "88ae65111b39"
+    "f5baba508947",
+    "ccad8002a45a"
    ]
   },
   {
-   "metin": "Türkiye'deki otomotiv üreticilerinin yeni model planları ve yatırımları orta vadede iç piyasa kauçuk talebi için destekleyici unsurlar arasındadır.",
+   "metin": "Hükümetin kauçuk ihracat yasağı hakkında tüccarlara danışılmadığı belirtilmiştir.",
    "haber_idleri": [
-    "9d19e20171cd",
-    "2b7ac7104a6d",
-    "74a3359e4b64"
+    "7ab6e08ea976"
    ]
   }
  ]
