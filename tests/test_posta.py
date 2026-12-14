@@ -218,3 +218,13 @@ def test_gonder_hata_asamayi_soyler_sifreyi_soylemez():
             raise AssertionError("hata bekleniyordu")
         except RuntimeError as e:
             assert "giriş" in str(e) and "gizligizligizlig" not in str(e)
+
+
+def test_hizli_giris_baglantisi_yalnizca_parola_varsa():
+    p = {"site_url": "https://ornek.test/"}
+    with mock.patch.dict("os.environ", {"KG_MUDUR_PAROLA": ""}):
+        assert posta.site_baglantisi(p) == "https://ornek.test/"
+    with mock.patch.dict("os.environ", {"KG_MUDUR_PAROLA": "Gizli+Parola/9"}):
+        b = posta.site_baglantisi(p)
+        assert b == "https://ornek.test/#giris=Gizli%2BParola%2F9"
+        assert "lisanslı fiyatlar açık" in posta._sarmal("K", "", b)

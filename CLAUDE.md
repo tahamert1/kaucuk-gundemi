@@ -72,7 +72,9 @@ python -m http.server                            # site: http://localhost:8000 (
 - Bu sözleşme `tests/test_ana.py::test_veri_sozlesmesi_site_alanlari` ile denetlenir; alan eklersen teste de ekle.
 - `site_ayar.json`: `{ana_gostergeler: [kod], ozel_var, ozel_fiyatlar: [{kod, ad, birim, siklik, aciklama}], sektorler{kod: ad}, rakipler: [{firma, grup, web_sitesi}]}` (değer içermez).
 - Haftalık Excel (CSV, tarayıcıda üretilir): maliyet etkisi (TL/kg) ve aksiyon sütunları boş gelir; şirket içi bilgi siteye/depoya yazılmaz.
-- `ozel/fiyatlar.json` (data/ dışında, elle güncellenir): şifreli zarf `{surum, kdf, tur, tuz, iv, veri, guncelleme}`.
+- `ozel/fiyatlar.json` (data/ dışında, elle güncellenir): şifreli zarf surum 2 `{surum, kdf, tur, anahtarlar[{ad(sahip|mudur), tuz, iv, sarili}], iv, veri, guncelleme}`
+  (rastgele ana anahtar her parola için ayrı sarılı; surum 1 `{tuz, iv, veri}` hâlâ okunur). Müdür parolası `KG_MUDUR_PAROLA` (Secrets):
+  maildeki bağlantıya `#giris=` olarak girer, site okuyup adresten siler. Loga/issue'ya asla yazma.
   Çözülünce `{guncelleme, seriler: [{kod, ad, birim, siklik, aciklama, seri[[tarih,deger]]}]}`. Biçim `kg/ozel.py` ile `assets/ortak.js` arasında aynı kalmalı.
 - `gorulen.json`, `uyari_durumu.json`, `posta_durumu.json` (yalnızca anahtar/tarih): iç kullanım, yayınlanmaz.
 

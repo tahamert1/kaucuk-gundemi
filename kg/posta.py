@@ -16,6 +16,7 @@ import smtplib
 import ssl
 from datetime import timedelta
 from email.message import EmailMessage
+from urllib.parse import quote
 
 from kg import ortak
 from kg.kontrol import _sayi, gostergeler
@@ -166,8 +167,17 @@ def _haber_metin(h: dict) -> str:
     return satir + (f"\n  {not_}" if not_ else "")
 
 
+def site_baglantisi(p: dict) -> str:
+    """Site adresi; KG_MUDUR_PAROLA (Secrets) varsa hızlı giriş: "#giris=..." ile açılınca lisanslı fiyatlar kilitsiz gelir.
+    "#" sonrası sunucuya gitmez, site okuyunca adres çubuğundan siler. Bu bağlantı yalnızca maile girer, loga asla."""
+    site = p.get("site_url", "")
+    parola = os.getenv("KG_MUDUR_PAROLA", "").strip()
+    return f"{site}#giris={quote(parola, safe='')}" if site and parola else site
+
+
 def _sarmal(baslik: str, govde: str, site: str) -> str:
-    alt = (f"<p style='margin-top:24px'><a href='{html.escape(site)}' style='color:#14532d'>Kauçuk Gündemi'ni aç →</a></p>"
+    yazi = "Kauçuk Gündemi'ni aç (lisanslı fiyatlar açık)" if "#giris=" in site else "Kauçuk Gündemi'ni aç"
+    alt = (f"<p style='margin-top:24px'><a href='{html.escape(site)}' style='color:#14532d'>{yazi} →</a></p>"
            if site else "")
     return ("<!DOCTYPE html><html lang='tr'><body style='margin:0;background:#f4f6f5'>"
             "<div style='max-width:680px;margin:0 auto;padding:20px;font-family:Arial,Helvetica,sans-serif;"
@@ -223,8 +233,8 @@ def ozet_hazirla(p: dict, veri: dict, ozel_veri: dict | None, durum: dict,
                  + "".join(f"<li>{html.escape(x)}</li>" for x in enf) + "</ul>")
         m += ["ENFLASYON (YENİ VERİ)", *[f"- {x}" for x in enf], ""]
     if p.get("site_url"):
-        m.append(f"Site: {p['site_url']}")
-    return konu, "\n".join(m), _sarmal(konu, "".join(h), p.get("site_url", "")), a1 | a2
+        m.append(f"Site: {site_baglantisi(p)}")
+    return konu, "\n".join(m), _sarmal(konu, "".join(h), site_baglantisi(p)), a1 | a2
 
 
 def anlik_hazirla(p: dict, fiyatlar: list[str], haberler: list[dict]) -> tuple[str, str, str]:
@@ -244,8 +254,8 @@ def anlik_hazirla(p: dict, fiyatlar: list[str], haberler: list[dict]) -> tuple[s
                  + "".join(_haber_html(x) for x in haberler) + "</ul>")
         m += [*[_haber_metin(x) for x in haberler], ""]
     if p.get("site_url"):
-        m.append(f"Site: {p['site_url']}")
-    return konu, "\n".join(m), _sarmal(konu, "".join(h), p.get("site_url", ""))
+        m.append(f"Site: {site_baglantisi(p)}")
+    return konu, "\n".join(m), _sarmal(konu, "".join(h), site_baglantisi(p))
 
 
 # ------------------------------------------------------------------ gönderim

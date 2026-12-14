@@ -258,6 +258,11 @@ ve sana **e-posta** gelir. Örnek: USD/TRY bir bültende %1,5'ten fazla değişt
 3. İlk akşam maili müdürün gereksiz (spam) klasörüne düşebilir; "spam değil" işaretlenmeli.
 4. Göndermeden görünümü denemek için: `python scripts/posta.py --onizle /tmp/ozet.html` (dosyayı tarayıcıda aç).
 5. Gerçek gönderimi denemek için: GitHub > **Actions > Haberleri güncelle > Run workflow** > "Akşam özetini hemen [Deneme] olarak gönder" kutusunu işaretle.
+6. **Müdüre ayrı parola ve hızlı giriş:** `python scripts/fiyat_guncelle.py --mudur-parolasi` müdür için rastgele bir parola üretir
+   (ekrana yazmaz), şifreli fiyat dosyasına ikinci bir kilit olarak ekler, Anahtar Zinciri'ne (`kaucuk-gundemi-mudur`) ve
+   GitHub Secrets'a (`KG_MUDUR_PAROLA`) kaydeder. Sonra `ozel/fiyatlar.json`'u gönderin. Maillerdeki site bağlantısı artık
+   `#giris=...` içerir: tıklayınca lisanslı fiyatlar parola sorulmadan açılır (bağlantının `#` sonrası sunucuya gitmez, site
+   adres çubuğundan siler). Mail iletilirse alan kişi de görür. İptal: `--mudur-kaldir` (sizin parolanız etkilenmez).
 
 Durdurmak için `kaynaklar.yaml` > `posta` > `aktif: false`. Uygulama şifresi iptal edilirse iki başarısız denemeden sonra
 "Sorun kontrolü" kırmızı biter.

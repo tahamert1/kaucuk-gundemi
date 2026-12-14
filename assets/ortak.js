@@ -273,25 +273,58 @@ async function zarfiCoz(anahtar) {
   return JSON.parse(new TextDecoder().decode(duz));
 }
 
+// Zarfın kimliği: yeniden şifrelenince değişir (hatırlanan anahtar o zaman geçersiz sayılır).
+const zarfKimlik = z => z.surum >= 2 ? z.iv : z.tuz;
+
+async function parolaAnahtari(parola, tuz, tur, kullanim) {
+  const temel = await crypto.subtle.importKey("raw", new TextEncoder().encode(parola), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: b64(tuz), iterations: Number(tur) },
+    temel, { name: "AES-GCM", length: 256 }, true, kullanim);
+}
+
+// surum 2: ana anahtar her parola için ayrı yuvada sarılı (sahip, müdür). surum 1: parolanın anahtarı veriyi doğrudan açar.
+async function anaAnahtar(z, parola) {
+  if (!(z.surum >= 2)) return parolaAnahtari(parola, z.tuz, z.tur, ["decrypt"]);
+  for (const y of z.anahtarlar || []) {
+    try {
+      const k = await parolaAnahtari(parola, y.tuz, z.tur, ["decrypt"]);
+      const ham = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(y.iv) }, k, b64(y.sarili));
+      return crypto.subtle.importKey("raw", ham, "AES-GCM", true, ["decrypt"]);
+    } catch (_) { /* bu yuva değil */ }
+  }
+  throw new Error("Parola yanlış");
+}
+
 // Parolayla aç. Başarılıysa anahtar bu sekme kapanana kadar hatırlanır (parolanın kendisi saklanmaz).
 async function kilidiAc(parola) {
   const z = KILIT.zarf;
   if (!z || !crypto.subtle) throw new Error("Şifreli veri yok ya da tarayıcı desteklemiyor");
-  const temel = await crypto.subtle.importKey("raw", new TextEncoder().encode(parola), "PBKDF2", false, ["deriveKey"]);
-  const anahtar = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: b64(z.tuz), iterations: Number(z.tur) },
-    temel, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
+  const anahtar = await anaAnahtar(z, parola);
   KILIT.veri = await zarfiCoz(anahtar);            // yanlış parolada hata fırlatır
   try {
     const ham = new Uint8Array(await crypto.subtle.exportKey("raw", anahtar));
-    sessionStorage.setItem("kg_ozel_anahtar", JSON.stringify({ tuz: z.tuz, k: btoa(String.fromCharCode(...ham)) }));
+    sessionStorage.setItem("kg_ozel_anahtar", JSON.stringify({ kimlik: zarfKimlik(z), k: btoa(String.fromCharCode(...ham)) }));
   } catch (_) { /* depolama kapalı olabilir */ }
   return KILIT.veri;
 }
 
+// Hızlı giriş: e-postadaki bağlantı "...#giris=PAROLA" ile gelir. "#" sonrası sunucuya gönderilmez; okunur okunmaz
+// adres çubuğundan ve tarayıcı geçmişinden silinir, sonra normal parola gibi kullanılır.
+function hizliGirisParolasi() {
+  const m = /(?:^#|&)giris=([^&]+)/.exec(location.hash || "");
+  if (!m) return "";
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (_) { location.hash = ""; }
+  try { return decodeURIComponent(m[1]); } catch (_) { return ""; }
+}
+
 async function kayitliAnahtarlaAc() {
+  const hizli = hizliGirisParolasi();
+  if (hizli && KILIT.zarf) {
+    try { return await kilidiAc(hizli); } catch (_) { /* bağlantıdaki parola eski olabilir: normal akışa dön */ }
+  }
   try {
     const kayit = JSON.parse(sessionStorage.getItem("kg_ozel_anahtar") || "null");
-    if (!kayit || !KILIT.zarf || kayit.tuz !== KILIT.zarf.tuz) return null;   // dosya yeniden şifrelendiyse parola tekrar sorulur
+    if (!kayit || !KILIT.zarf || kayit.kimlik !== zarfKimlik(KILIT.zarf)) return null;   // dosya yeniden şifrelendiyse parola tekrar sorulur
     const anahtar = await crypto.subtle.importKey("raw", b64(kayit.k), "AES-GCM", false, ["decrypt"]);
     KILIT.veri = await zarfiCoz(anahtar);
     return KILIT.veri;

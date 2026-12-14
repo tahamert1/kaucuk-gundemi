@@ -3,8 +3,10 @@
 Bu fiyatlar abonelikle gelen lisanslı verilerdir; depo ve site herkese açık olduğu için yalnızca ŞİFRELİ olarak
 saklanır (`ozel/fiyatlar.json`). Site, parola girilince tarayıcıda çözer (WebCrypto). Excel'in kendisi depoya girmez.
 
-Şifre biçimi (tarayıcıdaki assets/ortak.js ile aynı olmalı):
-  PBKDF2-HMAC-SHA256 (TUR tekrar, 16 bayt tuz) -> 256 bit anahtar -> AES-GCM (12 bayt iv). Hepsi base64.
+Şifre biçimi (tarayıcıdaki assets/ortak.js ile aynı olmalı), surum 2:
+  Veri rastgele 256 bit ana anahtarla AES-GCM (12 bayt iv). Ana anahtar her parola için ayrı bir yuvada saklanır:
+  PBKDF2-HMAC-SHA256 (TUR tekrar, yuvanın 16 bayt tuzu) -> 256 bit anahtar -> AES-GCM ile sarılmış ana anahtar.
+  Böylece sahip ve müdür ayrı parolalarla aynı veriyi açar. Hepsi base64. surum 1 (tek parola) hâlâ okunur.
 """
 from __future__ import annotations
 
@@ -31,21 +33,65 @@ def _anahtar(parola: str, tuz: bytes, tur: int = TUR) -> bytes:
     return hashlib.pbkdf2_hmac("sha256", parola.encode("utf-8"), tuz, tur, dklen=32)
 
 
-def sifrele(veri: dict, parola: str) -> dict:
+def _b64(b: bytes) -> str:
+    return base64.b64encode(b).decode("ascii")
+
+
+def _sifrele_v1(veri: dict, parola: str) -> dict:
+    """Eski biçim (surum 1): parolanın anahtarı veriyi doğrudan şifreler. Yalnızca geriye uyumluluk testi için."""
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
     tuz, iv = os.urandom(16), os.urandom(12)
     metin = json.dumps(veri, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-    sifreli = AESGCM(_anahtar(parola, tuz)).encrypt(iv, metin, None)
-    b64 = lambda b: base64.b64encode(b).decode("ascii")  # noqa: E731
-    return {"surum": 1, "kdf": "PBKDF2-SHA256", "tur": TUR, "tuz": b64(tuz), "iv": b64(iv), "veri": b64(sifreli),
-            "guncelleme": veri.get("guncelleme", "")}
+    return {"surum": 1, "kdf": "PBKDF2-SHA256", "tur": TUR, "tuz": _b64(tuz), "iv": _b64(iv),
+            "veri": _b64(AESGCM(_anahtar(parola, tuz)).encrypt(iv, metin, None)), "guncelleme": veri.get("guncelleme", "")}
+
+
+def _sar(ana: bytes, parola: str, ad: str) -> dict:
+    """Rastgele ana anahtarı bir parolayla sarar (her parola ayrı bir "anahtar yuvası")."""
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    tuz, iv = os.urandom(16), os.urandom(12)
+    return {"ad": ad, "tuz": _b64(tuz), "iv": _b64(iv), "sarili": _b64(AESGCM(_anahtar(parola, tuz)).encrypt(iv, ana, None))}
+
+
+def _ac(zarf: dict, parola: str) -> tuple[bytes, str | None]:
+    """Parolanın açtığı anahtarı ve yuvanın adını döner. surum 1'de yuva yoktur (ad None).
+    Hiçbir yuva açılmazsa cryptography.exceptions.InvalidTag yükselir."""
+    from cryptography.exceptions import InvalidTag
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    tur = int(zarf.get("tur", TUR))
+    if int(zarf.get("surum", 1)) < 2:
+        return _anahtar(parola, base64.b64decode(zarf["tuz"]), tur), None
+    for yuva in zarf.get("anahtarlar", []):
+        try:
+            k = _anahtar(parola, base64.b64decode(yuva["tuz"]), tur)
+            return AESGCM(k).decrypt(base64.b64decode(yuva["iv"]), base64.b64decode(yuva["sarili"]), None), yuva["ad"]
+        except InvalidTag:
+            continue
+    raise InvalidTag()
+
+
+def sifrele(veri: dict, parola: str, onceki: dict | None = None) -> dict:
+    """surum 2: veri rastgele bir ana anahtarla şifrelenir; ana anahtar her parola için ayrı sarılır (sahip, müdür...).
+    `onceki` verilirse (ve parola onu açıyorsa) ana anahtar ve diğer parolaların yuvaları korunur."""
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    ana, yuvalar = None, None
+    if onceki and int(onceki.get("surum", 1)) >= 2:
+        ana, _ = _ac(onceki, parola)
+        yuvalar = onceki["anahtarlar"]
+    if ana is None:
+        ana = AESGCM.generate_key(bit_length=256)
+        yuvalar = [_sar(ana, parola, "sahip")]
+    iv = os.urandom(12)
+    metin = json.dumps(veri, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return {"surum": 2, "kdf": "PBKDF2-SHA256", "tur": TUR, "anahtarlar": yuvalar, "iv": _b64(iv),
+            "veri": _b64(AESGCM(ana).encrypt(iv, metin, None)), "guncelleme": veri.get("guncelleme", "")}
 
 
 def coz(zarf: dict, parola: str) -> dict:
     """Yanlış parolada cryptography.exceptions.InvalidTag yükselir."""
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-    tuz, iv, veri = (base64.b64decode(zarf[k]) for k in ("tuz", "iv", "veri"))
-    metin = AESGCM(_anahtar(parola, tuz, int(zarf.get("tur", TUR)))).decrypt(iv, veri, None)
+    ana, _ = _ac(zarf, parola)
+    metin = AESGCM(ana).decrypt(base64.b64decode(zarf["iv"]), base64.b64decode(zarf["veri"]), None)
     return json.loads(metin.decode("utf-8"))
 
 
@@ -163,16 +209,60 @@ def birlestir(eski: dict | None, yeni: dict[str, list[list]], tanimlar: list[dic
     return {"guncelleme": iso(ortak.SIMDI), "seriler": seriler, "tablolar": list(tablo.values())}
 
 
+def _zarf_oku() -> dict:
+    p = ortak.KOK / DOSYA
+    if not p.exists():
+        raise ValueError("Şifreli dosya yok")
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def _zarf_yaz(zarf: dict) -> None:
+    p = ortak.KOK / DOSYA
+    p.parent.mkdir(exist_ok=True)
+    p.write_text(json.dumps(zarf, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def _surum2(parola: str) -> tuple[dict, bytes, str]:
+    """Dosyayı (gerekirse surum 2'ye çevirip) açar: (zarf, ana anahtar, parolanın yuva adı)."""
+    onceki = _zarf_oku()
+    veri = coz(onceki, parola)                 # yanlış parolada InvalidTag
+    zarf = onceki if int(onceki.get("surum", 1)) >= 2 else sifrele(veri, parola)
+    ana, ad = _ac(zarf, parola)
+    return zarf, ana, ad
+
+
 def parola_degistir(eski_parola: str, yeni_parola: str) -> int:
-    """Geçmişi koruyarak şifreli dosyayı yeni parolayla yeniden şifreler. Dönüş: seri sayısı."""
+    """Eski parolanın yuvasını yeni parolayla değiştirir; veri ve diğer parolalar (ör. müdür) aynı kalır. Dönüş: seri sayısı."""
     if len(yeni_parola) < EN_KISA_PAROLA:
         raise ValueError(f"Yeni parola en az {EN_KISA_PAROLA} karakter olmalı")
-    veri = oku_sifreli(eski_parola)          # yanlış eski parolada InvalidTag
-    if veri is None:
-        raise ValueError("Şifreli dosya yok")
-    p = ortak.KOK / DOSYA
-    p.write_text(json.dumps(sifrele(veri, yeni_parola), ensure_ascii=False, indent=1), encoding="utf-8")
-    return len(veri.get("seriler", []))
+    zarf, ana, ad = _surum2(eski_parola)
+    zarf["anahtarlar"] = [_sar(ana, yeni_parola, ad) if y["ad"] == ad else y for y in zarf["anahtarlar"]]
+    _zarf_yaz(zarf)
+    return len(coz(zarf, yeni_parola).get("seriler", []))
+
+
+def parola_ekle(sahip_parola: str, yeni_parola: str, ad: str) -> None:
+    """Aynı veriyi açan ikinci bir parola ekler (aynı adlı yuva varsa yenisiyle değişir). Sahip parolası gerekir."""
+    if len(yeni_parola) < EN_KISA_PAROLA:
+        raise ValueError(f"Yeni parola en az {EN_KISA_PAROLA} karakter olmalı")
+    zarf, ana, kendi = _surum2(sahip_parola)
+    if ad == kendi:
+        raise ValueError(f"'{ad}' bu parolanın kendi yuvası; değiştirmek için --parola-degistir kullanın")
+    zarf["anahtarlar"] = [y for y in zarf["anahtarlar"] if y["ad"] != ad] + [_sar(ana, yeni_parola, ad)]
+    _zarf_yaz(zarf)
+
+
+def parola_kaldir(sahip_parola: str, ad: str) -> None:
+    """Bir parolanın (ör. müdür) erişimini kaldırır. Veri yeni bir ana anahtarla baştan şifrelenir (eski anahtar tarayıcıda
+    hatırlanmış olsa bile işe yaramaz); bu yüzden sahibinkinden başka tüm ek parolalar da düşer, gerekirse yeniden eklenir."""
+    zarf, _, kendi = _surum2(sahip_parola)
+    if ad == kendi:
+        raise ValueError("Kendi parolanızın yuvası kaldırılamaz")
+    if ad not in [y["ad"] for y in zarf["anahtarlar"]]:
+        raise ValueError(f"'{ad}' adlı parola yok")
+    yeni = sifrele(coz(zarf, sahip_parola), sahip_parola)
+    yeni["anahtarlar"][0]["ad"] = kendi
+    _zarf_yaz(yeni)
 
 
 def _eski_veri(parola: str) -> dict | None:
@@ -187,8 +277,8 @@ def _eski_veri(parola: str) -> dict | None:
 
 def _yaz(veri: dict, parola: str, yeni: dict[str, list[list]]) -> dict:
     p = ortak.KOK / DOSYA
-    p.parent.mkdir(exist_ok=True)
-    p.write_text(json.dumps(sifrele(veri, parola), ensure_ascii=False, indent=1), encoding="utf-8")
+    onceki = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+    _zarf_yaz(sifrele(veri, parola, onceki))      # diğer parolaların (müdür) yuvaları korunur
     ozet = {s["kod"]: {"son_tarih": s["seri"][-1][0], "kayit": len(s["seri"]), "yeni": len(yeni.get(s["kod"], []))}
             for s in veri["seriler"]}
     ozet.update({t["kod"]: {"tablo": t.get("ad", t["kod"]), "satir": len(t.get("satirlar", []))} for t in veri.get("tablolar", [])})

@@ -7,6 +7,8 @@ from unittest import mock
 import fixtures_uret
 import pytest
 
+from cryptography.exceptions import InvalidTag
+
 from kg import ortak, ozel
 
 TANIM = [{"kod": "SICOM", "ad": "SICOM", "birim": "US¢/kg", "sutun": ["SICOM TSR20", "SICOM"]},
@@ -92,3 +94,35 @@ def test_guncelle_json_seri_ve_tablo():
         yol.write_text(json.dumps({"tablolar": [{"kod": "X", "sutunlar": ["a", "b"], "satirlar": [["tek"]]}]}))
         with pytest.raises(ValueError, match="Tablo biçimi"):
             ozel.guncelle_json(yol, TANIM, "parola-123456")
+
+
+def test_ikinci_parola_ekle_guncellemede_korunur_ve_kaldirilir():
+    kok = Path(tempfile.mkdtemp())
+    with mock.patch.object(ortak, "KOK", kok):
+        ozel.guncelle(_excel({"S": [["Tarih", "SICOM"], [46353, 168.5]]}), TANIM, "sahip-parola-1234")
+        ozel.parola_ekle("sahip-parola-1234", "mudur-parola-5678", "mudur")
+        assert ozel.oku_sifreli("mudur-parola-5678")["seriler"][0]["seri"] == [["2026-11-27", 168.5]]
+        # sahip yeni veri yükler: müdür parolası hâlâ açar (müdür parolası gerekmeden)
+        ozel.guncelle(_excel({"S": [["Tarih", "SICOM"], [46354, 169.0]]}), TANIM, "sahip-parola-1234")
+        assert len(ozel.oku_sifreli("mudur-parola-5678")["seriler"][0]["seri"]) == 2
+        zarf = json.loads((kok / ozel.DOSYA).read_text())
+        assert zarf["surum"] == 2 and [a["ad"] for a in zarf["anahtarlar"]] == ["sahip", "mudur"]
+        # sahip parolasını değiştirmek müdürünkini bozmaz
+        ozel.parola_degistir("sahip-parola-1234", "sahip-yeni-9999")
+        assert ozel.oku_sifreli("mudur-parola-5678") and ozel.oku_sifreli("sahip-yeni-9999")
+        ozel.parola_kaldir("sahip-yeni-9999", "mudur")
+        with pytest.raises(InvalidTag):
+            ozel.oku_sifreli("mudur-parola-5678")
+        with pytest.raises(ValueError):
+            ozel.parola_kaldir("sahip-yeni-9999", "sahip")       # sahibin kendi anahtarı kaldırılamaz
+
+
+def test_surum1_zarf_hala_acilir_ve_ekleyince_surum2_olur():
+    kok = Path(tempfile.mkdtemp())
+    (kok / "ozel").mkdir()
+    eski = ozel._sifrele_v1({"guncelleme": "x", "seriler": []}, "sahip-parola-1234")
+    (kok / ozel.DOSYA).write_text(json.dumps(eski))
+    with mock.patch.object(ortak, "KOK", kok):
+        assert ozel.oku_sifreli("sahip-parola-1234")["guncelleme"] == "x"
+        ozel.parola_ekle("sahip-parola-1234", "mudur-parola-5678", "mudur")
+        assert ozel.oku_sifreli("mudur-parola-5678")["guncelleme"] == "x"
