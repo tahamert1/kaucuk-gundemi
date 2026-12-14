@@ -1,6 +1,40 @@
 {
- "guncelleme": "2026-12-14T07:42:42Z",
+ "guncelleme": "2026-12-14T07:55:53Z",
  "haberler": [
+  {
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPT3hQaV9HQlNfSHJmVUZTcTZCa0ljbmx6NHpfQ1NaZFMtNEdLN1hsWWlLcTF4TUxzb0dKd0RNMTY1SXlPV0d4TVVnRmRlQ1UyS3Z4V0hZc0UyUlJsOHVrVEFOWl9FS1hnbk1vSWVOc3F0a1Noc3lkUzFBb1hjeHV1dU5kblR1TC10d205eFk3UmlwbjlBSjc4YlE0RzFkSF9NZ0Y0NlJwVWoxYmtjenYw?oc=5",
+   "kaynakAdi": "TradingView",
+   "tarih": "2026-12-14T07:37:00Z",
+   "id": "49524864486c",
+   "dil": "en",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google News: natural rubber",
+   "ham_baslik": "Asian physical rubber prices - December 14",
+   "ham_metin": "",
+   "kategori": "dogal",
+   "baslik": "Asian physical rubber prices - December 14",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-14T07:55:53Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "hammadde",
+   "firma": "",
+   "puan": {
+    "etki": 1,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 4,
+    "karar": "gec",
+    "kilitli": false
+   }
+  },
   {
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQcEhCU3VKb0NhMTNUZWtJaFNMc0h6eS1hdFFhbkpYWWE5OTBYRkgwTHFwSDVaQ1dIeFkzMk81WXBuTWxrbzFFcTdYY2w1VXJDbEtZYTJGVU50V0dxWUFlcGVQM3N5RTBadlhHWC1qck9PU0NLV291R0FkM095N1Q0ejIyeDdCdExJNzM5b29fNkh1MlE5aFJ2YTVSZzdjajdqUnQ4QUdwNUdXdDlV?oc=5",
    "kaynakAdi": "Kocaeli TV",
@@ -94,6 +128,40 @@
    "izleme": [],
    "benzerler": [],
    "sektor": "lastik",
+   "firma": "",
+   "puan": {
+    "etki": 2,
+    "olcek": 1,
+    "zaman": 1,
+    "kesinlik": 1,
+    "toplam": 5,
+    "karar": "gec",
+    "kilitli": false
+   }
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQVTAyQU9zOUdDbUJYMjl1cnFpRTYwaTdHM1BHeEkxVFphb0k5bG9RamxGSVh0REYzcHhtV0xQaHFwbEw4d2d2Y0FWMEpNRmhBVGhQYTBuNmFNSy0wOFRhYXRrb0plMFc0Z2k0V1kzdVUxOU1WazFnQ2dFdUt1bVZJTC1mV20tU3p3LVJmWDhRMGhaU0phb3RORUhLaVBPZ9IBrgFBVV95cUxNVXV0b0xvaVV5dkJIbVk2eXhza1BmY2RJYTV1UkxjRXpxbkhHTElVSVo2ck1LVUlYOWwzelBST0ZTUmFoTUphQlRPY1ZseVlQTGJ4TndCMXZhT05SQ3RrektZSkZEQVV6LXJrQ2FsWkxOU21CZnlGMFF6ZF9TbmJ3UnEtSXdCYTk2Y2FvTFVwN3RZWnczei1UeDYyQzFkb1haOVRjNEVjTlo5UG83Rmc?oc=5",
+   "kaynakAdi": "Loji Port",
+   "tarih": "2026-12-14T07:10:13Z",
+   "id": "a1ca2c5ca301",
+   "dil": "tr",
+   "kaynakTuru": "haber",
+   "kaynak_listesi": "Google Haberler: otomotiv sektörü (OSD, OİB)",
+   "ham_baslik": "Otomobil Frene Bastı, Ticari Araç İhracat ve Üretimi Sırtladı",
+   "ham_metin": "",
+   "kategori": "musteri",
+   "baslik": "Otomobil Frene Bastı, Ticari Araç İhracat ve Üretimi Sırtladı",
+   "baslik_ozgun": "",
+   "ozet": "",
+   "yon": "belirsiz",
+   "etki": "",
+   "etki_notu": "",
+   "ai": false,
+   "eklendi": "2026-12-14T07:55:53Z",
+   "manuel": false,
+   "izleme": [],
+   "benzerler": [],
+   "sektor": "otomotiv",
    "firma": "",
    "puan": {
     "etki": 2,
@@ -612,6 +680,14 @@
      "kaynakAdi": "Forbes Türkiye",
      "dil": "tr",
      "tarih": "2026-12-14T07:28:00Z",
+     "kaynak_listesi": "Google Haberler: otomotiv sektörü (OSD, OİB)"
+    },
+    {
+     "baslik": "OSD açıkladı: Otomotiv üretimi kasım ayında geriledi",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQLWs4Qktzd2dFZ0lJMFJIT0JSUW4yZklDYkZVWDROcTVMMnZVWDdURzFhWThveUI1X2F4X3h5V3V0UGpERl9mOWxESV9NQS03Zjh5ZGNGU29ndkFDWVFGaV9vXzhwaTVGUnk3ZHVtVmkxb1V4cVhSUjJneG1IWTlkQ2Q4cXpEdmdUWGZ6NFNnbFhfMzRMdWxVTlBsb1BaZlE?oc=5",
+     "kaynakAdi": "Ekonomim",
+     "dil": "tr",
+     "tarih": "2026-12-14T05:01:00Z",
      "kaynak_listesi": "Google Haberler: otomotiv sektörü (OSD, OİB)"
     }
    ],
