@@ -567,10 +567,8 @@ uyarilar:
     DCOILBRENTEU: 4
     TSR20: 5
     RSS3: 5
-    SICOM: 3
-    ICIS_BDE: 5
-    ICIS_STY: 5
-    PLATTS: 5
+    # Lisanslı fiyatlar (SICOM, ICIS, PLATTS) için eşik yok: elle güncellenince artış/düşüş uyarısı gitmez,
+    # yeni değerler o günün akşam özetine "Lisanslı fiyatlar: yeni değerler" olarak eklenir (kullanıcı kararı, 15.12.2026).
   eskime_gun:            # aylık seriler: ayın verisi bir sonraki ayın ilk haftalarında gelir
     SICOM: 45
     ICIS_BDE: 45

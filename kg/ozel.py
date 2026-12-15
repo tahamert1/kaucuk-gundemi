@@ -198,12 +198,14 @@ def birlestir(eski: dict | None, yeni: dict[str, list[list]], tanimlar: list[dic
     seriler = []
     for t in tanimlar:
         d = {tarih: v for tarih, v in eski_seri.get(t["kod"], [])}
+        # bu güncellemede eklenen ya da değeri değişen tarihler: akşam mailinde "yeni değerler" olarak gider
+        degisen = sorted(tarih for tarih, v in yeni.get(t["kod"], []) if tarih not in d or abs(d[tarih] - v) > 1e-9)
         d.update({tarih: v for tarih, v in yeni.get(t["kod"], [])})
         if not d:
             continue
         seriler.append({"kod": t["kod"], "ad": t.get("ad", t["kod"]), "birim": t.get("birim", ""),
                         "siklik": t.get("siklik", "günlük"), "aciklama": t.get("aciklama", ""),
-                        "seri": sorted([k, v] for k, v in d.items())[-1000:]})
+                        "seri": sorted([k, v] for k, v in d.items())[-1000:], "degisen": degisen})
     tablo = {t["kod"]: t for t in (eski or {}).get("tablolar", [])}
     tablo.update({t["kod"]: t for t in tablolar or []})
     return {"guncelleme": iso(ortak.SIMDI), "seriler": seriler, "tablolar": list(tablo.values())}

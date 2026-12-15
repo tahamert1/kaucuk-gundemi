@@ -60,6 +60,8 @@ def test_guncelle_eski_gecmisle_birlestirir_ve_excel_depoya_girmez():
             ozel.guncelle(_excel({"S": [["Tarih", "Başka"], [46356, 1]]}), TANIM, "parola-123456")
     sicom = next(s for s in veri["seriler"] if s["kod"] == "SICOM")["seri"]
     assert sicom == [["2026-11-27", 168.5], ["2026-11-28", 169.4], ["2026-11-30", 170.0]]  # aynı tarihte yeni değer geçerli
+    s = {x["kod"]: x for x in veri["seriler"]}
+    assert s["SICOM"]["degisen"] == ["2026-11-28", "2026-11-30"] and s["PLATTS"]["degisen"] == ["2026-11-30"]  # akşam maili için
     assert ozet["PLATTS"]["kayit"] == 1 and [p.name for p in (kok / "ozel").iterdir()] == ["fiyatlar.json"]
 
 

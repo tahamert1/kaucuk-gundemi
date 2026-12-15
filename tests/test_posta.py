@@ -40,9 +40,11 @@ def _veri(usd_son=51.0, brent_son=92.0):
     }
 
 
-OZEL = {"seriler": [{"kod": "SICOM", "ad": "SICOM TSR20", "birim": "¢/kg",
-                     "seri": [["2026-10-31", 170.0], ["2026-11-30", 175.0]]},            # +%2,9
-                    {"kod": "PLATTS", "ad": "Platts", "birim": "$/t", "seri": [["2026-10-31", 100.0], ["2026-11-30", 100.5]]}]}
+OZEL = {"guncelleme": "2026-12-14T10:00:00Z",
+        "seriler": [{"kod": "SICOM", "ad": "SICOM TSR20", "birim": "¢/kg", "siklik": "aylık",
+                     "seri": [["2026-10-01", 170.0], ["2026-11-01", 175.0]], "degisen": ["2026-11-01"]},   # +%2,9
+                    {"kod": "PLATTS", "ad": "Platts", "birim": "$/t", "siklik": "aylık",
+                     "seri": [["2026-09-01", 90.0], ["2026-10-01", 100.0]], "degisen": []}]}            # bu güncellemede yok
 
 
 def _kur(veri_klasoru: Path, veri: dict):
@@ -60,10 +62,12 @@ def test_aksam_ozeti_icerigi():
     assert "Haber 4" not in metin and "Haber 5" not in metin             # eski ve Kritik olmayan girmez
     assert "USD/TRY: 51,0000" in metin and "%+2,00" in metin and "EUR/TRY" in metin
     assert "Brent petrol: 92,00" in metin
-    assert "SICOM TSR20: 175,00" in metin and "Platts" not in metin      # lisanslı: %1 altı listelenmez
+    assert "LİSANSLI FİYATLAR: YENİ DEĞERLER" in metin and "Lisanslı fiyatlar: yeni değerler" in govde
+    assert "SICOM TSR20 Kasım 2026: 175,00 ¢/kg (%+2,94)" in metin      # eşik yok, yalnızca yeni/değişen değerler
+    assert "Platts" not in metin and "Büyük fiyat hareketi" not in govde
     assert "TSR20: 2,10" in metin                                       # yeni aylık veri, %5
     assert "TÜFE Kasım 2026: yıllık %30,08" in metin and "(YZ)" in govde
-    assert "ozet:SICOM:2026-11-30" in anahtarlar and "ozet:ENF:TUFE:2026-11" in anahtarlar
+    assert "ozet:ozel:2026-12-14T10:00:00Z" in anahtarlar and "ozet:ENF:TUFE:2026-11" in anahtarlar
     # ikinci gün aynı aylık veri ve enflasyon tekrar listelenmez
     with mock.patch.object(ortak, "SIMDI", AKSAM):
         _, metin2, _, _ = posta.ozet_hazirla(p, _veri(), OZEL, {"gonderilen": {a: "x" for a in anahtarlar}})
@@ -228,3 +232,13 @@ def test_hizli_giris_baglantisi_yalnizca_parola_varsa():
         b = posta.site_baglantisi(p)
         assert b == "https://ornek.test/#giris=Gizli%2BParola%2F9"
         assert "lisanslı fiyatlar açık" in posta._sarmal("K", "", b)
+
+
+def test_lisansli_kucuk_degisim_de_yeni_deger_olarak_gider_eski_dosyada_bolum_yok():
+    kucuk = {"guncelleme": "g1", "seriler": [{"kod": "PLATTS", "ad": "Platts", "birim": "$/t", "siklik": "aylık",
+                                             "seri": [["2026-10-01", 100.0], ["2026-11-01", 100.2]], "degisen": ["2026-11-01"]}]}
+    satir, anahtar = posta.lisansli_yeni_degerler(kucuk, {})
+    assert [(x["donem"], x["deger"], x["degisim"]) for x in satir] == [("Kasım 2026", "100,20", "%+0,20")] and anahtar == {"ozet:ozel:g1"}
+    assert posta.lisansli_yeni_degerler(kucuk, {"gonderilen": {"ozet:ozel:g1": "x"}}) == ([], set())
+    eski = {"guncelleme": "g0", "seriler": [{"kod": "PLATTS", "seri": [["2026-10-01", 100.0]]}]}   # degisen alanı yok
+    assert posta.lisansli_yeni_degerler(eski, {}) == ([], set())

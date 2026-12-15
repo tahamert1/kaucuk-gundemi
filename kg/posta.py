@@ -64,8 +64,8 @@ def _yuzde(d: float | None) -> str:
 def fiyat_satirlari(p: dict, kurlar: dict, emtia: dict, ozel_veri: dict | None, durum: dict) -> tuple[list[dict], set[str]]:
     """Akşam özetinin fiyat tablosu. Dönüş: (satırlar, raporlanan anahtarlar).
 
-    Kurlar ve Brent her gün listelenir (eşik aşan vurgulu). Aylık hammaddeler ve lisanslı seriler yalnızca yeni veri
-    geldiğinde ve değişim `diger` eşiğini aşınca listelenir.
+    Kurlar ve Brent her gün listelenir (eşik aşan vurgulu). Aylık hammaddeler yalnızca yeni veri geldiğinde ve değişim
+    `diger` eşiğini aşınca listelenir. Lisanslı seriler burada değil, `lisansli_yeni_degerler` ile ayrı bölümde.
     """
     g = gostergeler(kurlar, emtia, ozel_veri)
     kur_kodlari = [x["kod"] for x in (kurlar or {}).get("kurlar", [])]
@@ -79,7 +79,7 @@ def fiyat_satirlari(p: dict, kurlar: dict, emtia: dict, ozel_veri: dict | None, 
         satirlar.append({"ad": x["ad"], "birim": x["birim"], "tarih": d[2], "deger": _sayi(d[3], x["ondalik"]),
                          "degisim": _yuzde(d[4]), "vurgu": d[4] is not None and abs(d[4]) >= esik, "lisansli": False})
     for kod, x in g.items():
-        if kod in kur_kodlari or kod == BRENT:
+        if kod in kur_kodlari or kod == BRENT or x["lisansli"]:
             continue
         d = _degisim(x["seri"])
         anahtar = f"ozet:{kod}:{d[2] if d else ''}"
@@ -89,6 +89,27 @@ def fiyat_satirlari(p: dict, kurlar: dict, emtia: dict, ozel_veri: dict | None, 
         satirlar.append({"ad": x["ad"], "birim": x["birim"], "tarih": d[2], "deger": _sayi(d[3], x["ondalik"]),
                          "degisim": _yuzde(d[4]), "vurgu": True, "lisansli": x["lisansli"]})
     return satirlar, anahtarlar
+
+
+def lisansli_yeni_degerler(ozel_veri: dict | None, durum: dict) -> tuple[list[dict], set[str]]:
+    """Lisanslı fiyat dosyası elle güncellendiyse (fiyat_guncelle.py) o güncellemede eklenen/değişen değerler.
+    Eşik yok, artış/düşüş uyarısı yok: akşam özetinde bir kez "yeni değerler" olarak gider. Değişim bir önceki noktaya göre."""
+    guncelleme = (ozel_veri or {}).get("guncelleme", "")
+    anahtar = f"ozet:ozel:{guncelleme}"
+    if not guncelleme or anahtar in set((durum or {}).get("gonderilen", {})):
+        return [], set()
+    satirlar = []
+    for s in ozel_veri.get("seriler", []):
+        seri = s.get("seri") or []
+        for tarih in s.get("degisen") or []:
+            i = next((j for j, (t, _) in enumerate(seri) if t == tarih), None)
+            if i is None:
+                continue
+            v1, v0 = seri[i][1], (seri[i - 1][1] if i > 0 else None)
+            satirlar.append({"ad": s.get("ad", s["kod"]), "birim": s.get("birim", ""),
+                             "donem": _tr_tarih(tarih[:7] if s.get("siklik") == "aylık" else tarih),
+                             "deger": _sayi(v1, 2), "degisim": _yuzde((v1 / v0 - 1) * 100 if v0 else None)})
+    return satirlar, ({anahtar} if satirlar else set())
 
 
 def enflasyon_satirlari(enf: dict, durum: dict) -> tuple[list[str], set[str]]:
@@ -192,9 +213,10 @@ def ozet_hazirla(p: dict, veri: dict, ozel_veri: dict | None, durum: dict,
     """Akşam özeti: (konu, düz metin, html, raporlanan anahtarlar). İçerik yoksa None."""
     fiyatlar, a1 = fiyat_satirlari(p, veri["kurlar"], veri["emtia"], ozel_veri, durum)
     enf, a2 = enflasyon_satirlari(veri["enflasyon"], durum)
+    lisansli, a3 = lisansli_yeni_degerler(ozel_veri, durum)
     haberler = kritik_haberler(veri["haberler"])
     maddeler = [m.get("metin", "") for m in (veri["ozet"] or {}).get("maddeler", []) if m.get("metin")]
-    if not (fiyatlar or enf or haberler or maddeler or anlik[0]):
+    if not (fiyatlar or enf or lisansli or haberler or maddeler or anlik[0]):
         return None
     gun = _tr_tarih((ortak.SIMDI + TR).date().isoformat())
     konu = f"Kauçuk Gündemi · {gun} akşam özeti" + (f" · {len(haberler)} kritik haber" if haberler else "")
@@ -228,13 +250,25 @@ def ozet_hazirla(p: dict, veri: dict, ozel_veri: dict | None, durum: dict,
                  "<p style='color:#5b6b63;font-size:12px'>Değişim bir önceki veriye göredir; kalın olanlar eşiği aştı. "
                  "Lisanslı veriler yalnızca şirket içi kullanım içindir.</p>")
         m += ["FİYATLAR", *[f"- {f['ad']}: {f['deger']} {f['birim']} ({f['degisim']}, {_tr_tarih(f['tarih'])})" for f in fiyatlar], ""]
+    if lisansli:
+        satir = "".join(
+            f"<tr><td style='{STIL_TD}'>{html.escape(f['ad'])}</td><td style='{STIL_TD}white-space:nowrap'>{f['donem']}</td>"
+            f"<td style='{STIL_TD}text-align:right;white-space:nowrap'>{f['deger']} {html.escape(f['birim'])}</td>"
+            f"<td style='{STIL_TD}text-align:right;white-space:nowrap'>{f['degisim']}</td></tr>" for f in lisansli)
+        h.append("<h2 style='font-size:17px;margin:20px 0 6px'>Lisanslı fiyatlar: yeni değerler</h2>"
+                 "<table style='border-collapse:collapse;width:100%;font-size:14px'>"
+                 f"<tr style='color:#5b6b63;text-align:left'><th style='{STIL_TD}'>Gösterge</th><th style='{STIL_TD}'>Dönem</th>"
+                 f"<th style='{STIL_TD}text-align:right'>Değer</th><th style='{STIL_TD}text-align:right'>Önceki döneme göre</th>"
+                 f"</tr>{satir}</table><p style='color:#5b6b63;font-size:12px'>Yalnızca şirket içi kullanım içindir.</p>")
+        m += ["LİSANSLI FİYATLAR: YENİ DEĞERLER",
+              *[f"- {f['ad']} {f['donem']}: {f['deger']} {f['birim']} ({f['degisim']})" for f in lisansli], ""]
     if enf:
         h.append("<h2 style='font-size:17px;margin:20px 0 6px'>Enflasyon (yeni veri)</h2><ul>"
                  + "".join(f"<li>{html.escape(x)}</li>" for x in enf) + "</ul>")
         m += ["ENFLASYON (YENİ VERİ)", *[f"- {x}" for x in enf], ""]
     if p.get("site_url"):
         m.append(f"Site: {site_baglantisi(p)}")
-    return konu, "\n".join(m), _sarmal(konu, "".join(h), site_baglantisi(p)), a1 | a2
+    return konu, "\n".join(m), _sarmal(konu, "".join(h), site_baglantisi(p)), a1 | a2 | a3
 
 
 def anlik_hazirla(p: dict, fiyatlar: list[str], haberler: list[dict]) -> tuple[str, str, str]:
