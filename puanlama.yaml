@@ -44,6 +44,8 @@ etki:
     - puan: 3   # kauçuk/lastik/plastik fuarları ve konferansları: en az İzle çıksın, varsayılan listede görünsün (kullanıcı isteği 07.12.2026)
       kelimeler: [fuar, fuarı, fuarında, fuarına, kongresi, expo, exhibition, trade fair, Kautschuk-Tagung, conference]
       ve: [kauçuk, kauçuğ, rubber, lastik, tire, tyre, elastomer, plastik, plast, Kautschuk]
+    - puan: 2   # akaryakıt vergisi/zammı ve enerji tarifeleri: nakliye ve enerji maliyeti (müdür isteği 17.12.2026)
+      kelimeler: [ÖTV, özel tüketim vergisi, akaryakıt, akaryakıta, motorin, sanayi elektriği, elektrik tarifesi, doğal gaz tarifesi, BOTAŞ, EPDK]
     - puan: 2
       kelimeler: ["@sektor"]
 
@@ -55,7 +57,8 @@ olcek:
                   Almanya, Germany, Fransa, France, İtalya, Italy, İspanya, Spain, Polonya, Poland,
                   Tayland, Thailand, Endonezya, Indonesia, Malezya, Malaysia, Vietnam, Fildişi, Ivory Coast, Côte d'Ivoire]
     - puan: 2   # Türkiye
-      kelimeler: [Türkiye, Turkey, Türkiye's, Turkish, yurt içi, Bakanlık, Bakanlığı, TCMB, OSD, OİB, İKMİB, TÜİK]
+      kelimeler: [Türkiye, Turkey, Türkiye's, Turkish, yurt içi, Bakanlık, Bakanlığı, TCMB, OSD, OİB, İKMİB, TÜİK,
+                  Resmi Gazete, Resmî Gazete, ÖTV, BOTAŞ, EPDK]
 
 zaman:
   varsayilan: 1   # olay ya da tarih bildirmeyen genel haber (01.12.2026 canlı denemede 2 iken haberlerin %83'ü İzle çıkıyordu)
@@ -63,7 +66,7 @@ zaman:
     - puan: 1   # uzak vade (önce bakılır: "2030'a kadar ... başlayacak" uzak vadedir)
       kelimeler: ["2028", "2029", "2030", "2032", "2035", "2040", "2050", uzun vadede, uzun vadeli, long term, long-term]
     - puan: 3   # oldu ya da şimdi oluyor
-      kelimeler: [arttı, yükseldi, yükseltti, artırdı, düşürdü, düştü, geriledi, başladı, yürürlüğe girdi, imzaladı, açıkladı, bugün, bu hafta, bu ay,
+      kelimeler: [artırıldı, zamlandı, yeniden belirlendi, arttı, yükseldi, yükseltti, artırdı, düşürdü, düştü, geriledi, başladı, yürürlüğe girdi, imzaladı, açıkladı, bugün, bu hafta, bu ay,
                   artıyor, yükseliyor, düşüyor, geriliyor, zam yaptı, fiyat artışı,
                   son veriyor, durduruyor, kapatıyor, bitiriyor, kuruyor, kapanıyor,
                   rose, rises, fell, falls, jumped, surged, dropped, increased, decreased, started, signed, effective, today, this week,
@@ -75,7 +78,7 @@ kesinlik:
   varsayilan: 1
   kurallar:
     - puan: 3   # imzalandı, başladı, gerçekleşti
-      kelimeler: [imzaladı, imzalandı, başladı, yürürlüğe girdi, arttı, yükseldi, yükseltti, artırdı, düşürdü, düştü, geriledi, zam yaptı,
+      kelimeler: [imzaladı, imzalandı, başladı, yürürlüğe girdi, Resmi Gazete, Resmî Gazete, artırıldı, zamlandı, yeniden belirlendi, arttı, yükseldi, yükseltti, artırdı, düşürdü, düştü, geriledi, zam yaptı,
                   signed, effective, started, rose, fell, increased, decreased, jumped, surged, dropped]
     - puan: 2   # onaylandı, ihale açıldı
       kelimeler: [ihale açıldı, ihaleye çıktı, onaylandı, kabul edildi, son veriyor, durduruyor, kapatıyor, bitiriyor, kuruyor, kapanıyor, artıyor, yükseliyor, düşüyor, geriliyor, approved, adopted, awarded,

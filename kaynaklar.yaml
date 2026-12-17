@@ -66,6 +66,17 @@ kaynaklar:
     kaynak_turu: haber
     ozet_goster: false
 
+  # Akaryakıt ÖTV'si, akaryakıt zamları, sanayi elektriği ve doğal gaz tarifeleri: nakliye ve enerji maliyeti
+  # (müdür sorusu üzerine eklendi, 17.12.2026). Günlük "fiyatlar ne kadar" listeleri ve siyasi tepki haberleri alınmaz.
+  - ad: "Google Haberler: akaryakıt, enerji ve vergi"
+    tur: google_news
+    sorgu: 'akaryakıt ÖTV OR "akaryakıta zam" OR "motorine zam" OR "benzine zam" OR "sanayi elektriği" OR "elektrik tarifesi" OR "doğal gaz tarifesi" OR "BOTAŞ zam" OR "EPDK tarife"'
+    dil: tr
+    gun: 2
+    kaynak_turu: haber
+    haric: [ne kadar, zam var mı, indirim var mı, zam veya indirim, zam ya da indirim, kaç TL, güncel fiyat, güncel akaryakıt,
+            akaryakıt fiyatları, tepki, tepkisi, yorumladı, iktidar, muhalefet, CHP, AKP]
+
   # ---------- İngilizce ----------
   - ad: "Google News: natural rubber"
     tur: google_news
@@ -455,7 +466,8 @@ anahtar_kelimeler:
   dolgu: [karbon siyahı, carbon black, silika, silica, silane, silan, tespt, hızlandırıcı, accelerator, plastifiyan, process oil, proses yağı, tdae, naphthenic, naftenik, zinc oxide, çinko oksit, stearic acid, stearik asit, kükürt, 6ppd, tmq, antioxidant, antioksidan, rubber chemicals, kauçuk kimyasalları]
   musteri: [otomotiv, automotive, lastik, tire, tires, tyre, tyres, reifen, altreifen, araç üretimi, vehicle production, car production, car sales, osd, oib, otomotiv yan sanayi, havacılık, aerospace, madencilik, mining, oem]
   mevzuat: [eudr, reach, ormansızlaşma, deforestation, anti-damping, antidamping, gümrük, tariff, regulation, yönetmelik]
-  makro: [kur, döviz, dolar, euro, faiz, enerji, doğal gaz, natural gas, navlun, freight, konteyner, container, enflasyon, inflation]
+  makro: [kur, döviz, dolar, euro, faiz, enerji, doğal gaz, natural gas, navlun, freight, konteyner, container, enflasyon, inflation,
+         akaryakıt, motorin, ötv, özel tüketim vergisi, elektrik tarifesi, doğal gaz tarifesi, sanayi elektriği, botaş, epdk]
 
 # Sadece bu genel kelimeler geçiyorsa konu "Doğal kauçuk" sayılır.
 genel_kelimeler: [kauçuk, kauçuğ, rubber, elastomer, kautschuk, gummi]

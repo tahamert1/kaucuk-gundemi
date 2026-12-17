@@ -135,3 +135,13 @@ def test_kaucuk_fuari_haberi_izle_ilgisiz_fuar_gec():
     assert k["etki"] == 3 and k["karar"] == "izle"
     assert p.puanla({"baslik": "India Rubber Expo 2026 concludes", "ozet": ""})["etki"] == 3
     assert p.puanla({"baslik": "Kitap fuarı başladı", "ozet": ""})["etki"] == 1
+
+
+def test_akaryakit_otv_karari_kritik_gunluk_fiyat_listesi_alinmaz():
+    from kg.ayar import ayar_oku
+    p = KuralPuanlayici(kurallari_oku(), {}, [])
+    assert p.puanla({"baslik": "Resmi Gazete'de yayımlandı: Akaryakıtta ÖTV artırıldı!", "ozet": ""})["karar"] == "kritik"
+    assert p.puanla({"baslik": "Benzin ve motorine ÖTV artışı", "ozet": ""})["karar"] == "izle"
+    k = next(x for x in ayar_oku()["kaynaklar"] if x["ad"] == "Google Haberler: akaryakıt, enerji ve vergi")
+    assert haric_mi("Akaryakıt fiyatları 17 Aralık: Benzine zam var mı?", k["haric"])
+    assert not haric_mi("Bazı akaryakıt ürünlerinin ÖTV tutarı yeniden belirlendi", k["haric"])
