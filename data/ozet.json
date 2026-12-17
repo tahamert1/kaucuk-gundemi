@@ -1,33 +1,22 @@
 {
- "guncelleme": "2026-12-17T09:38:40Z",
+ "guncelleme": "2026-12-17T14:38:38Z",
  "maddeler": [
   {
-   "metin": "Malezya'da doğal kauçuk üretiminin Ekim ayında yüzde 29,3 düşerek 22.376 tona gerilemesi ve azalan stokların ardından kauçuk piyasası arz daralması endişeleriyle yükselişle kapandı.",
+   "metin": "Malezya'nın doğal kauçuk üretimi Ekim ayında azalarak 22.376 tona gerilerken, üretici stokları daralmış ve ihracat artış göstermiştir.",
    "haber_idleri": [
-    "806f9d828b8e",
+    "806f9d828b8e"
+   ]
+  },
+  {
+   "metin": "Kauçuk piyasası, arz daralması endişeleriyle birlikte yükselişle kapanmıştır.",
+   "haber_idleri": [
     "8d84967f441a"
    ]
   },
   {
-   "metin": "Düşen ham petrol ve karışık lastik talebine rağmen küresel sentetik kauçuk fiyatlarında artış gerçekleşti.",
+   "metin": "Akaryakıtta yeni vergi artışları ve zam kapıdayken, motorinde ÖTV artışının yüzde 47,5'i bulacağı belirtilmektedir.",
    "haber_idleri": [
-    "3f56a6d7d901"
-   ]
-  },
-  {
-   "metin": "Otomotiv üreticilerinde yaşanan stok krizleri, satış düşüşleri ve fabrikaların üretime ara verme kararları kauçuk talebi üzerinde risk oluşturuyor.",
-   "haber_idleri": [
-    "fb23a427f4ae",
-    "d42269fe3de3",
-    "b6f84513bc18",
-    "f06ed9ff6fba"
-   ]
-  },
-  {
-   "metin": "Avrupa Birliği'nin politikaları ve 'Made in Europe' kararı, Türk otomotiv sektörü ve Kocaeli'deki istihdam için 30 milyar dolarlık bir tehdit yaratıyor.",
-   "haber_idleri": [
-    "8e094f3c56d1",
-    "94fc1315e92b"
+    "741a2f0fed03"
    ]
   }
  ]
