@@ -1,34 +1,33 @@
 {
- "guncelleme": "2026-12-17T04:35:08Z",
+ "guncelleme": "2026-12-17T09:38:40Z",
  "maddeler": [
   {
-   "metin": "Kauçuk piyasası arz daralması endişeleriyle yükselişle kapandı.",
+   "metin": "Malezya'da doğal kauçuk üretiminin Ekim ayında yüzde 29,3 düşerek 22.376 tona gerilemesi ve azalan stokların ardından kauçuk piyasası arz daralması endişeleriyle yükselişle kapandı.",
    "haber_idleri": [
+    "806f9d828b8e",
     "8d84967f441a"
    ]
   },
   {
-   "metin": "Genelkurmay, Voronezh'deki fabrikaya saldırıyı doğruladı.",
+   "metin": "Düşen ham petrol ve karışık lastik talebine rağmen küresel sentetik kauçuk fiyatlarında artış gerçekleşti.",
    "haber_idleri": [
-    "edfc9f48c6fa"
+    "3f56a6d7d901"
    ]
   },
   {
-   "metin": "AB'den Türk otomotivine 30 milyar dolarlık tehdit oluştu.",
+   "metin": "Otomotiv üreticilerinde yaşanan stok krizleri, satış düşüşleri ve fabrikaların üretime ara verme kararları kauçuk talebi üzerinde risk oluşturuyor.",
    "haber_idleri": [
-    "8e094f3c56d1"
+    "fb23a427f4ae",
+    "d42269fe3de3",
+    "b6f84513bc18",
+    "f06ed9ff6fba"
    ]
   },
   {
-   "metin": "Otomotiv devleri fabrikalarda üretimi durdururken satışlar düşmektedir.",
+   "metin": "Avrupa Birliği'nin politikaları ve 'Made in Europe' kararı, Türk otomotiv sektörü ve Kocaeli'deki istihdam için 30 milyar dolarlık bir tehdit yaratıyor.",
    "haber_idleri": [
-    "d42269fe3de3"
-   ]
-  },
-  {
-   "metin": "İngiltere, CBAM fiyat muafiyetine uygun karbon fiyatlandırma programlarını güncelledi.",
-   "haber_idleri": [
-    "aedc0ca93db9"
+    "8e094f3c56d1",
+    "94fc1315e92b"
    ]
   }
  ]
