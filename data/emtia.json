@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-17T14:38:38Z",
+ "guncelleme": "2026-12-18T04:38:37Z",
  "kalemler": [
   {
    "seri": "TSR20",
@@ -451,15 +451,11 @@
    "birim": "$/varil",
    "siklik": "günlük",
    "aciklama": "Geçmiş: ABD Enerji Bilgi İdaresi (EIA). Son günler: BloombergHT / Döviz.com güncel fiyatı (gün içi değer).",
-   "tarih": "2026-12-17",
-   "deger": 88.9,
-   "onceki": 85.58,
-   "degisim_yuzde": 3.88,
+   "tarih": "2026-12-18",
+   "deger": 89.34,
+   "onceki": 88.9,
+   "degisim_yuzde": 0.49,
    "seri_verisi": [
-    [
-     "2026-08-13",
-     92.03
-    ],
     [
      "2026-08-14",
      92.02
@@ -815,6 +811,10 @@
     [
      "2026-12-17",
      88.9
+    ],
+    [
+     "2026-12-18",
+     89.34
     ]
    ],
    "hata": "",
@@ -871,6 +871,10 @@
     [
      "2026-12-17",
      88.9
+    ],
+    [
+     "2026-12-18",
+     89.34
     ]
    ],
    "canli_kaynak": "BloombergHT"
@@ -881,15 +885,11 @@
    "birim": "¢/lb",
    "siklik": "aylık",
    "aciklama": "IMF birincil emtia fiyatları, Singapur bazlı aylık ortalama. 1-2 ay gecikmeli yayımlanır.",
-   "tarih": "2026-10-01",
-   "deger": 129.276,
-   "onceki": 125.1215422819,
-   "degisim_yuzde": 3.32,
+   "tarih": "2026-11-01",
+   "deger": 122.3124,
+   "onceki": 129.2760409751,
+   "degisim_yuzde": -5.39,
    "seri_verisi": [
-    [
-     "2024-11-01",
-     105.0996370824731
-    ],
     [
      "2024-12-01",
      110.0632394914402
@@ -981,6 +981,10 @@
     [
      "2026-10-01",
      129.2760409751
+    ],
+    [
+     "2026-11-01",
+     122.3124080124
     ]
    ],
    "hata": "",
