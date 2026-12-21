@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-18T14:37:18Z",
+ "guncelleme": "2026-12-21T04:51:26Z",
  "kalemler": [
   {
    "seri": "TSR20",
@@ -451,15 +451,11 @@
    "birim": "$/varil",
    "siklik": "günlük",
    "aciklama": "Geçmiş: ABD Enerji Bilgi İdaresi (EIA). Son günler: BloombergHT / Döviz.com güncel fiyatı (gün içi değer).",
-   "tarih": "2026-12-18",
-   "deger": 90.12,
-   "onceki": 88.9,
-   "degisim_yuzde": 1.37,
+   "tarih": "2026-12-21",
+   "deger": 90.67,
+   "onceki": 90.12,
+   "degisim_yuzde": 0.61,
    "seri_verisi": [
-    [
-     "2026-08-14",
-     92.02
-    ],
     [
      "2026-08-17",
      92.43
@@ -762,47 +758,47 @@
     ],
     [
      "2026-12-01",
-     98.28
+     94.79
     ],
     [
      "2026-12-02",
-     101.81
+     95.17
     ],
     [
      "2026-12-03",
-     99.52
+     93.73
     ],
     [
      "2026-12-04",
-     96.89
+     90.94
     ],
     [
      "2026-12-07",
-     95.19
+     91.7
     ],
     [
      "2026-12-08",
-     101.36
+     90.1
     ],
     [
      "2026-12-09",
-     95.7
+     90.84
     ],
     [
      "2026-12-10",
-     90.83
+     90.0
     ],
     [
      "2026-12-11",
-     84.37
+     84.23
     ],
     [
      "2026-12-14",
-     84.28
+     85.64
     ],
     [
      "2026-12-15",
-     83.33
+     83.68
     ],
     [
      "2026-12-16",
@@ -815,6 +811,10 @@
     [
      "2026-12-18",
      90.12
+    ],
+    [
+     "2026-12-21",
+     90.67
     ]
    ],
    "hata": "",
@@ -875,6 +875,10 @@
     [
      "2026-12-18",
      90.12
+    ],
+    [
+     "2026-12-21",
+     90.67
     ]
    ],
    "canli_kaynak": "BloombergHT"
@@ -987,7 +991,7 @@
      122.3124080124
     ]
    ],
-   "hata": "",
+   "hata": "403 Client Error: Forbidden for url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=PRUBBUSDM",
    "donusum": "cent_lb"
   },
   {
@@ -1098,7 +1102,7 @@
      224.374
     ]
    ],
-   "hata": "",
+   "hata": "403 Client Error: Forbidden for url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=WPU07110224",
    "donusum": ""
   }
  ]
