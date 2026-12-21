@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from datetime import datetime
 
-from kg.ortak import HARF, iso, iso_oku, kucuk
+from kg.ortak import HARF, iso, iso_oku, kelime_var, kucuk
 
 OLAY_DURAK = {
     "için", "olan", "olarak", "daha", "yeni", "ilk", "büyük", "gibi", "kadar", "sonra", "oldu", "belli", "nasıl",
@@ -26,6 +26,20 @@ OLAY_DURAK = {
 OLAY_DURAK = {kucuk(w) for w in OLAY_DURAK}  # metin de kucuk() ile karşılaştırılıyor (ı→i)
 OLAY_DURAK_KOK = {w[:5] for w in OLAY_DURAK if len(w) >= 5}
 OLAY_GUN = 3  # en fazla bu kadar gün arayla çıkan haberler aynı olay sayılabilir
+
+# Aynı kararın çok farklı başlıklarla yazıldığı konular: başlıkta her grubun birinden bir kelime geçen haberler
+# (OLAY_GUN içinde) aynı olaydır. 17.12.2026: akaryakıt ÖTV kararı 10 ayrı kart olmuştu.
+KONULAR = {
+    "akaryakit_otv": [["ötv", "özel tüketim vergisi"], ["akaryakıt", "benzin", "motorin", "mazot"]],
+}
+
+
+def konu(baslik: str) -> str | None:
+    b = kucuk(baslik or "")
+    for ad, gruplar in KONULAR.items():
+        if all(any(kelime_var(w, b) for w in grup) for grup in gruplar):
+            return ad
+    return None
 
 
 def olay_kelimeleri(baslik: str) -> frozenset:
@@ -52,9 +66,11 @@ def _tarih(h: dict) -> datetime:
 
 
 def _ana_puani(h: dict) -> tuple:
-    """Kümenin ana kartı: sitede zaten yayımlanmış > YZ etiketli > etkisi yüksek > özeti olan > Türkçe > ilk yayımlanan.
-    Yayımlanmış olan önce gelir: yeni aday ilgisiz bulunup atılırsa arşivdeki haber kaybolmasın."""
-    return (bool(h.get("eklendi")), bool(h.get("ai")), {"yuksek": 3, "orta": 2, "dusuk": 1}.get(h.get("etki", ""), 0),
+    """Kümenin ana kartı: sitede zaten yayımlanmış > puanı yüksek > YZ etiketli > etkisi yüksek > özeti olan > Türkçe > ilk yayımlanan.
+    Yayımlanmış olan önce gelir: yeni aday ilgisiz bulunup atılırsa arşivdeki haber kaybolmasın. Puan önce gelir:
+    Kritik bir karar, aynı olay hakkındaki bir yorum haberinin altında kalıp İzle'ye düşmesin."""
+    return (bool(h.get("eklendi")), (h.get("puan") or {}).get("toplam", 0), bool(h.get("ai")),
+            {"yuksek": 3, "orta": 2, "dusuk": 1}.get(h.get("etki", ""), 0),
             bool(h.get("ozet") or h.get("ham_metin")), h.get("dil") == "tr", -_tarih(h).timestamp())
 
 
@@ -62,10 +78,11 @@ def olay_birlestir(haberler: list[dict]) -> dict[str, str]:
     """Aynı olayı anlatan haberleri tek kayıtta toplar: en iyi haber kalır, diğerleri "benzerler" listesine girer.
     Listeyi yerinde değiştirmez; dönüş: {emilen_id: ana_id}. Elle eklenen haberler birleştirilmez."""
     adaylar = [h for h in haberler if not h.get("manuel")]
-    kelimeler = []
+    kelimeler, konular = [], []
     for h in adaylar:
         basliklar = {h.get("baslik"), h.get("ham_baslik"), h.get("baslik_ozgun")} - {None, ""}
         kelimeler.append([k for k in (olay_kelimeleri(b) for b in basliklar) if k])
+        konular.append({k for k in (konu(b) for b in basliklar) if k})
     ust = list(range(len(adaylar)))
 
     def kok(i):
@@ -78,7 +95,7 @@ def olay_birlestir(haberler: list[dict]) -> dict[str, str]:
         for j in range(i + 1, len(adaylar)):
             if abs((_tarih(adaylar[i]) - _tarih(adaylar[j])).total_seconds()) > OLAY_GUN * 86400:
                 continue
-            if any(ayni_olay(a, b) for a in kelimeler[i] for b in kelimeler[j]):
+            if konular[i] & konular[j] or any(ayni_olay(a, b) for a in kelimeler[i] for b in kelimeler[j]):
                 ust[kok(j)] = kok(i)
     kumeler: dict[int, list[dict]] = {}
     for i, h in enumerate(adaylar):

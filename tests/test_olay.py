@@ -49,3 +49,12 @@ def test_birlesen_haber_tek_kart_ve_kaynak_sayaci():
     assert urller == {"https://www.dunya.com/ornek-tayland", "https://ornek-ekonomi.example/dogal-kaucuk-1"}, urller
     d = {k["ad"]: k for k in oku(veri, "kaynak_durumu.json")["kaynaklar"]}
     assert d["Dünya Gazetesi"]["haber_7g"] == 2 and not d["Dünya Gazetesi"]["uyari"]
+
+
+def test_akaryakit_otv_karari_tek_kartta_yuksek_puanli_ana_kart():
+    """17.12.2026: aynı ÖTV kararı çok farklı başlıklarla 10 kart olmuştu; otomobil ÖTV'si ayrı kalmalı."""
+    h = [_olay("a", "Akaryakıtta yeni vergi artışı ve yeni zam kapıda: Motorinde ÖTV artışı", puan={"toplam": 6}),
+         _olay("b", "Resmi Gazete'de yayımlandı: Benzin ve motorinin ÖTV tutarları yeniden belirlendi", puan={"toplam": 10}),
+         _olay("c", "Akaryakıtta ÖTV tarihi zirveye çıktı!", puan={"toplam": 6}),
+         _olay("d", "Otomobilde ÖTV matrahları güncellendi", puan={"toplam": 8})]
+    assert olay_birlestir(h) == {"a": "b", "c": "b"}

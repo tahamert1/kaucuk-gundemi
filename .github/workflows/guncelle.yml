@@ -152,8 +152,9 @@ jobs:
           yz = d.get("yz", {})
           durum = yz.get("durum", "")
           kalici = ("anahtar ya da istek reddedildi", "geçerli model yok", "yanıt biçimi hatalı")
-          # push çalışmalarında Gemini bilerek kapalı: YZ maddesi yalnızca zamanlanmış/elle çalışmalarda kontrol edilir
-          if os.environ.get("OLAY") != "push" and (durum.startswith(kalici) or yz.get("ardisik_sorun", 0) >= 2):
+          # push çalışmalarında Gemini bilerek kapalı: YZ maddesi yalnızca zamanlanmış/elle çalışmalarda kontrol edilir.
+          # Google tarafındaki geçici yoğunluk (503, zaman aşımı) için kırmızı yok: 6 çalışma (2 iş günü) üst üste sorun gerekir.
+          if os.environ.get("OLAY") != "push" and (durum.startswith(kalici) or yz.get("ardisik_sorun", 0) >= 6):
               sorun.append("Yapay zekâ: " + durum)
           # Hammadde: güncelleme hata veriyor ve veri eskidiyse (aylık 100, günlük 14 gün) bakım gerekir
           e = json.load(open("data/emtia.json", encoding="utf-8"))

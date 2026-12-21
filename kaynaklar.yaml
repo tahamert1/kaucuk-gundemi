@@ -581,11 +581,12 @@ uyarilar:
     RSS3: 5
     # Lisanslı fiyatlar (SICOM, ICIS, PLATTS) için eşik yok: elle güncellenince artış/düşüş uyarısı gitmez,
     # yeni değerler o günün akşam özetine "Lisanslı fiyatlar: yeni değerler" olarak eklenir (kullanıcı kararı, 15.12.2026).
-  eskime_gun:            # aylık seriler: ayın verisi bir sonraki ayın ilk haftalarında gelir
-    SICOM: 45
-    ICIS_BDE: 45
-    ICIS_STY: 45
-    PLATTS: 45
+  eskime_gun:            # aylık seriler ayın 1'i tarihiyle durur ve ay bittikten 2-3 hafta sonra gelir: son değer normalde
+                         # 45-75 gün "eski" görünür (17.12.2026 yanlış uyarı). 80 gün = sonraki ayın verisi ~3. haftaya kadar gelmediyse.
+    SICOM: 80
+    ICIS_BDE: 80
+    ICIS_STY: 80
+    PLATTS: 80
 
 # Müdüre e-posta (kg/posta.py). Gönderim için GitHub Secrets: KG_POSTA_KULLANICI (Gmail adresi),
 # KG_POSTA_SIFRE (Gmail uygulama şifresi), KG_POSTA_ALICI (alıcı; birden fazlaysa virgülle). Adresler buraya yazılmaz.
