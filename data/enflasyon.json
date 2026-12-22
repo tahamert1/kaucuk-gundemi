@@ -1,12 +1,12 @@
 {
- "guncelleme": "2026-12-22T14:12:03Z",
+ "guncelleme": "2026-12-22T14:39:20Z",
  "kalemler": [
   {
    "kod": "TUFE",
    "ad": "TÜFE",
    "aciklama": "Tüketici fiyat endeksi, TÜİK (TCMB)",
    "kaynak_url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Istatistikler/Enflasyon+Verileri/Tuketici+Fiyatlari",
-   "hata": "",
+   "hata": "ConnectionError: HTTPSConnectionPool(host='www.tcmb.gov.tr', port=443): Max retries exceeded with url: /wps/wcm/connect/TR/TCMB+TR/Main+Menu/Istatistikler/Enflasyon+Ve",
    "ay": "2026-11",
    "yillik": 30.08,
    "aylik": 1.11,
@@ -320,7 +320,7 @@
    "ad": "Yİ-ÜFE",
    "aciklama": "Yurt içi üretici fiyat endeksi, TÜİK (TCMB)",
    "kaynak_url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Istatistikler/Enflasyon+Verileri/Uretici+Fiyatlari",
-   "hata": "",
+   "hata": "ConnectionError: HTTPSConnectionPool(host='www.tcmb.gov.tr', port=443): Max retries exceeded with url: /wps/wcm/connect/TR/TCMB+TR/Main+Menu/Istatistikler/Enflasyon+Ve",
    "ay": "2026-11",
    "yillik": 28.0,
    "aylik": 1.31,

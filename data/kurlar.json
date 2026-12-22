@@ -1,7 +1,7 @@
 {
- "guncelleme": "2026-12-22T14:12:03Z",
+ "guncelleme": "2026-12-22T14:39:20Z",
  "tcmb_tarih": "2026-12-22",
- "hata": "",
+ "hata": "HTTPSConnectionPool(host='www.tcmb.gov.tr', port=443): Max retries exceeded with url: /kurlar/today.xml (Caused by NewConnectionError(\"HTTPSConnection(host='www.tcmb.gov.tr', port=443): Failed to esta",
  "kurlar": [
   {
    "kod": "USD/TRY",

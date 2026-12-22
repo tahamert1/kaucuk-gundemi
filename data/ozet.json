@@ -1,29 +1,34 @@
 {
- "guncelleme": "2026-12-22T14:12:03Z",
+ "guncelleme": "2026-12-22T14:39:20Z",
  "maddeler": [
   {
-   "metin": "Volkswagen sendikası Ocak ayından itibaren uyarı grevlerini destekleme kararı alırken, Stellantis artan stoklar nedeniyle Fransa'daki fabrika kapatmalarını uzattı.",
-   "haber_idleri": [
-    "00c06ee65d3f",
-    "55f642b3896d"
-   ]
-  },
-  {
-   "metin": "Çin'in ekonomik zayıflığı ve ABD faiz artışı endişeleri kauçuk piyasasının düşüşle kapanmasına neden oldu.",
-   "haber_idleri": [
-    "1c22c8b77b0c"
-   ]
-  },
-  {
-   "metin": "ZC Rubber, artan doğal kauçuk fiyatları, yoğun iç rekabet ve düşen kârlılık gerekçeleriyle Çin'deki iki lastik üretim genişletme projesini iptal etmeyi teklif etti.",
+   "metin": "ZC Rubber, artan doğal kauçuk fiyatları, yoğun iç rekabet ve düşen kârlılık gerekçeleriyle Çin'deki iki lastik üretim genişletme projesini iptal etmeyi teklif etmiştir.",
    "haber_idleri": [
     "e513f8f41bac"
    ]
   },
   {
-   "metin": "Avrupa'da otomobil satışları kasım ayında üst üste onuncu ayda artış gösterdi.",
+   "metin": "Kauçuk piyasası, Çin'in ekonomik zayıflığı ve ABD faiz artışı endişeleriyle düşüşle kapanmıştır.",
+   "haber_idleri": [
+    "1c22c8b77b0c"
+   ]
+  },
+  {
+   "metin": "Bakan Mehmet Şimşek petrol analizinde, 76 doların fırsat olduğunu, 110 dolarlık şokun dahi yönetilebilir olduğunu belirtmiştir.",
+   "haber_idleri": [
+    "dbad9625de6b"
+   ]
+  },
+  {
+   "metin": "Avrupa'da otomobil satışları kasım ayında üst üste onuncu ayda artış göstermiştir.",
    "haber_idleri": [
     "47202ac3055a"
+   ]
+  },
+  {
+   "metin": "Volkswagen sendikası, ücret ve fabrika kapatma anlaşmazlığı ortasında Ocak ayından itibaren uyarı grevlerini desteklemektedir.",
+   "haber_idleri": [
+    "00c06ee65d3f"
    ]
   }
  ]
