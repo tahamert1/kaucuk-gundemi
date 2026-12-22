@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-22T13:49:11Z",
+ "guncelleme": "2026-12-22T14:01:21Z",
  "haberler": [
   {
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPN3hvdlBBY1ZTTElWbGxNNlJkUFp6N3ZFWGk4N05EUi11TUVOV2NWTE05OHAxcmZ4elBPQmxJVG95dEt5dEFTbWpKaUJzMlFWNTRUcmF1NnFDVUtWSWswVkZEY3dCUWdMa2JJRjY0cm5FYmdUdGRxak44VlF3S1h2UHY0cDJ3dXRxYUphRjdjQWxNZXdPNnZYNDYtT19TVXRxd1RpaXc1QURsM2JzYzh0V0tLMExuTDVCVG8tZQ?oc=5",
@@ -22,7 +22,16 @@
    "eklendi": "2026-12-22T13:49:11Z",
    "manuel": false,
    "izleme": [],
-   "benzerler": [],
+   "benzerler": [
+    {
+     "baslik": "Delek US Receives Defense Production Act Grant to Increase Domestic Fuel Supply and Support American Jobs",
+     "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPRWJqa3ZtRGpsMjRzeEtzd29DVnVSdU9VWm5CVWl0UXVrQ3BwMWZydlNzX2dQczZhRVJpYV91TzREYVhQY3prS0dUMTZOVllhRnA4WExVNTlpUFVIN0NPMzBPYTNkUXF4eDNaZnhsVlIySHdKWkhVZHBKR0ZORG4tSUVNZlJ4MkFJM3NpT2prcjhTMVdSdjl1N2hfVnl0UENtNjFxaGloUmJvcGhRS3A0cTd4Wm5WOXdNRm1CaFhlWnpOT0lMU055UWVjNzRQTzQ0VDdjSFprZml2NXNydUg3RmFveDBkUDMzQW9ocXF6QXlYX3M?oc=5",
+     "kaynakAdi": "StreetInsider",
+     "dil": "en",
+     "tarih": "2026-12-22T13:56:12Z",
+     "kaynak_listesi": "Google News: aerospace & defence production"
+    }
+   ],
    "sektor": "savunma",
    "firma": "",
    "puan": {
@@ -9846,6 +9855,14 @@
      "kaynakAdi": "Milli Gazete",
      "dil": "tr",
      "tarih": "2026-12-20T18:30:00Z",
+     "kaynak_listesi": "Google Haberler: otomotiv yan sanayi (Tier-1)"
+    },
+    {
+     "baslik": "Türkiye otomotivinin üç büyük kuruluşundan AB'ye ortak mesaj",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOZ205MFhoWmlaQ0xQTldLdF85b3ZXcVlKVmR5OS1WVkM3ZU9FNHZ1ZWo0bV9FenZoWmg5cVREZU9hWGhKeWZrcHIwN0JxczVuSVBOc3puVFU3SlJ4WE5TR0hxVVQyMkkyVXJ6aUQyQU5rYzkyMWpGS2lVVF8zWllWT01XMmRzNndsRGNhcW9B?oc=5",
+     "kaynakAdi": "Doğruhaber",
+     "dil": "tr",
+     "tarih": "2026-12-20T10:50:00Z",
      "kaynak_listesi": "Google Haberler: otomotiv yan sanayi (Tier-1)"
     }
    ],
