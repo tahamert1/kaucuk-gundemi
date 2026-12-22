@@ -74,6 +74,7 @@ jobs:
           KG_POSTA_KULLANICI: ${{ secrets.KG_POSTA_KULLANICI }}
           KG_POSTA_SIFRE: ${{ secrets.KG_POSTA_SIFRE }}
           KG_POSTA_ALICI: ${{ secrets.KG_POSTA_ALICI }}
+          KG_POSTA_HAFTALIK_ALICI: ${{ secrets.KG_POSTA_HAFTALIK_ALICI }}   # salı günkü haftalık özet
           KG_MUDUR_PAROLA: ${{ secrets.KG_MUDUR_PAROLA }}
         run: python scripts/posta.py ${{ inputs.deneme_maili && '--deneme' || '' }} || echo "Posta modülü hata verdi"
 
@@ -176,6 +177,9 @@ jobs:
               pd = json.load(open("data/posta_durumu.json", encoding="utf-8"))
               if pd.get("ardisik_hata", 0) >= 2:
                   sorun.append("Müdüre e-posta gönderilemiyor: " + pd.get("son_hata", "")[:150])
+              # haftalık özet: yalnızca bugün denenip gitmediyse (bütün hafta kırmızı kalmasın)
+              if pd.get("haftalik_hata") and pd.get("haftalik_deneme", "")[:10] == date.today().isoformat():
+                  sorun.append("Haftalık özet gönderilemedi: " + pd["haftalik_hata"][:150])
           except FileNotFoundError:
               pass
           k = json.load(open("data/kurlar.json", encoding="utf-8"))

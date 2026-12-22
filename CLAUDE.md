@@ -16,7 +16,8 @@ Sahibi tek kişi, Python bilgisi orta/az. **Maliyet sıfır olmalı, bakım en a
     `kg/kurlar.py` (TCMB), `kg/enflasyon.py` (TCMB TÜFE ve Yİ-ÜFE sayfa tablosu), `kg/emtia.py` (FRED), `kg/cikti.py` (kaynak sağlığı, YZ durumu, JSON yazımı),
     `kg/ana.py` (akış ve komut satırı), `kg/ozel.py` (lisanslı fiyatlar: Excel okuma, PBKDF2+AES-GCM şifreleme),
     `kg/kontrol.py` (kontrol modülü: fiyat eşikleri, lisanslı veri eskimesi),
-    `kg/posta.py` (müdüre e-posta: akşam özeti + anlık uyarı, Gmail SMTP; lisanslı değerler yalnızca maile girer),
+    `kg/posta.py` (müdüre e-posta: akşam özeti + anlık uyarı, Gmail SMTP; lisanslı değerler yalnızca maile girer; salı 17:00 haftalık özeti
+    ayrı alıcıya gider, lisanslı değer ve `#giris=` içermez),
     `kg/puan.py` (haber puanı: `puanlama.yaml` kuralları, `puan_duzeltme.csv` elle/kilitli puan, sektör ve firma etiketi,
     rakip kaynaklarının üretimi, `siklik: gunluk`, robots.txt denetimi). Puanlama tek arayüzden geçer (`Puanlayici.puanla`);
     yapay zekâ puanlamasına geçmek için yeni puanlayıcı yazmak yeter.
@@ -25,7 +26,7 @@ Sahibi tek kişi, Python bilgisi orta/az. **Maliyet sıfır olmalı, bakım en a
 - `scripts/kontrol.py`: iş akışında topla.py'den sonra çalışır; uyarı varsa iş akışı GitHub issue açar (sahibe e-posta).
   Issue ve loglar herkese açık: lisanslı değerleri ASLA yazdırma (yalnızca yön/eşik).
 - `scripts/posta.py`: kontrolden sonra çalışır (push çalışmalarında değil). Ayarlar `kaynaklar.yaml` > `posta`; Secrets
-  `KG_POSTA_KULLANICI`, `KG_POSTA_SIFRE`, `KG_POSTA_ALICI` (adresler depoya yazılmaz). Mail içeriği loga yazılmaz.
+  `KG_POSTA_KULLANICI`, `KG_POSTA_SIFRE`, `KG_POSTA_ALICI`, `KG_POSTA_HAFTALIK_ALICI` (adresler depoya yazılmaz). Mail içeriği loga yazılmaz.
 - `kaynaklar.yaml`: kaynaklar, emtia serileri, izleme listesi, anahtar kelimeler. Kod bilmeyen kullanıcı düzenler.
   Kaynak seçenekleri: `tur` (google_news | rss | sayfa_izle), `dil` (tr | en | de), `gun` (Google arama penceresi; varsayılan TR 7, diğer 2),
   `ozet_goster: false` (telif/abonelik: yalnızca başlık), `yapay_zeka: false` (Gemini'ye gönderme; ör. robots ai-train=no),

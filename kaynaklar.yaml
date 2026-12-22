@@ -603,6 +603,8 @@ posta:
     kur: 3
     brent: 5
   anlik_haber_puan: 12     # bu puan (12 üzerinden) ve üstü haber ayrı mail
+  haftalik_gun: 1          # haftalık özet günü (0 pazartesi, 1 salı ... 4 cuma); 17:00 çalışmasında, ayrı alıcıya gider
+  haftalik_haber_sayisi: 10   # haftalık özette en fazla kaç kritik haber
 
 # Dünya Bankası dosya adresi normalde açılış sayfasından kendiliğinden bulunur. Sayfa değişir ve
 # "Sorun kontrolü" TSR20 için uyarı verirse, worldbank.org/en/research/commodity-markets sayfasındaki

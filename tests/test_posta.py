@@ -242,3 +242,59 @@ def test_lisansli_kucuk_degisim_de_yeni_deger_olarak_gider_eski_dosyada_bolum_yo
     assert posta.lisansli_yeni_degerler(kucuk, {"gonderilen": {"ozet:ozel:g1": "x"}}) == ([], set())
     eski = {"guncelleme": "g0", "seriler": [{"kod": "PLATTS", "seri": [["2026-10-01", 100.0]]}]}   # degisen alanı yok
     assert posta.lisansli_yeni_degerler(eski, {}) == ([], set())
+
+
+SALI = datetime(2026, 12, 15, 14, 30, tzinfo=timezone.utc)      # salı 17:30 TR
+HAFTALIK_ENV = {**HESAP_ENV, "KG_POSTA_HAFTALIK_ALICI": "haftalik@ornek.test", "KG_MUDUR_PAROLA": "gizli123", "KG_FIYAT_PAROLA": "x"}
+
+
+def test_haftalik_icerik_lisansli_deger_ve_giris_baglantisi_yok():
+    v = _veri()
+    v["kurlar"]["kurlar"][0]["seri"] = [["2026-12-07", 50.0], ["2026-12-11", 40.0], ["2026-12-14", 51.0]]
+    v["emtia"]["kalemler"][1]["siklik"] = "aylık"
+    v["haberler"]["haberler"] += [_haber(6, 12, "kritik", "2026-12-01T09:00:00Z"), _haber(7, 10, "kritik", "2026-12-10T09:00:00Z")]
+    v["haberler"]["haberler"][0]["baslik"] = "Uzun\n\n" + "x" * 400
+    with mock.patch.object(ortak, "SIMDI", SALI), mock.patch.dict("os.environ", HAFTALIK_ENV, clear=True):
+        konu, metin, govde = posta.haftalik_hazirla(posta.ayarlar(AYAR), v)
+    assert "15 Aralık 2026 haftalık özet · 5 kritik haber" in konu
+    assert "8 Aralık 2026 – 15 Aralık 2026 arasında 6 haber izlendi: 5 kritik, 1 izlenecek" in metin
+    assert metin.index("Haber 4") < metin.index("Haber 3") < metin.index("Haber 7") and "Haber 6" not in metin
+    assert "x" * 200 not in metin
+    assert "USD/TRY: 51,0000  (%+2,00" in metin                   # 7 gün önceki değere göre, bir önceki güne göre değil
+    assert "TSR20: 2,10 $/kg (%+5,00, Kasım 2026)" in metin and "TÜFE Kasım 2026" in metin
+    for m in (metin, govde):
+        assert "giris" not in m and "gizli123" not in m and "isanslı" not in m
+
+
+def test_haftalik_zamani_sali_aksami_ve_ertesi_gun_telafi():
+    p = posta.ayarlar(AYAR)
+
+    def z(gun, saat, durum):
+        with mock.patch.object(ortak, "SIMDI", datetime(2026, 12, gun, saat, 30, tzinfo=timezone.utc)):
+            return posta.haftalik_zamani(p, durum)
+    assert z(15, 14, {}) and not z(15, 14, {"son_haftalik": "2026-12-15"})
+    assert not z(15, 9, {}) and not z(14, 14, {}) and not z(17, 14, {"son_haftalik": "2026-12-01"})
+    assert not z(16, 4, {})                                        # ilk kurulum çarşamba: bekler
+    assert z(16, 4, {"son_haftalik": "2026-12-08"})                # salı kaçtıysa çarşamba telafi
+    assert not z(16, 4, {"son_haftalik": "2026-12-15"})
+    assert z(22, 14, {"son_haftalik": "2026-12-16"})               # telafi sonraki salıyı engellemez
+
+
+def test_haftalik_yalnizca_kendi_alicisina_bir_kez_gider():
+    veri = Path(tempfile.mkdtemp())
+    _kur(veri, _veri())
+    giden = []
+
+    def bozuk(*a):
+        raise OSError("bağlantı yok")
+    with mock.patch.object(ortak, "VERI", veri), mock.patch("kg.ayar.ayar_oku", lambda: AYAR), mock.patch.object(ortak, "SIMDI", SALI):
+        with mock.patch.dict("os.environ", HESAP_ENV, clear=True):
+            assert posta.haftalik_calistir(lambda *a: giden.append(a)) is False      # alıcı yok: gönderilmez, sayılmaz
+        with mock.patch.dict("os.environ", HAFTALIK_ENV, clear=True):
+            assert posta.haftalik_calistir(bozuk) is False
+            assert "OSError" in json.loads((veri / "posta_durumu.json").read_text())["haftalik_hata"]
+            assert posta.haftalik_calistir(lambda *a: giden.append(a)) is True
+            assert posta.haftalik_calistir(lambda *a: giden.append(a)) is False
+    assert len(giden) == 1 and giden[0][3][2] == ["haftalik@ornek.test"]
+    durum = (veri / "posta_durumu.json").read_text()
+    assert json.loads(durum)["son_haftalik"] == "2026-12-15" and json.loads(durum)["haftalik_hata"] == "" and "@" not in durum

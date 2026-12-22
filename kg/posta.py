@@ -3,6 +3,7 @@
 - Akşam özeti: hafta içi, TR saatiyle `aksam_saati`nden sonraki ilk çalışmada günde bir kez. Günün özeti (YZ),
   son 24 saatin Kritik haberleri, kurlar + Brent, yeni gelen aylık/lisanslı veri ve enflasyon.
 - Anlık uyarı: diğer çalışmalarda kur/Brent büyük hareketi ya da en yüksek puanlı haber. Aynı madde bir kez gider.
+- Haftalık özet: haftada bir (salı akşam çalışması) ayrı alıcıya (KG_POSTA_HAFTALIK_ALICI); lisanslı değer içermez.
 - Gönderim Gmail SMTP ile (Secrets: KG_POSTA_KULLANICI, KG_POSTA_SIFRE, KG_POSTA_ALICI). Ayar yoksa hiçbir şey
   gönderilmez ve "gönderildi" sayılmaz.
 Lisanslı değerler YALNIZCA mail gövdesine girer: loga, data/'ya ya da issue'ya yazılmaz (depo ve loglar herkese açık).
@@ -14,7 +15,7 @@ import html
 import os
 import smtplib
 import ssl
-from datetime import timedelta
+from datetime import date, timedelta
 from email.message import EmailMessage
 from urllib.parse import quote
 
@@ -27,7 +28,7 @@ BRENT = "DCOILBRENTEU"
 AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 VARSAYILAN = {"aktif": True, "site_url": "", "aksam_saati": 16, "ozet_haber_sayisi": 10,
               "ozet_esik": {"kur": 1, "brent": 1, "diger": 1}, "anlik_esik": {"kur": 3, "brent": 5},
-              "anlik_haber_puan": 12}
+              "anlik_haber_puan": 12, "haftalik_gun": 1, "haftalik_haber_sayisi": 10}   # haftalik_gun: 0 pazartesi, 1 salı
 
 
 def ayarlar(ayar: dict) -> dict:
@@ -169,6 +170,12 @@ STIL_TD = "padding:6px 10px;border-bottom:1px solid #d9dedb;"
 LISANS_ETIKET = " <span style='color:#5b6b63;font-size:12px'>(lisanslı)</span>"
 
 
+def _haber_baslik(h: dict) -> str:
+    """Tek satır başlık; elle eklenen LinkedIn gönderilerinde başlık çok uzun olabiliyor."""
+    b = " ".join((h.get("baslik") or h.get("baslik_ozgun") or "").split())
+    return b if len(b) <= 180 else b[:177].rstrip() + "…"
+
+
 def _haber_html(h: dict) -> str:
     not_ = (h.get("etki_notu") or h.get("ozet") or "").strip()
     if len(not_) > 240:
@@ -176,7 +183,7 @@ def _haber_html(h: dict) -> str:
     yz = " <span style='color:#5b6b63;font-size:12px'>(YZ)</span>" if h.get("ai") and h.get("etki_notu") else ""
     puan = (h.get("puan") or {}).get("toplam")
     return (f"<li style='margin:0 0 10px'><a href='{html.escape(h.get('url', ''))}' style='color:#14532d;font-weight:600'>"
-            f"{html.escape(h.get('baslik') or h.get('baslik_ozgun') or '')}</a>"
+            f"{html.escape(_haber_baslik(h))}</a>"
             f"<br><span style='color:#5b6b63;font-size:13px'>{html.escape(h.get('kaynakAdi', ''))}"
             f"{f' · {puan}/12 puan' if puan is not None else ''}</span>"
             + (f"<br>{html.escape(not_)}{yz}" if not_ else "") + "</li>")
@@ -184,7 +191,7 @@ def _haber_html(h: dict) -> str:
 
 def _haber_metin(h: dict) -> str:
     not_ = (h.get("etki_notu") or h.get("ozet") or "").strip()[:240]
-    satir = f"- {h.get('baslik') or h.get('baslik_ozgun')} ({h.get('kaynakAdi', '')})\n  {h.get('url', '')}"
+    satir = f"- {_haber_baslik(h)} ({h.get('kaynakAdi', '')})\n  {h.get('url', '')}"
     return satir + (f"\n  {not_}" if not_ else "")
 
 
@@ -293,9 +300,9 @@ def anlik_hazirla(p: dict, fiyatlar: list[str], haberler: list[dict]) -> tuple[s
 
 
 # ------------------------------------------------------------------ gönderim
-def posta_ayari() -> tuple[str, str, list[str]] | None:
+def posta_ayari(alici_degiskeni: str = "KG_POSTA_ALICI") -> tuple[str, str, list[str]] | None:
     k, s = os.getenv("KG_POSTA_KULLANICI", "").strip(), os.getenv("KG_POSTA_SIFRE", "").replace(" ", "").strip()
-    alici = [a.strip() for a in os.getenv("KG_POSTA_ALICI", "").replace(";", ",").split(",") if a.strip()]
+    alici = [a.strip() for a in os.getenv(alici_degiskeni, "").replace(";", ",").split(",") if a.strip()]
     if s and not s.isascii():
         log("UYARI: KG_POSTA_SIFRE içinde İngilizce harf olmayan karakter var (Google uygulama şifresi yalnızca a-z "
             "harflerinden oluşur); şifreyi yeniden girin")
@@ -340,6 +347,111 @@ def gonder(konu: str, metin: str, html_govde: str, ayar: tuple[str, str, list[st
         except (smtplib.SMTPException, OSError) as e:
             hatalar.append(f"{port} {asama}: {type(e).__name__}: {str(e)[:80]}")
     raise RuntimeError("; ".join(hatalar))
+
+
+# ------------------------------------------------------------------ haftalık özet
+def _haftalik_degisim(seri: list, aylik: bool) -> tuple[str, float, str, float, float | None] | None:
+    """Son değer ile en az 7 gün önceki son değer; aylık seride bir önceki ay."""
+    if aylik or not seri:
+        return _degisim(seri)
+    sinir = (date.fromisoformat(seri[-1][0]) - timedelta(days=7)).isoformat()
+    once = next((x for x in reversed(seri) if x[0] <= sinir), None)
+    return _degisim([once, seri[-1]]) if once else None
+
+
+def haftalik_hazirla(p: dict, veri: dict) -> tuple[str, str, str] | None:
+    """Haftalık özet: (konu, düz metin, html). Son 7 günün kritik haberleri ve fiyatların haftalık değişimi.
+    Lisanslı değer ve hızlı giriş bağlantısı (#giris) İÇERMEZ: alıcısı günlük özetin alıcısından farklıdır."""
+    sinir = ortak.SIMDI - timedelta(days=7)
+    son7 = [h for h in (veri["haberler"] or {}).get("haberler", []) if iso_oku(h["tarih"]) > sinir]
+    kritik = sorted((h for h in son7 if (h.get("puan") or {}).get("karar") == "kritik"), key=lambda h: h["tarih"], reverse=True)
+    kritik.sort(key=lambda h: (-h["puan"].get("toplam", 0), -len(h.get("benzerler") or [])))   # eşitlikte yeni olan önce
+    izle = sum((h.get("puan") or {}).get("karar") == "izle" for h in son7)
+    aylik = {e["seri"] for e in (veri["emtia"] or {}).get("kalemler", []) if e.get("siklik") == "aylık"}
+    fiyatlar = []
+    for kod, x in gostergeler(veri["kurlar"], veri["emtia"], None).items():
+        d = _haftalik_degisim(x["seri"], kod in aylik)
+        if d:
+            fiyatlar.append({"ad": x["ad"], "birim": x["birim"], "deger": _sayi(d[3], x["ondalik"]), "degisim": _yuzde(d[4]),
+                             "tarih": _tr_tarih(d[2][:7] if kod in aylik else d[2]), "aylik": kod in aylik})
+    enf, _ = enflasyon_satirlari(veri["enflasyon"], {})
+    if not (kritik or fiyatlar):
+        return None
+    bas, son = (_tr_tarih((t + TR).date().isoformat()) for t in (sinir, ortak.SIMDI))
+    konu = f"Kauçuk Gündemi · {son} haftalık özet" + (f" · {len(kritik)} kritik haber" if kritik else "")
+    giris = f"{bas} – {son} arasında {len(son7)} haber izlendi: {len(kritik)} kritik, {izle} izlenecek."
+    secilen = kritik[:p["haftalik_haber_sayisi"]]
+    h, m = [f"<p style='margin:6px 0 0;color:#5b6b63'>{giris}</p>"], [konu, "", giris, ""]
+    if secilen:
+        ek = f"Bu haftanın kritik haberlerinin en yüksek puanlı {len(secilen)} tanesi." if len(kritik) > len(secilen) else ""
+        h.append("<h2 style='font-size:17px;margin:20px 0 6px'>Haftanın kritik haberleri</h2>" + (f"<p>{ek}</p>" if ek else "")
+                 + "<ul style='padding-left:18px'>" + "".join(_haber_html(x) for x in secilen) + "</ul>")
+        m += ["HAFTANIN KRİTİK HABERLERİ", *([ek] if ek else []), *[_haber_metin(x) for x in secilen], ""]
+    for baslik, sutun, secim in (("Kurlar ve petrol: haftalık değişim", "7 gün öncesine göre", False),
+                                 ("Hammadde göstergeleri: aylık", "Önceki aya göre", True)):
+        satirlar = [f for f in fiyatlar if f["aylik"] is secim]
+        if not satirlar:
+            continue
+        h.append(f"<h2 style='font-size:17px;margin:20px 0 6px'>{baslik}</h2>"
+                 "<table style='border-collapse:collapse;width:100%;font-size:14px'>"
+                 f"<tr style='color:#5b6b63;text-align:left'><th style='{STIL_TD}'>Gösterge</th><th style='{STIL_TD}text-align:right'>"
+                 f"Değer</th><th style='{STIL_TD}text-align:right'>{sutun}</th><th style='{STIL_TD}'>Tarih</th></tr>"
+                 + "".join(f"<tr><td style='{STIL_TD}'>{html.escape(f['ad'])}</td>"
+                           f"<td style='{STIL_TD}text-align:right;white-space:nowrap'>{f['deger']} {html.escape(f['birim'])}</td>"
+                           f"<td style='{STIL_TD}text-align:right;white-space:nowrap'>{f['degisim']}</td>"
+                           f"<td style='{STIL_TD}color:#5b6b63;white-space:nowrap'>{f['tarih']}</td></tr>" for f in satirlar)
+                 + "</table>")
+        m += [f"{baslik} ({sutun.lower()})",
+              *[f"- {f['ad']}: {f['deger']} {f['birim']} ({f['degisim']}, {f['tarih']})" for f in satirlar], ""]
+    if enf:
+        h.append("<h2 style='font-size:17px;margin:20px 0 6px'>Enflasyon (son açıklanan)</h2><ul>"
+                 + "".join(f"<li>{html.escape(x)}</li>" for x in enf) + "</ul>")
+        m += ["ENFLASYON (SON AÇIKLANAN)", *[f"- {x}" for x in enf], ""]
+    if p.get("site_url"):
+        m.append(f"Site: {p['site_url']}")
+    return konu, "\n".join(m), _sarmal(konu, "".join(h), p.get("site_url", ""))
+
+
+def haftalik_zamani(p: dict, durum: dict) -> bool:
+    """Haftalık günün (varsayılan salı) akşam çalışması. O çalışma atlanır ya da gönderim hata verirse ertesi gün telafi edilir
+    (yalnızca daha önce en az bir haftalık özet gittiyse; ilk kurulumda yanlış günde gitmesin)."""
+    yerel, son = ortak.SIMDI + TR, (durum or {}).get("son_haftalik", "")
+    gecen = (yerel.weekday() - int(p["haftalik_gun"])) % 7
+    if gecen == 0:
+        return yerel.hour >= int(p["aksam_saati"]) and son != yerel.date().isoformat()
+    return gecen == 1 and bool(son) and son < (yerel.date() - timedelta(days=1)).isoformat()
+
+
+def haftalik_calistir(gonderici=gonder) -> bool:
+    """Haftalık özeti ayrı alıcıya (Secrets: KG_POSTA_HAFTALIK_ALICI) gönderir. Günlük maillerden bağımsızdır; hata fırlatmaz."""
+    from kg.ayar import ayar_oku
+    durum = ortak.oku_json("posta_durumu.json", {})
+    try:
+        p = ayarlar(ayar_oku())
+        if p.get("aktif") is False or not haftalik_zamani(p, durum):
+            return False
+        hesap = posta_ayari("KG_POSTA_HAFTALIK_ALICI")
+        if not hesap:
+            log("Haftalık özet: KG_POSTA_HAFTALIK_ALICI ya da gönderen hesabı ayarlı değil; gönderilmedi")
+            return False
+        hazir = haftalik_hazirla(p, {ad: ortak.oku_json(f"{ad}.json", {}) for ad in ("haberler", "kurlar", "emtia", "enflasyon")})
+        if not hazir:
+            log("Haftalık özet: içerik yok")
+            return False
+        durum["haftalik_deneme"] = iso(ortak.SIMDI)
+        try:
+            gonderici(*hazir, hesap)
+        except Exception as e:
+            durum["haftalik_hata"] = f"{type(e).__name__}: {str(e)[:150]}"
+            log(f"UYARI: haftalık özet gönderilemedi ({durum['haftalik_hata']})")
+        else:
+            durum.update({"haftalik_hata": "", "son_haftalik": (ortak.SIMDI + TR).date().isoformat()})
+            log("Haftalık özet gönderildi")
+        ortak.yaz_json("posta_durumu.json", durum)
+        return not durum["haftalik_hata"]
+    except Exception as e:
+        log(f"UYARI: haftalık özet çalışamadı ({type(e).__name__}: {str(e)[:150]})")
+        return False
 
 
 def aksam_zamani(p: dict, durum: dict) -> bool:
