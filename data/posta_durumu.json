@@ -1,7 +1,7 @@
 {
  "ardisik_hata": 0,
  "son_hata": "",
- "guncelleme": "2026-12-22T09:54:33Z",
+ "guncelleme": "2026-12-22T14:22:50Z",
  "gonderilen": {
   "ozet:ICIS_STY:2026-10-01": "2026-12-14T15:53:13Z",
   "ozet:PLATTS:2026-10-01": "2026-12-14T15:53:13Z",
@@ -24,6 +24,9 @@
   "ozet:PRUBBUSDM:2026-11-01": "2026-12-18T14:51:00Z",
   "anlik:haber:1ebcc5134f22": "2026-12-21T14:52:47Z"
  },
- "son_gonderim": "2026-12-21T14:52:47Z",
- "son_ozet": "2026-12-21"
+ "son_gonderim": "2026-12-22T14:22:50Z",
+ "son_ozet": "2026-12-22",
+ "haftalik_deneme": "2026-12-22T14:22:50Z",
+ "haftalik_hata": "",
+ "son_haftalik": "2026-12-22"
 }
