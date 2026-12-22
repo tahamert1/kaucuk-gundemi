@@ -38,7 +38,11 @@ if __name__ == "__main__":
         print(f"Önizleme yazıldı: {x.onizle}")
     elif x.haftalik_onizle:
         veri = {ad: ortak.oku_json(f"{ad}.json", {}) for ad in ("haberler", "kurlar", "emtia", "enflasyon")}
-        hazir = posta.haftalik_hazirla(posta.ayarlar(ayar_oku()), veri)
+        try:
+            ozel_veri = ozel.oku_sifreli(ozel.parola_bul())
+        except Exception:
+            ozel_veri = None
+        hazir = posta.haftalik_hazirla(posta.ayarlar(ayar_oku()), veri, ozel_veri)
         Path(x.haftalik_onizle).write_text(hazir[2] if hazir else "İçerik yok", encoding="utf-8")
         print(f"Önizleme yazıldı: {x.haftalik_onizle}")
     elif x.deneme:

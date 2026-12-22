@@ -17,7 +17,7 @@ Sahibi tek kişi, Python bilgisi orta/az. **Maliyet sıfır olmalı, bakım en a
     `kg/ana.py` (akış ve komut satırı), `kg/ozel.py` (lisanslı fiyatlar: Excel okuma, PBKDF2+AES-GCM şifreleme),
     `kg/kontrol.py` (kontrol modülü: fiyat eşikleri, lisanslı veri eskimesi),
     `kg/posta.py` (müdüre e-posta: akşam özeti + anlık uyarı, Gmail SMTP; lisanslı değerler yalnızca maile girer; salı 17:00 haftalık özeti
-    ayrı alıcıya gider, lisanslı değer ve `#giris=` içermez),
+    ayrı alıcıya gider: lisanslı son değerler var, `#giris=` yok),
     `kg/puan.py` (haber puanı: `puanlama.yaml` kuralları, `puan_duzeltme.csv` elle/kilitli puan, sektör ve firma etiketi,
     rakip kaynaklarının üretimi, `siklik: gunluk`, robots.txt denetimi). Puanlama tek arayüzden geçer (`Puanlayici.puanla`);
     yapay zekâ puanlamasına geçmek için yeni puanlayıcı yazmak yeter.

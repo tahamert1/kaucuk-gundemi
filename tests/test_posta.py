@@ -248,14 +248,18 @@ SALI = datetime(2026, 12, 15, 14, 30, tzinfo=timezone.utc)      # salı 17:30 TR
 HAFTALIK_ENV = {**HESAP_ENV, "KG_POSTA_HAFTALIK_ALICI": "haftalik@ornek.test", "KG_MUDUR_PAROLA": "gizli123", "KG_FIYAT_PAROLA": "x"}
 
 
-def test_haftalik_icerik_lisansli_deger_ve_giris_baglantisi_yok():
+def test_haftalik_icerik_giris_baglantisi_yok():
     v = _veri()
     v["kurlar"]["kurlar"][0]["seri"] = [["2026-12-07", 50.0], ["2026-12-11", 40.0], ["2026-12-14", 51.0]]
     v["emtia"]["kalemler"][1]["siklik"] = "aylık"
     v["haberler"]["haberler"] += [_haber(6, 12, "kritik", "2026-12-01T09:00:00Z"), _haber(7, 10, "kritik", "2026-12-10T09:00:00Z")]
     v["haberler"]["haberler"][0]["baslik"] = "Uzun\n\n" + "x" * 400
     with mock.patch.object(ortak, "SIMDI", SALI), mock.patch.dict("os.environ", HAFTALIK_ENV, clear=True):
-        konu, metin, govde = posta.haftalik_hazirla(posta.ayarlar(AYAR), v)
+        konu, metin, govde = posta.haftalik_hazirla(posta.ayarlar(AYAR), v, OZEL)
+        _, sifresiz, _ = posta.haftalik_hazirla(posta.ayarlar(AYAR), v)
+    assert "isanslı" not in sifresiz                               # çözülemezse bölüm hiç çıkmaz
+    assert "SICOM TSR20: 175,00 ¢/kg (%+2,94, Kasım 2026)" in metin and "Platts: 100,00 $/t (%+11,11, Ekim 2026)" in metin
+    assert "Lisanslı fiyatlar" in govde and "Yalnızca şirket içi" in govde
     assert "15 Aralık 2026 haftalık özet · 5 kritik haber" in konu
     assert "8 Aralık 2026 – 15 Aralık 2026 arasında 6 haber izlendi: 5 kritik, 1 izlenecek" in metin
     assert metin.index("Haber 4") < metin.index("Haber 3") < metin.index("Haber 7") and "Haber 6" not in metin
@@ -263,7 +267,7 @@ def test_haftalik_icerik_lisansli_deger_ve_giris_baglantisi_yok():
     assert "USD/TRY: 51,0000  (%+2,00" in metin                   # 7 gün önceki değere göre, bir önceki güne göre değil
     assert "TSR20: 2,10 $/kg (%+5,00, Kasım 2026)" in metin and "TÜFE Kasım 2026" in metin
     for m in (metin, govde):
-        assert "giris" not in m and "gizli123" not in m and "isanslı" not in m
+        assert "giris" not in m and "gizli123" not in m
 
 
 def test_haftalik_zamani_sali_aksami_ve_ertesi_gun_telafi():
@@ -280,14 +284,15 @@ def test_haftalik_zamani_sali_aksami_ve_ertesi_gun_telafi():
     assert z(22, 14, {"son_haftalik": "2026-12-16"})               # telafi sonraki salıyı engellemez
 
 
-def test_haftalik_yalnizca_kendi_alicisina_bir_kez_gider():
+def test_haftalik_yalnizca_kendi_alicisina_bir_kez_gider(capsys):
     veri = Path(tempfile.mkdtemp())
     _kur(veri, _veri())
     giden = []
 
     def bozuk(*a):
         raise OSError("bağlantı yok")
-    with mock.patch.object(ortak, "VERI", veri), mock.patch("kg.ayar.ayar_oku", lambda: AYAR), mock.patch.object(ortak, "SIMDI", SALI):
+    with mock.patch.object(ortak, "VERI", veri), mock.patch("kg.ayar.ayar_oku", lambda: AYAR), mock.patch.object(ortak, "SIMDI", SALI), \
+         mock.patch("kg.ozel.parola_bul", lambda sor=False: "x"), mock.patch("kg.ozel.oku_sifreli", lambda p: OZEL):
         with mock.patch.dict("os.environ", HESAP_ENV, clear=True):
             assert posta.haftalik_calistir(lambda *a: giden.append(a)) is False      # alıcı yok: gönderilmez, sayılmaz
         with mock.patch.dict("os.environ", HAFTALIK_ENV, clear=True):
@@ -298,3 +303,5 @@ def test_haftalik_yalnizca_kendi_alicisina_bir_kez_gider():
     assert len(giden) == 1 and giden[0][3][2] == ["haftalik@ornek.test"]
     durum = (veri / "posta_durumu.json").read_text()
     assert json.loads(durum)["son_haftalik"] == "2026-12-15" and json.loads(durum)["haftalik_hata"] == "" and "@" not in durum
+    cikti = capsys.readouterr()
+    assert "175,00" in giden[0][1] and "175" not in durum + cikti.out + cikti.err   # lisanslı değer yalnızca mailde

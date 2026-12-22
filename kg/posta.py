@@ -3,7 +3,7 @@
 - Akşam özeti: hafta içi, TR saatiyle `aksam_saati`nden sonraki ilk çalışmada günde bir kez. Günün özeti (YZ),
   son 24 saatin Kritik haberleri, kurlar + Brent, yeni gelen aylık/lisanslı veri ve enflasyon.
 - Anlık uyarı: diğer çalışmalarda kur/Brent büyük hareketi ya da en yüksek puanlı haber. Aynı madde bir kez gider.
-- Haftalık özet: haftada bir (salı akşam çalışması) ayrı alıcıya (KG_POSTA_HAFTALIK_ALICI); lisanslı değer içermez.
+- Haftalık özet: haftada bir (salı akşam çalışması) ayrı alıcıya (KG_POSTA_HAFTALIK_ALICI); #giris bağlantısı içermez.
 - Gönderim Gmail SMTP ile (Secrets: KG_POSTA_KULLANICI, KG_POSTA_SIFRE, KG_POSTA_ALICI). Ayar yoksa hiçbir şey
   gönderilmez ve "gönderildi" sayılmaz.
 Lisanslı değerler YALNIZCA mail gövdesine girer: loga, data/'ya ya da issue'ya yazılmaz (depo ve loglar herkese açık).
@@ -359,21 +359,24 @@ def _haftalik_degisim(seri: list, aylik: bool) -> tuple[str, float, str, float, 
     return _degisim([once, seri[-1]]) if once else None
 
 
-def haftalik_hazirla(p: dict, veri: dict) -> tuple[str, str, str] | None:
+def haftalik_hazirla(p: dict, veri: dict, ozel_veri: dict | None = None) -> tuple[str, str, str] | None:
     """Haftalık özet: (konu, düz metin, html). Son 7 günün kritik haberleri ve fiyatların haftalık değişimi.
-    Lisanslı değer ve hızlı giriş bağlantısı (#giris) İÇERMEZ: alıcısı günlük özetin alıcısından farklıdır."""
+    Lisanslı serilerin son değerleri de girer (kullanıcı kararı 22.12.2026). Hızlı giriş bağlantısı (#giris) GİRMEZ:
+    içinde günlük özetin alıcısına ait parola var."""
     sinir = ortak.SIMDI - timedelta(days=7)
     son7 = [h for h in (veri["haberler"] or {}).get("haberler", []) if iso_oku(h["tarih"]) > sinir]
     kritik = sorted((h for h in son7 if (h.get("puan") or {}).get("karar") == "kritik"), key=lambda h: h["tarih"], reverse=True)
     kritik.sort(key=lambda h: (-h["puan"].get("toplam", 0), -len(h.get("benzerler") or [])))   # eşitlikte yeni olan önce
     izle = sum((h.get("puan") or {}).get("karar") == "izle" for h in son7)
     aylik = {e["seri"] for e in (veri["emtia"] or {}).get("kalemler", []) if e.get("siklik") == "aylık"}
+    aylik |= {s["kod"] for s in (ozel_veri or {}).get("seriler", []) if s.get("siklik") == "aylık"}
     fiyatlar = []
-    for kod, x in gostergeler(veri["kurlar"], veri["emtia"], None).items():
+    for kod, x in gostergeler(veri["kurlar"], veri["emtia"], ozel_veri).items():
         d = _haftalik_degisim(x["seri"], kod in aylik)
         if d:
             fiyatlar.append({"ad": x["ad"], "birim": x["birim"], "deger": _sayi(d[3], x["ondalik"]), "degisim": _yuzde(d[4]),
-                             "tarih": _tr_tarih(d[2][:7] if kod in aylik else d[2]), "aylik": kod in aylik})
+                             "tarih": _tr_tarih(d[2][:7] if kod in aylik else d[2]),
+                             "bolum": "lisansli" if x["lisansli"] else "aylik" if kod in aylik else "gunluk"})
     enf, _ = enflasyon_satirlari(veri["enflasyon"], {})
     if not (kritik or fiyatlar):
         return None
@@ -387,9 +390,10 @@ def haftalik_hazirla(p: dict, veri: dict) -> tuple[str, str, str] | None:
         h.append("<h2 style='font-size:17px;margin:20px 0 6px'>Haftanın kritik haberleri</h2>" + (f"<p>{ek}</p>" if ek else "")
                  + "<ul style='padding-left:18px'>" + "".join(_haber_html(x) for x in secilen) + "</ul>")
         m += ["HAFTANIN KRİTİK HABERLERİ", *([ek] if ek else []), *[_haber_metin(x) for x in secilen], ""]
-    for baslik, sutun, secim in (("Kurlar ve petrol: haftalık değişim", "7 gün öncesine göre", False),
-                                 ("Hammadde göstergeleri: aylık", "Önceki aya göre", True)):
-        satirlar = [f for f in fiyatlar if f["aylik"] is secim]
+    for baslik, sutun, secim in (("Kurlar ve petrol: haftalık değişim", "7 gün öncesine göre", "gunluk"),
+                                 ("Hammadde göstergeleri: aylık", "Önceki aya göre", "aylik"),
+                                 ("Lisanslı fiyatlar", "Önceki döneme göre", "lisansli")):
+        satirlar = [f for f in fiyatlar if f["bolum"] == secim]
         if not satirlar:
             continue
         h.append(f"<h2 style='font-size:17px;margin:20px 0 6px'>{baslik}</h2>"
@@ -400,7 +404,8 @@ def haftalik_hazirla(p: dict, veri: dict) -> tuple[str, str, str] | None:
                            f"<td style='{STIL_TD}text-align:right;white-space:nowrap'>{f['deger']} {html.escape(f['birim'])}</td>"
                            f"<td style='{STIL_TD}text-align:right;white-space:nowrap'>{f['degisim']}</td>"
                            f"<td style='{STIL_TD}color:#5b6b63;white-space:nowrap'>{f['tarih']}</td></tr>" for f in satirlar)
-                 + "</table>")
+                 + "</table>" + ("<p style='color:#5b6b63;font-size:12px'>Her göstergenin elimizdeki son değeridir. Yalnızca şirket içi "
+                                 "kullanım içindir.</p>" if secim == "lisansli" else ""))
         m += [f"{baslik} ({sutun.lower()})",
               *[f"- {f['ad']}: {f['deger']} {f['birim']} ({f['degisim']}, {f['tarih']})" for f in satirlar], ""]
     if enf:
@@ -424,6 +429,7 @@ def haftalik_zamani(p: dict, durum: dict) -> bool:
 
 def haftalik_calistir(gonderici=gonder) -> bool:
     """Haftalık özeti ayrı alıcıya (Secrets: KG_POSTA_HAFTALIK_ALICI) gönderir. Günlük maillerden bağımsızdır; hata fırlatmaz."""
+    from kg import ozel
     from kg.ayar import ayar_oku
     durum = ortak.oku_json("posta_durumu.json", {})
     try:
@@ -434,7 +440,13 @@ def haftalik_calistir(gonderici=gonder) -> bool:
         if not hesap:
             log("Haftalık özet: KG_POSTA_HAFTALIK_ALICI ya da gönderen hesabı ayarlı değil; gönderilmedi")
             return False
-        hazir = haftalik_hazirla(p, {ad: ortak.oku_json(f"{ad}.json", {}) for ad in ("haberler", "kurlar", "emtia", "enflasyon")})
+        try:
+            ozel_veri = ozel.oku_sifreli(ozel.parola_bul())
+        except Exception as e:
+            log(f"UYARI: lisanslı fiyatlar çözülemedi ({type(e).__name__}); haftalık özete girmedi")
+            ozel_veri = None
+        veri = {ad: ortak.oku_json(f"{ad}.json", {}) for ad in ("haberler", "kurlar", "emtia", "enflasyon")}
+        hazir = haftalik_hazirla(p, veri, ozel_veri)
         if not hazir:
             log("Haftalık özet: içerik yok")
             return False
