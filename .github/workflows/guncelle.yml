@@ -32,7 +32,7 @@ jobs:
     timeout-minutes: 20
     environment:
       name: github-pages
-      url: ${{ steps.yayin.outputs.page_url }}
+      url: ${{ steps.yayin.outputs.page_url || steps.yayin2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
 
@@ -115,7 +115,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+      # GitHub yüklenen paketi bazen birkaç saniye geç listeliyor ("No artifacts named github-pages", 22.12.2026'da iki kez):
+      # ilk deneme olmazsa 30 sn bekleyip bir kez daha denenir. İkincisi de olmazsa çalışma kırmızı biter.
       - id: yayin
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - name: Yayın olmadıysa bekle
+        if: steps.yayin.outcome == 'failure'
+        run: sleep 30
+      - id: yayin2
+        if: steps.yayin.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
       # Uyarı varsa GitHub'da kayıt (issue) aç: depo sahibine e-posta gider. Açılamazsa çalışma yine de devam eder.
