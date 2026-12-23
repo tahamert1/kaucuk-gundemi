@@ -18,6 +18,7 @@ OLAY_DURAK = {
     "kauçuk", "kauçuğ", "rubber", "natural", "doğal", "sentetik", "synthetic", "fiyat", "fiyatları", "price", "prices",
     "lastik", "tire", "tires", "tyre", "tyres", "market", "piyasa", "sektör", "sektörü", "sector", "otomotiv",
     "automotive", "industry", "sanayi",
+    "asgari", "ücret",   # 23.12.2026: karar haberi, yalnızca bu iki kelime ortak diye bir banka tahmininin altına girmişti
     # aylık rapor kelimeleri: "Europe car sales in October" ile "Skoda leads EV sales in October" aynı olay değil
     "sales", "satış", "satışları", "ocak", "şubat", "mart", "nisan", "mayıs", "haziran", "temmuz", "ağustos", "eylül",
     "ekim", "kasım", "aralık", "january", "february", "march", "april", "june", "july", "august", "september",
@@ -31,7 +32,14 @@ OLAY_GUN = 3  # en fazla bu kadar gün arayla çıkan haberler aynı olay sayıl
 # (OLAY_GUN içinde) aynı olaydır. 17.12.2026: akaryakıt ÖTV kararı 10 ayrı kart olmuştu.
 KONULAR = {
     "akaryakit_otv": [["ötv", "özel tüketim vergisi"], ["akaryakıt", "benzin", "motorin", "mazot"]],
+    "asgari_ucret": [["asgari ücret"], [   # ikinci liste puanlama.yaml > asgari_ucret_karari ile aynı kalmalı
+        "ücret belli oldu", "ücreti belli oldu", "zammı belli oldu", "maliyeti belli oldu",
+        "ücret açıklandı", "ücreti açıkladı", "zammı açıklandı", "maliyeti açıklandı", "TL oldu", "lira oldu",
+        "TL olarak belirlendi", "lira olarak belirlendi", "TL olarak açıklandı", "lira olarak açıklandı",
+        "TL'ye yükseldi", "liraya yükseldi", "TL'ye çıktı", "liraya çıktı", "zam yapıldı"]],
 }
+# Haftalarca yazılan kararlar: yeni yazı yeni kart (ve yeni anlık mail) olmasın diye daha uzun süre aynı olay sayılır.
+KONU_GUN = {"asgari_ucret": 45}
 
 
 def konu(baslik: str) -> str | None:
@@ -93,9 +101,13 @@ def olay_birlestir(haberler: list[dict]) -> dict[str, str]:
 
     for i in range(len(adaylar)):
         for j in range(i + 1, len(adaylar)):
-            if abs((_tarih(adaylar[i]) - _tarih(adaylar[j])).total_seconds()) > OLAY_GUN * 86400:
+            ortak_konu = konular[i] & konular[j]
+            sinir = max([OLAY_GUN, *(KONU_GUN.get(k, OLAY_GUN) for k in ortak_konu)])
+            if abs((_tarih(adaylar[i]) - _tarih(adaylar[j])).total_seconds()) > sinir * 86400:
                 continue
-            if konular[i] & konular[j] or any(ayni_olay(a, b) for a in kelimeler[i] for b in kelimeler[j]):
+            if bool(konular[i]) != bool(konular[j]):
+                continue   # karar haberi, arşivdeki bir yorum ya da tahmin haberinin altına girmesin
+            if ortak_konu or any(ayni_olay(a, b) for a in kelimeler[i] for b in kelimeler[j]):
                 ust[kok(j)] = kok(i)
     kumeler: dict[int, list[dict]] = {}
     for i, h in enumerate(adaylar):

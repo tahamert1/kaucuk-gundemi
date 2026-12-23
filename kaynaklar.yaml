@@ -77,6 +77,17 @@ kaynaklar:
     haric: [ne kadar, zam var mı, indirim var mı, zam veya indirim, zam ya da indirim, kaç TL, güncel fiyat, güncel akaryakıt,
             akaryakıt fiyatları, tepki, tepkisi, yorumladı, iktidar, muhalefet, CHP, AKP]
 
+  # Asgari ücret: işçilik maliyeti (kullanıcı isteği 23.12.2026; 22.12.2026 kararı kaçmıştı).
+  # Çalışana/emekliye yönelik "ne kadar oldu" listeleri ve siyasi tepki haberleri alınmaz.
+  - ad: "Google Haberler: asgari ücret"
+    tur: google_news
+    sorgu: '"asgari ücret"'
+    dil: tr
+    gun: 2
+    kaynak_turu: haber
+    haric: [ne kadar, kaç TL, kaç lira, ne zaman, kıdem, işsizlik maaşı, borçlanma, borçlanması, emekli, memur, doğum, noter, GSS,
+            seçim, fezleke, HAK-İŞ, DİSK, nafaka, tarihçesi, yıllara göre, son 10 yıl, nereden nereye, tepki, tepkisi, yorumladı, iktidar, muhalefet, CHP, AKP]
+
   # ---------- İngilizce ----------
   - ad: "Google News: natural rubber"
     tur: google_news
@@ -467,7 +478,7 @@ anahtar_kelimeler:
   musteri: [otomotiv, automotive, lastik, tire, tires, tyre, tyres, reifen, altreifen, araç üretimi, vehicle production, car production, car sales, osd, oib, otomotiv yan sanayi, havacılık, aerospace, madencilik, mining, oem]
   mevzuat: [eudr, reach, ormansızlaşma, deforestation, anti-damping, antidamping, gümrük, tariff, regulation, yönetmelik]
   makro: [kur, döviz, dolar, euro, faiz, enerji, doğal gaz, natural gas, navlun, freight, konteyner, container, enflasyon, inflation,
-         akaryakıt, motorin, ötv, özel tüketim vergisi, elektrik tarifesi, doğal gaz tarifesi, sanayi elektriği, botaş, epdk]
+         akaryakıt, motorin, ötv, özel tüketim vergisi, elektrik tarifesi, doğal gaz tarifesi, sanayi elektriği, botaş, epdk, asgari ücret]
 
 # Sadece bu genel kelimeler geçiyorsa konu "Doğal kauçuk" sayılır.
 genel_kelimeler: [kauçuk, kauçuğ, rubber, elastomer, kautschuk, gummi]

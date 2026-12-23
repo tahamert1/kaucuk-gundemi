@@ -20,6 +20,7 @@ madencilik (konveyör bant), raylı sistemler, inşaat ve iş makineleri, savunm
 yağlar, kimyasallar. Enerji, kur, navlun ve AB regülasyonları (EUDR, REACH, CBAM, Euro 7, PFAS) da maliyeti etkiler.
 Akaryakıt (motorin, benzin) ÖTV ve zam kararları, sanayi elektriği ve doğal gaz tarifeleri nakliye ve enerji maliyetini
 etkilediği için ilgilidir (kategori makro).
+Asgari ücret kararı, işverene maliyeti ve işveren desteği işçilik maliyetini etkilediği için ilgilidir (kategori makro).
 Müşteri sektörlerinde üretim, satış, sipariş, yatırım ve ihale haberleri talebi etkilediği için ilgilidir;
 kaza, suç, borsa hisse hareketi, iş ilanı ve sektörle ilgisiz yerel haberler ilgisizdir.
 

@@ -28,6 +28,15 @@ esikler:
 etki:
   varsayilan: 1
   kurallar:
+    # Asgari ücret kararı açıklandı: işçilik maliyeti, tam puan (12/12; kullanıcı isteği 23.12.2026).
+    # Kelimeler yalnızca burada yazılır; aşağıdaki üç ölçütte "*asgari_ucret_karari" bu kuralın aynısıdır.
+    # "ve" listesi kg/olay.py > KONULAR ile aynı kalmalı (test denetler).
+    - &asgari_ucret_karari
+      puan: 3
+      kelimeler: [asgari ücret]
+      ve: [ücret belli oldu, ücreti belli oldu, zammı belli oldu, maliyeti belli oldu, ücret açıklandı, ücreti açıkladı, zammı açıklandı, maliyeti açıklandı,
+           TL oldu, lira oldu, TL olarak belirlendi, lira olarak belirlendi, TL olarak açıklandı, lira olarak açıklandı,
+           TL'ye yükseldi, liraya yükseldi, TL'ye çıktı, liraya çıktı, zam yapıldı]
     - puan: 3
       kelimeler: ["@firmalar"]
     - puan: 0   # bizi doğrudan ilgilendirmeyen: borsa/hisse haberleri, tüketiciye yönelik lastik haberleri
@@ -46,23 +55,27 @@ etki:
       ve: [kauçuk, kauçuğ, rubber, lastik, tire, tyre, elastomer, plastik, plast, Kautschuk]
     - puan: 2   # akaryakıt vergisi/zammı ve enerji tarifeleri: nakliye ve enerji maliyeti (müdür isteği 17.12.2026)
       kelimeler: [ÖTV, özel tüketim vergisi, akaryakıt, akaryakıta, motorin, sanayi elektriği, elektrik tarifesi, doğal gaz tarifesi, BOTAŞ, EPDK]
+    - puan: 2   # asgari ücretle ilgili diğer haberler (görüşmeler, işveren desteği)
+      kelimeler: [asgari ücret]
     - puan: 2
       kelimeler: ["@sektor"]
 
 olcek:
   varsayilan: 1
   kurallar:
+    - *asgari_ucret_karari
     - puan: 3   # AB / global; hammadde üretici ülkelerdeki olaylar dünya fiyatını oynatır
       kelimeler: [AB, EU, Avrupa, Europe, European, global, küresel, dünya, world, worldwide,
                   Almanya, Germany, Fransa, France, İtalya, Italy, İspanya, Spain, Polonya, Poland,
                   Tayland, Thailand, Endonezya, Indonesia, Malezya, Malaysia, Vietnam, Fildişi, Ivory Coast, Côte d'Ivoire]
     - puan: 2   # Türkiye
       kelimeler: [Türkiye, Turkey, Türkiye's, Turkish, yurt içi, Bakanlık, Bakanlığı, TCMB, OSD, OİB, İKMİB, TÜİK,
-                  Resmi Gazete, Resmî Gazete, ÖTV, BOTAŞ, EPDK]
+                  Resmi Gazete, Resmî Gazete, ÖTV, BOTAŞ, EPDK, asgari ücret]
 
 zaman:
   varsayilan: 1   # olay ya da tarih bildirmeyen genel haber (01.12.2026 canlı denemede 2 iken haberlerin %83'ü İzle çıkıyordu)
   kurallar:
+    - *asgari_ucret_karari
     - puan: 1   # uzak vade (önce bakılır: "2030'a kadar ... başlayacak" uzak vadedir)
       kelimeler: ["2028", "2029", "2030", "2032", "2035", "2040", "2050", uzun vadede, uzun vadeli, long term, long-term]
     - puan: 3   # oldu ya da şimdi oluyor
@@ -77,6 +90,7 @@ zaman:
 kesinlik:
   varsayilan: 1
   kurallar:
+    - *asgari_ucret_karari
     - puan: 3   # imzalandı, başladı, gerçekleşti
       kelimeler: [imzaladı, imzalandı, başladı, yürürlüğe girdi, Resmi Gazete, Resmî Gazete, artırıldı, zamlandı, yeniden belirlendi, arttı, yükseldi, yükseltti, artırdı, düşürdü, düştü, geriledi, zam yaptı,
                   signed, effective, started, rose, fell, increased, decreased, jumped, surged, dropped]

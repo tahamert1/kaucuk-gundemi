@@ -145,3 +145,17 @@ def test_akaryakit_otv_karari_kritik_gunluk_fiyat_listesi_alinmaz():
     k = next(x for x in ayar_oku()["kaynaklar"] if x["ad"] == "Google Haberler: akaryakıt, enerji ve vergi")
     assert haric_mi("Akaryakıt fiyatları 17 Aralık: Benzine zam var mı?", k["haric"])
     assert not haric_mi("Bazı akaryakıt ürünlerinin ÖTV tutarı yeniden belirlendi", k["haric"])
+
+
+def test_asgari_ucret_karari_tam_puan_gorusme_haberi_degil():
+    from kg.ayar import ayar_oku
+    p = KuralPuanlayici(kurallari_oku(), {}, [])
+    for b in ("Asgari ücret 2027 yılı için net 36 bin 521 lira olarak belirlendi", "Asgari ücret 36 bin 521 TL oldu",
+              "2027 yılı asgari ücretinin işverene maliyeti belli oldu", "Asgari ücret zammı açıklandı"):
+        s = p.puanla({"baslik": b, "ozet": ""})
+        assert s["toplam"] == 12 and s["karar"] == "kritik", b
+    for b in ("Asgari ücret toplantı tarihi belli oldu", "Asgari ücrette zam maratonu başlıyor: İşte masadaki zam senaryoları"):
+        assert p.puanla({"baslik": b, "ozet": ""})["karar"] == "izle", b
+    k = next(x for x in ayar_oku()["kaynaklar"] if x["ad"] == "Google Haberler: asgari ücret")
+    assert haric_mi("2027 kıdem tazminatı ne kadar? Asgari ücret ile belli oldu!", k["haric"])
+    assert not haric_mi("Yeni asgari ücretin işverene maliyeti belli oldu", k["haric"])

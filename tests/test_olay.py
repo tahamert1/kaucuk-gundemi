@@ -58,3 +58,25 @@ def test_akaryakit_otv_karari_tek_kartta_yuksek_puanli_ana_kart():
          _olay("c", "Akaryakıtta ÖTV tarihi zirveye çıktı!", puan={"toplam": 6}),
          _olay("d", "Otomobilde ÖTV matrahları güncellendi", puan={"toplam": 8})]
     assert olay_birlestir(h) == {"a": "b", "c": "b"}
+
+
+def test_asgari_ucret_karari_haftalar_sonra_da_ayni_kart():
+    """Yeni yazı yeni kart olursa müdüre her seferinde yeniden anlık mail gider."""
+    h = [_olay("a", "Asgari ücret 2027 yılı için net 36 bin 521 lira olarak belirlendi", saat=20 * 24, eklendi="x", puan={"toplam": 12}),
+         _olay("b", "Patronun hesabı değişti: asgari ücretin işverene maliyeti belli oldu"),
+         _olay("c", "Asgari ücret görüşmelerinde ikinci toplantı yarın")]
+    assert olay_birlestir(h) == {"b": "a"}
+
+
+def test_asgari_ucret_karari_arsivdeki_tahmin_haberinin_altina_girmez():
+    """23.12.2026 canlı denemesi: karar haberi, yayımlanmış banka tahmininin "benzerler"ine düşüyordu."""
+    h = [_olay("a", "Deutsche Bank’tan 2027 Türkiye öngörüsü: Dolar, faiz ve asgari ücret beklentisini açıkladı", eklendi="x", puan={"toplam": 8}),
+         _olay("b", "2027 yılında asgari ücret 36.521 TL olarak belirlendi"),
+         _olay("c", "Bakan Işıkhan yeni asgari ücreti açıkladı", saat=2)]
+    assert olay_birlestir(h) == {"b": "c"}
+
+
+def test_asgari_ucret_kelimeleri_puan_kuraliyla_ayni():
+    from kg.olay import KONULAR
+    from kg.puan import kurallari_oku
+    assert KONULAR["asgari_ucret"][1] == kurallari_oku()["etki"]["kurallar"][0]["ve"]
