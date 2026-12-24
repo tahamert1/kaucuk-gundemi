@@ -1,7 +1,7 @@
 {
- "guncelleme": "2026-12-24T04:42:53Z",
+ "guncelleme": "2026-12-24T09:42:38Z",
  "tcmb_tarih": "2026-12-23",
- "hata": "HTTPSConnectionPool(host='www.tcmb.gov.tr', port=443): Max retries exceeded with url: /kurlar/today.xml (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate ve",
+ "hata": "",
  "kurlar": [
   {
    "kod": "USD/TRY",
