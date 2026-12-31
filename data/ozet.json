@@ -1,24 +1,38 @@
 {
- "guncelleme": "2026-12-30T04:45:51Z",
+ "guncelleme": "2026-12-31T04:45:29Z",
  "maddeler": [
   {
-   "metin": "Çin'de bütadien kauçuk piyasası önemli ölçüde artarken, arz daralması 1,3-bütadien fiyatlarının yükselmesine neden olmuştur.",
+   "metin": "AB'deki PFAS kısıtlamaları, REACH denetimlerinin güçlendirilmesi ve katı ormansızlaşma yasası EUDR'nin uygulanması maliyet artışı yaratacak gelişmeler arasında yer almaktadır.",
    "haber_idleri": [
-    "eeb04f8c0d2b",
-    "3103ba89f6b5"
+    "c770f7584d0c",
+    "176323b976b4"
    ]
   },
   {
-   "metin": "Çin doğal kauçuğu yüksek seviyelerde dalgalanarak belirli bir sınırını aşmış, küresel çapta ise arz endişeleri nedeniyle kauçuk fiyatları zirveye çıkmıştır.",
+   "metin": "Çin'de bütadien kauçuk piyasasındaki önemli artışlar ve SBR ithalatının Kasım ayında aylık bazda artış göstermesi maliyet artışı yönünde etki yapmaktadır.",
    "haber_idleri": [
-    "88ec7731fcfb",
-    "f01bfe7fbbfc"
+    "e2e4180a37f5",
+    "eeb04f8c0d2b"
    ]
   },
   {
-   "metin": "Avrupa Birliği, kaplama lastikleri ve konveyör bant dahil bazı kauçuk ürünlerini ormansızlaşma regülasyonundan muaf tutmuştur.",
+   "metin": "Doğal kauçuğun Çin'de yüksek seviyelerde dalgalanarak 20.000 RMB/ton sınırını aşması hammadde maliyetlerini artırmaktadır.",
    "haber_idleri": [
-    "7cb1833b7249"
+    "88ec7731fcfb"
+   ]
+  },
+  {
+   "metin": "Asgari ücret düzenlemeleri ve dezenflasyon programı maliyet artışına sebep olan unsurlar olarak öne çıkmaktadır.",
+   "haber_idleri": [
+    "54ccfb7f8aa6",
+    "9d6973324808"
+   ]
+  },
+  {
+   "metin": "AB'nin Türkiye'nin SKDM elektrik emisyon faktörünü artırması ve İngiltere CBAM'ın 1 Ocak 2027'de başlayacak olması maliyet artışı getirecektir.",
+   "haber_idleri": [
+    "264d1fd30154",
+    "5c0bd8bfe84e"
    ]
   }
  ]
